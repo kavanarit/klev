@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Learnify</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="main-header">
+    <div class="container header-flex">
+        <div class="logo"><a href="index.html">Learnify<span>.</span></a></div>
+        <div class="header-actions">
+            <a href="#" class="btn-primary" onclick="logout()">Logout</a>
+        </div>
+    </div>
+</header>
+
+<section class="profile-container">
+    <div class="profile-card">
+
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <img src="https://via.placeholder.com/100" alt="Profile">
+            <h2 id="userName">User Name</h2>
+            <p id="userEmail">user@email.com</p>
+            <button id="editBtn" class="btn-secondary" onclick="toggleEdit()">Edit Profile</button>
+        </div>
+
+        <!-- Profile Info -->
+        <div class="profile-info">
+            <p><strong>Phone:</strong> <span id="userPhone"></span></p>
+            <p><strong>Joined:</strong> <span id="userJoined"></span></p>
+            <p><strong>Level:</strong> <span id="userLevel"></span></p>
+        </div>
+
+        <!-- Learning Stats -->
+        <div class="profile-stats">
+            <div>
+                <h3>5</h3>
+                <p>Courses</p>
+            </div>
+            <div>
+                <h3>12</h3>
+                <p>Hours</p>
+            </div>
+            <div>
+                <h3>2</h3>
+                <p>Completed</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+const user = JSON.parse(localStorage.getItem("learnifyUser"));
+
+if (user) {
+    document.getElementById("userName").innerText = user.name;
+    document.getElementById("userEmail").innerText = user.email;
+    document.getElementById("userPhone").innerText = user.phone;
+    document.getElementById("userJoined").innerText = user.joined;
+    document.getElementById("userLevel").innerText = user.level;
+} else {
+    // Redirect to login if no user data
+    window.location.href = "login.html";
+}
+
+function logout() {
+    localStorage.removeItem("learnifyUser");
+    window.location.href = "login.html";
+}
+
+function toggleEdit() {
+    const editBtn = document.getElementById("editBtn");
+    const nameEl = document.getElementById("userName");
+    const emailEl = document.getElementById("userEmail");
+    const phoneEl = document.getElementById("userPhone");
+
+    if (editBtn.innerText === "Edit Profile") {
+        // Switch to edit mode
+        nameEl.innerHTML = `<input type="text" id="editName" value="${nameEl.innerText}">`;
+        emailEl.innerHTML = `<input type="email" id="editEmail" value="${emailEl.innerText}">`;
+        phoneEl.innerHTML = `<input type="tel" id="editPhone" value="${phoneEl.innerText}">`;
+        editBtn.innerText = "Save";
+        editBtn.insertAdjacentHTML('afterend', '<button id="cancelBtn" class="btn-secondary" onclick="cancelEdit()">Cancel</button>');
+    } else {
+        // Save changes
+        const newName = document.getElementById("editName").value;
+        const newEmail = document.getElementById("editEmail").value;
+        const newPhone = document.getElementById("editPhone").value;
+
+        // Update display
+        nameEl.innerText = newName;
+        emailEl.innerText = newEmail;
+        phoneEl.innerText = newPhone;
+
+        // Update localStorage
+        user.name = newName;
+        user.email = newEmail;
+        user.phone = newPhone;
+        localStorage.setItem("learnifyUser", JSON.stringify(user));
+
+        // Switch back to view mode
+        editBtn.innerText = "Edit Profile";
+        document.getElementById("cancelBtn").remove();
+    }
+}
+
+function cancelEdit() {
+    const editBtn = document.getElementById("editBtn");
+    const nameEl = document.getElementById("userName");
+    const emailEl = document.getElementById("userEmail");
+    const phoneEl = document.getElementById("userPhone");
+
+    // Revert to original values
+    nameEl.innerText = user.name;
+    emailEl.innerText = user.email;
+    phoneEl.innerText = user.phone;
+
+    // Switch back to view mode
+    editBtn.innerText = "Edit Profile";
+    document.getElementById("cancelBtn").remove();
+}
+</script>
+
+</body>
+</html>

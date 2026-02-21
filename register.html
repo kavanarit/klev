@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - KLEV</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <div class="container">
+        <div class="auth-card split-card">
+            <!-- LEFT SIDE: IMAGE + TEXT -->
+            <div class="left-side">
+                <div class="left-img-container">
+                    <img src="images/registerlogo.png" alt="Learnify Image" class="left-img">
+                </div>
+                <p class="left-title">Learn Smarter.<br>Stay Focused.</p>
+                <p class="left-subtext">
+                    Join <strong>5 million+ learners</strong> building real skills through
+                    structured, distraction-free learning on Learnify.
+                </p>
+            </div>
+
+            <!-- RIGHT SIDE: REGISTER FORM -->
+            <div class="right-side">
+                <div class="logo">
+                    <h1>KLEV</h1>
+                    <p>Smart learning, zero distractions 🚀🧠</p>
+                </div>
+                <h2>Create your account</h2>
+                <form id="register-form">
+                    <div class="input-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" required>
+                    </div>
+                    <div class="input-group terms">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the <a href="#">Terms & Conditions</a></label>
+                    </div>
+                    <button type="submit" class="btn-auth">Create Account</button>
+                </form>
+                <p class="switch-link">Already have an account? <a href="login.html">Login</a></p>
+            </div>
+        </div>
+    </div>
+    <script src="js/auth.js"></script>
+</body>
+</html>
