@@ -1,0 +1,1013 @@
+/* ============================================
+   CSS Styling Course - KLEV
+   ============================================ */
+
+/* CSS Variables - Matching main site theme */
+:root {
+    --primary-color: #7c3aed;
+    --primary-dark: #6d28d9;
+    --primary-light: #a78bfa;
+    --secondary-color: #64748b;
+    --background-color: #f8fafc;
+    --card-background: #ffffff;
+    --border-color: #e5e7eb;
+    --text-color: #0f172a;
+    --heading-color: #020617;
+    --success-color: #10b981;
+    --error-color: #ef4444;
+    --info-color: #3b82f6;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.signature-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 36px;
+    color: #000;
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background: #f8fafc;
+    color: var(--text-color);
+    line-height: 1.6;
+    padding-top: 80px;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ============================================
+   Header Styles - Modern with backdrop blur
+   ============================================ */
+.main-header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo a {
+    color: var(--heading-color);
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    padding: 8px 16px;
+    border-radius: 8px;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+    background: rgba(124, 58, 237, 0.08);
+}
+
+/* ============================================
+   Main Content Area
+   ============================================ */
+.course-main {
+    padding: 40px 0;
+    min-height: calc(100vh - 200px);
+}
+
+/* Course Header */
+.course-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 60px 20px;
+    background: linear-gradient(180deg, #dbeafe 0%, #ffffff 100%);
+    border-radius: 24px;
+    margin: 0 20px 40px;
+}
+
+.course-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--heading-color);
+    margin-bottom: 12px;
+    letter-spacing: -0.03em;
+}
+
+.course-description {
+    color: var(--secondary-color);
+    font-size: 1.15rem;
+    margin-bottom: 30px;
+}
+
+/* Progress Bar - Enhanced */
+.progress-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--secondary-color);
+    font-size: 0.95rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+    border-radius: 999px;
+    transition: width 0.5s ease-in-out;
+    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4);
+}
+
+/* ============================================
+   Course Layout (Sidebar + Content)
+   ============================================ */
+.course-layout {
+    display: flex;
+    gap: 30px;
+}
+
+/* Sidebar - Enhanced */
+.sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+    background: var(--card-background);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--border-color);
+}
+
+.sidebar h3 {
+    font-size: 1.1rem;
+    color: var(--heading-color);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--primary-color);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.module-list {
+    list-style: none;
+}
+
+.module-list li {
+    margin-bottom: 8px;
+}
+
+.module-link {
+    display: block;
+    padding: 14px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--secondary-color);
+    font-weight: 600;
+    transition: all 0.25s ease;
+    background: transparent;
+    border: 1px solid transparent;
+    font-size: 0.95rem;
+}
+
+.module-link:hover {
+    background: rgba(124, 58, 237, 0.08);
+    border-color: rgba(124, 58, 237, 0.2);
+    color: var(--primary-color);
+    transform: translateX(4px);
+}
+
+.module-link.active {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+.module-link.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #f9fafb;
+}
+
+.module-link.locked:hover {
+    background: #f9fafb;
+    border-color: transparent;
+    color: var(--secondary-color);
+    transform: none;
+}
+
+/* Content Area */
+.content-area {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ============================================
+   Module Sections
+   ============================================ */
+.module-section {
+    margin-bottom: 40px;
+}
+
+.module-section.locked {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.module-card {
+    background: var(--card-background);
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.module-card:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+.module-card h2 {
+    font-size: 1.7rem;
+    color: var(--heading-color);
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 3px solid var(--primary-color);
+    font-weight: 700;
+}
+
+.module-card h3 {
+    font-size: 1.25rem;
+    color: var(--heading-color);
+    margin: 28px 0 16px;
+    font-weight: 600;
+}
+
+.module-card h4 {
+    font-size: 1.05rem;
+    color: var(--secondary-color);
+    margin: 20px 0 12px;
+    font-weight: 600;
+}
+
+.module-card p {
+    color: #4b5563;
+    margin-bottom: 16px;
+    line-height: 1.75;
+}
+
+.module-card ul, .module-card ol {
+    margin: 16px 0;
+    padding-left: 28px;
+    color: #4b5563;
+}
+
+.module-card li {
+    margin-bottom: 10px;
+    line-height: 1.65;
+}
+
+.module-card code {
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-family: 'Monaco', 'Courier New', monospace;
+    color: #2563eb;
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+/* ============================================
+   Code Block Styles - Enhanced
+   ============================================ */
+.code-output-container {
+    display: flex;
+    gap: 24px;
+    margin: 24px 0;
+    flex-wrap: wrap;
+}
+
+.code-block {
+    flex: 1;
+    min-width: 300px;
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.code-block::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: #334155;
+    border-bottom: 1px solid #475569;
+}
+
+.code-block::after {
+    content: '● ● ●';
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #94a3b8;
+}
+
+.code-block pre {
+    margin: 0;
+    overflow-x: auto;
+    padding-top: 16px;
+}
+
+.code-block code {
+    color: #e2e8f0;
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    background: transparent;
+    padding: 0;
+}
+
+.copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    z-index: 1;
+}
+
+.copy-btn:hover {
+    background: var(--primary-dark);
+    transform: scale(1.05);
+}
+
+.output-block {
+    flex: 1;
+    min-width: 300px;
+}
+
+.output-block h4 {
+    margin-bottom: 12px;
+    color: var(--secondary-color);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.output-box {
+    background: #ffffff;
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
+    min-height: 100px;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.output-box h1, .output-box h2, .output-box h3 {
+    margin-bottom: 12px;
+}
+
+.output-box p {
+    margin-bottom: 12px;
+}
+
+.output-box a {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.output-box ul, .output-box ol {
+    margin: 12px 0;
+    padding-left: 24px;
+}
+
+.output-box img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.output-box table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.output-box th, .output-box td {
+    border: 1px solid #e5e7eb;
+    padding: 10px 14px;
+    text-align: left;
+}
+
+.output-box th {
+    background: #f9fafb;
+}
+
+/* CSS-specific output styles */
+.css-output-example {
+    padding: 20px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    margin: 16px 0;
+}
+
+.css-output-example .color-box {
+    width: 100px;
+    height: 50px;
+    margin: 10px 0;
+}
+
+.css-output-example .gradient-box {
+    width: 200px;
+    height: 80px;
+    margin: 10px 0;
+}
+
+.css-output-example .text-example {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.css-output-example .font-example {
+    margin: 10px 0;
+}
+
+.css-output-example .box-model {
+    border: 3px solid #2563eb;
+    padding: 20px;
+    margin: 10px 0;
+    background: #eff6ff;
+}
+
+.css-output-example .flex-container {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: #f3f4f6;
+}
+
+.css-output-example .flex-item {
+    padding: 10px 20px;
+    background: #3b82f6;
+    color: white;
+    border-radius: 6px;
+}
+
+/* ============================================
+   Buttons - Pill-shaped like main site
+   ============================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 28px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: none;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.35);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.45);
+}
+
+.btn-primary:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.start-quiz-btn {
+    margin-top: 28px;
+}
+
+/* ============================================
+   Quiz Section - Modern Design
+   ============================================ */
+.quiz-section {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 2px solid var(--border-color);
+}
+
+.quiz-section h3 {
+    color: var(--heading-color);
+    margin-bottom: 24px;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.question {
+    background: linear-gradient(135deg, #faf5ff, #f3e8ff);
+    padding: 24px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(124, 58, 237, 0.15);
+    transition: all 0.25s ease;
+}
+
+.question:hover {
+    border-color: rgba(124, 58, 237, 0.3);
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.1);
+}
+
+.question p {
+    font-weight: 600;
+    color: var(--heading-color);
+    margin-bottom: 14px;
+    font-size: 1.05rem;
+}
+
+.question label {
+    display: flex;
+    align-items: center;
+    padding: 14px 18px;
+    margin: 10px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    color: #4b5563;
+    background: white;
+    border: 1px solid var(--border-color);
+}
+
+.question label:hover {
+    background: rgba(124, 58, 237, 0.08);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: translateX(4px);
+}
+
+.question input[type="radio"] {
+    margin-right: 12px;
+    accent-color: var(--primary-color);
+    width: 18px;
+    height: 18px;
+}
+
+.quiz-result {
+    margin-top: 24px;
+    padding: 18px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.quiz-result.success {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+}
+
+.quiz-result.fail {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+/* ============================================
+   Final Coding Quiz / Coding Session
+   ============================================ */
+.coding-quiz {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    color: #e2e8f0;
+    padding: 32px;
+    border-radius: 20px;
+    margin-top: 24px;
+    box-shadow: 0 12px 32px rgba(30, 41, 59, 0.3);
+}
+
+.coding-quiz h3 {
+    color: #ffffff;
+    margin-bottom: 16px;
+    font-weight: 700;
+}
+
+.submit-coding-quiz {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+}
+
+.submit-coding-quiz:hover {
+    background: linear-gradient(135deg, #059669, #047857) !important;
+}
+
+.requirements-list {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 24px 32px;
+    border-radius: 12px;
+    margin: 20px 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.requirements-list li {
+    color: #cbd5e1;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.requirements-list code {
+    background: rgba(59, 130, 246, 0.3);
+    color: #93c5fd;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+#codeInput {
+    width: 100%;
+    background: #0f172a;
+    color: #22c55e;
+    border: 2px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    resize: vertical;
+    min-height: 320px;
+    transition: all 0.25s ease;
+}
+
+#codeInput::placeholder {
+    color: #64748b;
+}
+
+#codeInput:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.2);
+}
+
+.submit-coding-quiz {
+    margin-top: 20px;
+}
+
+/* ============================================
+   Certificate Section - Enhanced
+   ============================================ */
+.certificate-section {
+    text-align: center;
+    padding: 40px;
+}
+
+.certificate-section > p {
+    font-size: 1.25rem;
+    color: var(--secondary-color);
+    margin-bottom: 32px;
+}
+
+.certificate-preview {
+    margin: 32px 0;
+}
+
+.certificate {
+    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #6366f1 100%);
+    color: white;
+    padding: 48px;
+    border-radius: 24px;
+    max-width: 720px;
+    margin: 0 auto;
+    box-shadow: 0 16px 48px rgba(124, 58, 237, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.certificate::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.certificate h2 {
+    font-size: 2.8rem;
+    margin-bottom: 12px;
+    color: white;
+    border: none;
+    padding: 0;
+    position: relative;
+    letter-spacing: 0.05em;
+}
+
+.certificate h3 {
+    font-size: 1.6rem;
+    margin: 24px 0;
+    color: white;
+    position: relative;
+}
+
+.certificate h4 {
+    font-size: 2rem;
+    margin: 18px 0;
+    color: #fef3c7;
+    font-style: italic;
+    position: relative;
+}
+
+.certificate p {
+    color: #e0e7ff;
+    margin: 12px 0;
+    position: relative;
+}
+
+.certificate .skills {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 24px;
+    border-radius: 14px;
+    margin: 24px 0;
+    text-align: left;
+    position: relative;
+    backdrop-filter: blur(10px);
+}
+
+.certificate .skills p {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.certificate .signature {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 2px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+}
+
+.certificate .signature p {
+    margin: 6px 0;
+}
+
+.certificate-actions {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.name-input {
+    padding: 14px 24px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 1rem;
+    width: 320px;
+    text-align: center;
+    transition: all 0.25s ease;
+}
+
+.name-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.15);
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+footer {
+    background: #020617;
+    color: #94a3b8;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 60px;
+}
+
+footer p {
+    margin: 6px 0;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+@media (max-width: 968px) {
+    .course-layout {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        position: static;
+    }
+    
+    .module-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-flex {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .course-header {
+        padding: 40px 20px;
+        margin: 0 10px 30px;
+    }
+    
+    .course-header h1 {
+        font-size: 1.9rem;
+    }
+    
+    .module-card {
+        padding: 24px;
+    }
+    
+    .module-card h2 {
+        font-size: 1.4rem;
+    }
+    
+    .code-output-container {
+        flex-direction: column;
+    }
+    
+    .code-block, .output-block {
+        min-width: 100%;
+    }
+    
+    .certificate {
+        padding: 32px;
+    }
+    
+    .certificate h2 {
+        font-size: 2rem;
+    }
+    
+    .certificate h4 {
+        font-size: 1.5rem;
+    }
+    
+    .name-input {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-links {
+        gap: 12px;
+        font-size: 0.9rem;
+    }
+    
+    .btn {
+        padding: 12px 24px;
+        font-size: 0.95rem;
+    }
+    
+    .question {
+        padding: 18px;
+    }
+    
+    .question label {
+        padding: 12px 14px;
+    }
+    
+    .course-header h1 {
+        font-size: 1.6rem;
+    }
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.module-card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.btn {
+    transition: all 0.25s ease;
+}
+
+.module-link {
+    transition: all 0.25s ease;
+}
+
+.progress-fill {
+    transition: width 0.5s ease-in-out;
+}
+
+/* Success/Error Messages */
+.message {
+    padding: 16px 24px;
+    border-radius: 12px;
+    margin: 16px 0;
+    font-weight: 600;
+}
+
+.message.success {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+}
+
+.message.error {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.message.info {
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    color: #1e40af;
+    border: 1px solid #93c5fd;
+}

@@ -5,6 +5,160 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Profile | Learnify</title>
     <link rel="stylesheet" href="css/style.css">
+    <style>
+    .profile-container {
+        max-width: 800px;
+        margin: 50px auto;
+        padding: 20px;
+    }
+    
+    .profile-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+    }
+    
+    .profile-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 50px 30px;
+        text-align: center;
+        color: white;
+        position: relative;
+    }
+    
+    .profile-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-width="0.5" opacity="0.3"/></svg>');
+        background-size: 30px 30px;
+        opacity: 0.5;
+    }
+    
+    .profile-header img {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        border: 5px solid white;
+        margin-bottom: 15px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        position: relative;
+        z-index: 1;
+    }
+    
+    .profile-header h2 {
+        margin: 0 0 8px 0;
+        font-size: 32px;
+        font-weight: 700;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .profile-header p {
+        margin: 0;
+        opacity: 0.95;
+        font-size: 16px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .profile-info {
+        padding: 35px;
+    }
+    
+    .profile-info p {
+        margin: 18px 0;
+        padding: 15px 20px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .profile-info p:hover {
+        transform: translateX(5px);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .profile-info p strong {
+        color: #667eea;
+        font-weight: 600;
+    }
+    
+    .profile-stats {
+        display: flex;
+        justify-content: space-around;
+        padding: 35px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .profile-stats div {
+        text-align: center;
+        color: white;
+    }
+    
+    .profile-stats h3 {
+        margin: 0;
+        font-size: 36px;
+        font-weight: 700;
+    }
+    
+    .profile-stats p {
+        margin: 8px 0 0 0;
+        font-size: 14px;
+        opacity: 0.9;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .btn-secondary {
+        background: white;
+        color: #667eea;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        position: relative;
+        z-index: 1;
+    }
+    
+    .btn-secondary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    .edit-input {
+        padding: 8px 12px;
+        border: 2px solid #667eea;
+        border-radius: 5px;
+        font-size: 14px;
+        width: 200px;
+    }
+    
+    .edit-input:focus {
+        outline: none;
+        border-color: #764ba2;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .profile-card {
+        animation: fadeIn 0.5s ease-out;
+    }
+</style>
 </head>
 <body>
 
@@ -55,75 +209,8 @@
 </section>
 
 <script>
-const user = JSON.parse(localStorage.getItem("learnifyUser"));
-
-if (user) {
-    document.getElementById("userName").innerText = user.name;
-    document.getElementById("userEmail").innerText = user.email;
-    document.getElementById("userPhone").innerText = user.phone;
-    document.getElementById("userJoined").innerText = user.joined;
-    document.getElementById("userLevel").innerText = user.level;
-} else {
-    // Redirect to login if no user data
-    window.location.href = "login.html";
-}
-
-function logout() {
-    localStorage.removeItem("learnifyUser");
-    window.location.href = "login.html";
-}
-
-function toggleEdit() {
-    const editBtn = document.getElementById("editBtn");
-    const nameEl = document.getElementById("userName");
-    const emailEl = document.getElementById("userEmail");
-    const phoneEl = document.getElementById("userPhone");
-
-    if (editBtn.innerText === "Edit Profile") {
-        // Switch to edit mode
-        nameEl.innerHTML = `<input type="text" id="editName" value="${nameEl.innerText}">`;
-        emailEl.innerHTML = `<input type="email" id="editEmail" value="${emailEl.innerText}">`;
-        phoneEl.innerHTML = `<input type="tel" id="editPhone" value="${phoneEl.innerText}">`;
-        editBtn.innerText = "Save";
-        editBtn.insertAdjacentHTML('afterend', '<button id="cancelBtn" class="btn-secondary" onclick="cancelEdit()">Cancel</button>');
-    } else {
-        // Save changes
-        const newName = document.getElementById("editName").value;
-        const newEmail = document.getElementById("editEmail").value;
-        const newPhone = document.getElementById("editPhone").value;
-
-        // Update display
-        nameEl.innerText = newName;
-        emailEl.innerText = newEmail;
-        phoneEl.innerText = newPhone;
-
-        // Update localStorage
-        user.name = newName;
-        user.email = newEmail;
-        user.phone = newPhone;
-        localStorage.setItem("learnifyUser", JSON.stringify(user));
-
-        // Switch back to view mode
-        editBtn.innerText = "Edit Profile";
-        document.getElementById("cancelBtn").remove();
-    }
-}
-
-function cancelEdit() {
-    const editBtn = document.getElementById("editBtn");
-    const nameEl = document.getElementById("userName");
-    const emailEl = document.getElementById("userEmail");
-    const phoneEl = document.getElementById("userPhone");
-
-    // Revert to original values
-    nameEl.innerText = user.name;
-    emailEl.innerText = user.email;
-    phoneEl.innerText = user.phone;
-
-    // Switch back to view mode
-    editBtn.innerText = "Edit Profile";
-    document.getElementById("cancelBtn").remove();
-}
+// Redirect to PHP profile page (database version)
+window.location.href = "profile.php";
 </script>
 
 </body>

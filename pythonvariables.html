@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variables & Data Types - KLEV</title>
+    <link rel="stylesheet" href="pythonvariables.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-flex">
+                <div class="logo">
+                    <a href="index.html"><span>KLEV</span> - Variables & Data Types</a>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="pythoncourse.html">Courses</a>
+                    <a href="#modules">Modules</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="btn-reset" onclick="clearProgress()" title="Reset Progress"><i class="fas fa-redo"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="course-main">
+        <div class="container">
+            <div class="course-header">
+                <h1>Variables & Data Types</h1>
+                <p class="course-description">Master Python variables and data types with our comprehensive beginner-friendly course.</p>
+                <div class="progress-container" id="progress">
+                    <div class="progress-label">
+                        <span>Course Progress</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-layout">
+                <aside class="sidebar">
+                    <h3><i class="fas fa-book-open"></i> Course Modules</h3>
+                    <ul class="module-list">
+                        <li><a href="#module1" class="module-link active" data-module="1">
+                            <span class="module-icon"><i class="fas fa-play"></i></span>
+                            <span>Module 1: What is a Variable?</span>
+                        </a></li>
+                        <li><a href="#module2" class="module-link locked" data-module="2">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 2: Variable Naming Rules</span>
+                        </a></li>
+                        <li><a href="#module3" class="module-link locked" data-module="3">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 3: Data Types</span>
+                        </a></li>
+                        <li><a href="#module4" class="module-link locked" data-module="4">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 4: Type Casting</span>
+                        </a></li>
+                        <li><a href="#module5" class="module-link locked" data-module="5">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 5: Basic Input/Output</span>
+                        </a></li>
+                        <li><a href="#final-quiz" class="module-link locked" data-module="final">
+                            <span class="module-icon"><i class="fas fa-code"></i></span>
+                            <span>Coding Session</span>
+                        </a></li>
+                    </ul>
+                </aside>
+
+                <div class="content-area">
+                    
+                    <!-- MODULE 1: What is a Variable? -->
+                    <section id="module1" class="module-section">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">01</span>
+                                <h2>What is a Variable?</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn what variables are in Python and how to create them. Variables are the foundation of every Python program.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> 1.1 Understanding Variables</h4>
+                            <p>A variable is like a container that stores data. Think of it as a labeled box where you can put information.</p>
+                            <ul>
+                                <li>Variables hold values that can change during program execution</li>
+                                <li>You don't need to declare the type of a variable in Python</li>
+                                <li>Python automatically determines the data type based on the value</li>
+                                <li>The <code>=</code> sign is used to assign values to variables</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.2 Creating Variables</h4>
+                            <p>In Python, creating a variable is simple - just give it a name and assign a value using the equals sign (=).</p>
+                            <ul>
+                                <li><code>name = "KLEV"</code> - Creates a string variable</li>
+                                <li><code>age = 25</code> - Creates an integer variable</li>
+                                <li><code>price = 19.99</code> - Creates a decimal number</li>
+                                <li><code>is_active = True</code> - Creates a boolean variable</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.3 Viewing Variable Values</h4>
+                            <p>Use the print() function to display the value stored in a variable.</p>
+                            <ul>
+                                <li><code>print(variable_name)</code> - Displays the value</li>
+                                <li>You can print multiple values separated by commas</li>
+                                <li>Print helps you debug and understand your code</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-python"></i> variables.py</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code># Creating Variables in Python
+
+# String variable
+name = "KLEV Student"
+print("Name:", name)
+
+# Integer variable
+age = 20
+print("Age:", age)
+
+# Float variable
+height = 5.8
+print("Height:", height)
+
+# Boolean variable
+is_learning = True
+print("Is Learning:", is_learning)
+
+# Print multiple values
+print("Student Details:", name, age, height)</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>Name: KLEV Student
+Age: 20
+Height: 5.8
+Is Learning: True
+Student Details: KLEV Student 20 5.8</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Explanation</h3>
+                            <ul>
+                                <li><code>=</code> - Assignment operator (stores value in variable)</li>
+                                <li><code>print()</code> - Function to display output</li>
+                                <li><code>variable</code> - Container that holds data</li>
+                                <li><code>:</code> - Colon marks the start of a code block</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will understand what variables are, how to create them using the assignment operator, and how to display their values using print().</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(1)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module1" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 1 Quiz</h3>
+                                <form id="quiz-form-1">
+                                    <div class="question">
+                                        <p>1. What is a variable in Python?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> A fixed number</label>
+                                        <label><input type="radio" name="q1" value="correct"> A container that stores data</label>
+                                        <label><input type="radio" name="q1" value="wrong"> A type of function</label>
+                                        <label><input type="radio" name="q1" value="wrong"> A loop statement</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Which symbol is used to assign a value to a variable?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> ==</label>
+                                        <label><input type="radio" name="q2" value="wrong"> +</label>
+                                        <label><input type="radio" name="q2" value="correct"> =</label>
+                                        <label><input type="radio" name="q2" value="wrong"> -</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What function displays a variable's value?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> display()</label>
+                                        <label><input type="radio" name="q3" value="correct"> print()</label>
+                                        <label><input type="radio" name="q3" value="wrong"> show()</label>
+                                        <label><input type="radio" name="q3" value="wrong"> output()</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What will happen if you run: x = 5?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> It will print 5</label>
+                                        <label><input type="radio" name="q4" value="wrong"> It will cause an error</label>
+                                        <label><input type="radio" name="q4" value="correct"> It creates a variable x with value 5</label>
+                                        <label><input type="radio" name="q4" value="wrong"> It compares x to 5</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Can variables change their value during program execution?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> No, never</label>
+                                        <label><input type="radio" name="q5" value="correct"> Yes, variables can be reassigned</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Only string variables</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Only numbers</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(1)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-1" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 2: Variable Naming Rules -->
+                    <section id="module2" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">02</span>
+                                <h2>Variable Naming Rules</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn the rules and best practices for naming variables in Python. Good variable names make your code readable.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> 2.1 Valid Variable Names</h4>
+                            <p>Python has specific rules for valid variable names:</p>
+                            <ul>
+                                <li>Must start with a letter (a-z, A-Z) or underscore (_)</li>
+                                <li>Can contain letters, numbers (0-9), and underscores</li>
+                                <li>Case-sensitive (age, Age, and AGE are different)</li>
+                                <li>Cannot be a Python keyword (if, for, while, etc.)</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 2.2 Best Practices</h4>
+                            <p>Follow these conventions for better code:</p>
+                            <ul>
+                                <li>Use snake_case: <code>student_name</code> not <code>studentName</code></li>
+                                <li>Choose descriptive names: <code>age</code> not <code>a</code></li>
+                                <li>Start with lowercase letter</li>
+                                <li>Avoid single letters except in loops (i, j, k)</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 2.3 Invalid Names</h4>
+                            <p>These variable names will cause errors:</p>
+                                <ul>
+                                <li>Starting with number: <code>2name</code></li>
+                                <li>Containing spaces: <code>my variable</code></li>
+                                <li>Using special characters: <code>my-variable</code></li>
+                                <li>Python keywords: <code>class</code>, <code>if</code></li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-python"></i> naming.py</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code># Valid Variable Names
+student_name = "Alice"
+age = 22
+_is_active = True
+course1 = "Python"
+
+print("Valid names:")
+print("student_name:", student_name)
+print("age:", age)
+print("_is_active:", _is_active)
+print("course1:", course1)
+
+# Python automatically checks invalid names
+# These would cause errors:
+# 2name = "Bob"       # Can't start with number
+# my-variable = "Hi"  # Can't use hyphen
+# class = "Math"      # Can't use keyword</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>Valid names:
+student_name: Alice
+age: 22
+_is_active: True
+course1: Python</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Explanation</h3>
+                            <ul>
+                                <li><code>snake_case</code> - Words separated by underscores</li>
+                                <li><code>case-sensitive</code> - Upper and lower case are different</li>
+                                <li><code>keyword</code> - Reserved word in Python</li>
+                                <li><code>identifier</code> - Name used to identify variable</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will be able to create valid variable names, understand Python naming conventions, and avoid common naming mistakes.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(2)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module2" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 2 Quiz</h3>
+                                <form id="quiz-form-2">
+                                    <div class="question">
+                                        <p>1. Which is a valid variable name?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> 2name</label>
+                                        <label><input type="radio" name="q1" value="wrong"> my-variable</label>
+                                        <label><input type="radio" name="q1" value="correct"> student_name</label>
+                                        <label><input type="radio" name="q1" value="wrong"> class</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What is snake_case?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> studentName</label>
+                                        <label><input type="radio" name="q2" value="wrong"> StudentName</label>
+                                        <label><input type="radio" name="q2" value="correct"> student_name</label>
+                                        <label><input type="radio" name="q2" value="wrong"> STUDENT_NAME</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. Are Python variable names case-sensitive?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> No</label>
+                                        <label><input type="radio" name="q3" value="correct"> Yes</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Only numbers</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Only strings</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Which name is NOT valid?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> _private</label>
+                                        <label><input type="radio" name="q4" value="wrong"> name2</label>
+                                        <label><input type="radio" name="q4" value="wrong"> my_var</label>
+                                        <label><input type="radio" name="q4" value="correct"> if</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Which is the recommended naming style in Python?</p>
+                                        <label><input type="radio" name="qwrong"> camelCase5" value="</label>
+                                        <label><input type="radio" name="q5" value="wrong"> PascalCase</label>
+                                        <label><input type="radio" name="q5" value="correct"> snake_case</label>
+                                        <label><input type="radio" name="q5" value="wrong"> ALL_CAPS</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(2)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-2" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 3: Data Types -->
+                    <section id="module3" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">03</span>
+                                <h2>Data Types</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn about the four basic data types in Python: integers, floats, strings, and booleans.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> 3.1 Integer (int)</h4>
+                            <p>Whole numbers without decimals:</p>
+                            <ul>
+                                <li>Examples: 1, 42, -5, 1000, 0</li>
+                                <li>Used for counting and whole number operations</li>
+                                <li>No limit to how large it can be in Python</li>
+                                <li>Created by assigning a whole number: <code>count = 10</code></li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 3.2 Float (float)</h4>
+                            <p>Numbers with decimal points:</p>
+                            <ul>
+                                <li>Examples: 3.14, -0.5, 2.0, 99.99</li>
+                                <li>Used for measurements and precise calculations</li>
+                                <li>Can be positive or negative</li>
+                                <li>Created by assigning a decimal: <code>price = 19.99</code></li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 3.3 String (str)</h4>
+                            <p>Text data enclosed in quotes:</p>
+                            <ul>
+                                <li>Examples: "Hello", 'Python', "123"</li>
+                                <li>Can use single '' or double "" quotes</li>
+                                <li>Can contain letters, numbers, and symbols</li>
+                                <li>Strings are immutable (can't be changed after creation)</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 3.4 Boolean (bool)</h4>
+                            <p>True or False values:</p>
+                            <ul>
+                                <li>Only two values: True or False</li>
+                                <li>Used for decisions and conditions</li>
+                                <li>Must be capitalized (True, not true)</li>
+                                <li>Often result from comparisons</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-python"></i> datatypes.py</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code># Data Types in Python
+
+# Integer - whole numbers
+student_count = 25
+print("Integer:", student_count)
+print("Type:", type(student_count))
+
+# Float - decimal numbers
+price = 19.99
+print("\nFloat:", price)
+print("Type:", type(price))
+
+# String - text
+greeting = "Hello KLEV!"
+print("\nString:", greeting)
+print("Type:", type(greeting))
+
+# Boolean - True/False
+is_enrolled = True
+print("\nBoolean:", is_enrolled)
+print("Type:", type(is_enrolled))
+
+# Check types using type()
+print("\n--- Type Checking ---")
+print("Type of 42:", type(42))
+print("Type of 3.14:", type(3.14))
+print("Type of 'Hi':", type('Hi'))
+print("Type of True:", type(True))</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>Integer: 25
+Type: <class 'int'>
+
+Float: 19.99
+Type: <class 'float'>
+
+String: Hello KLEV!
+Type: <class 'str'>
+
+Boolean: True
+Type: <class 'bool'>
+
+--- Type Checking ---
+Type of 42: <class 'int'>
+Type of 3.14: <class 'float'>
+Type of 'Hi': <class 'str'>
+Type of True: <class 'bool'></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Explanation</h3>
+                            <ul>
+                                <li><code>int</code> - Integer data type (whole numbers)</li>
+                                <li><code>float</code> - Floating-point data type (decimals)</li>
+                                <li><code>str</code> - String data type (text)</li>
+                                <li><code>bool</code> - Boolean data type (True/False)</li>
+                                <li><code>type()</code> - Function to check data type</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will be able to identify and use the four basic Python data types (int, float, str, bool) and check their types using type().</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(3)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module3" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 3 Quiz</h3>
+                                <form id="quiz-form-3">
+                                    <div class="question">
+                                        <p>1. What data type is 3.14?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> int</label>
+                                        <label><input type="radio" name="q1" value="correct"> float</label>
+                                        <label><input type="radio" name="q1" value="wrong"> str</label>
+                                        <label><input type="radio" name="q1" value="wrong"> bool</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What data type is "Hello"?</p>
+                                        <label><input type="radio" name="q2" value="correct"> str</label>
+                                        <label><input type="radio" name="q2" value="wrong"> int</label>
+                                        <label><input type="radio" name="q2" value="wrong"> text</label>
+                                        <label><input type="radio" name="q2" value="wrong"> char</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What is the result of type(True)?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> <class 'int'></label>
+                                        <label><input type="radio" name="q3" value="wrong"> <class 'str'></label>
+                                        <label><input type="radio" name="q3" value="correct"> <class 'bool'></label>
+                                        <label><input type="radio" name="q3" value="wrong"> <class 'float'></label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Which is an integer?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> "42"</label>
+                                        <label><input type="radio" name="q4" value="correct"> 42</label>
+                                        <label><input type="radio" name="q4" value="wrong"> 42.0</label>
+                                        <label><input type="radio" name="q4" value="wrong"> True</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. What does bool represent?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> Numbers</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Text</label>
+                                        <label><input type="radio" name="q5" value="correct"> True or False</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Letters</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(3)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-3" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 4: Type Casting -->
+                    <section id="module4" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">04</span>
+                                <h2>Type Casting</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn how to convert one data type to another using type casting functions.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> 4.1 What is Type Casting?</h4>
+                            <p>Type casting converts a value from one data type to another:</p>
+                            <ul>
+                                <li>Useful when you need to perform operations between different types</li>
+                                <li>Helps validate and clean input data</li>
+                                <li>Python provides built-in functions for casting</li>
+                                <li>Some conversions may lose information</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 4.2 int(), float(), str()</h4>
+                            <p>Common type conversion functions:</p>
+                            <ul>
+                                <li><code>int(x)</code> - Converts x to integer</li>
+                                <li><code>float(x)</code> - Converts x to float</li>
+                                <li><code>str(x)</code> - Converts x to string</li>
+                                <li><code>bool(x)</code> - Converts x to boolean</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 4.3 Common Conversions</h4>
+                            <p>Practical examples of type casting:</p>
+                            <ul>
+                                <li>String to int: <code>int("42")</code> → 42</li>
+                                <li>Int to string: <code>str(42)</code> → "42"</li>
+                                <li>String to float: <code>float("3.14")</code> → 3.14</li>
+                                <li>Int to float: <code>float(5)</code> → 5.0</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-python"></i> casting.py</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code># Type Casting in Python
+
+# String to Integer
+num_str = "25"
+num_int = int(num_str)
+print("String to int:", num_int, type(num_int))
+
+# Integer to String
+age = 20
+age_str = str(age)
+print("Int to string:", age_str, type(age_str))
+
+# String to Float
+price_str = "19.99"
+price = float(price_str)
+print("String to float:", price, type(price))
+
+# Integer to Float
+quantity = 5
+quantity_float = float(quantity)
+print("Int to float:", quantity_float, type(quantity_float))
+
+# Float to Integer (loses decimal)
+pi = 3.99
+pi_int = int(pi)
+print("Float to int:", pi_int, type(pi_int))
+
+# Using input() with casting
+user_input = input("Enter a number: ")
+user_num = int(user_input)
+print("Doubled:", user_num * 2)</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>String to int: 25 <class 'int'>
+Int to string: 20 <class 'str'>
+String to float: 19.99 <class 'float'>
+Int to float: 5.0 <class 'float'>
+Float to int: 3 <class 'int'>
+Enter a number: 10
+Doubled: 20</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Explanation</h3>
+                            <ul>
+                                <li><code>int()</code> - Converts to integer</li>
+                                <li><code>float()</code> - Converts to decimal number</li>
+                                <li><code>str()</code> - Converts to text</li>
+                                <li><code>bool()</code> - Converts to True/False</li>
+                                <li><code>type()</code> - Shows the data type</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will be able to convert between different data types using int(), float(), str(), and understand when to use type casting in your programs.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(4)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module4" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 4 Quiz</h3>
+                                <form id="quiz-form-4">
+                                    <div class="question">
+                                        <p>1. What does int("10") return?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> "10"</label>
+                                        <label><input type="radio" name="q1" value="wrong"> 10.0</label>
+                                        <label><input type="radio" name="q1" value="correct"> 10</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Error</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What does str(5) return?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> 5</label>
+                                        <label><input type="radio" name="q2" value="wrong"> 5.0</label>
+                                        <label><input type="radio" name="q2" value="correct"> "5"</label>
+                                        <label><input type="radio" name="q2" value="wrong"> True</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What happens with int(3.99)?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> 4</label>
+                                        <label><input type="radio" name="q3" value="correct"> 3 (decimal lost)</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Error</label>
+                                        <label><input type="radio" name="q3" value="wrong"> 3.99</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Which function converts to decimal?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> int()</label>
+                                        <label><input type="radio" name="q4" value="wrong"> str()</label>
+                                        <label><input type="radio" name="q4" value="correct"> float()</label>
+                                        <label><input type="radio" name="q4" value="wrong"> bool()</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. float(8) returns?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> 8</label>
+                                        <label><input type="radio" name="q5" value="correct"> 8.0</label>
+                                        <label><input type="radio" name="q5" value="wrong"> "8"</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Error</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(4)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-4" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 5: Basic Input and Output -->
+                    <section id="module5" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">05</span>
+                                <h2>Basic Input and Output</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn how to get input from users and display output in Python using input() and print() functions.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> 5.1 The print() Function</h4>
+                            <p>Display output to the user:</p>
+                            <ul>
+                                <li><code>print("Hello")</code> - Prints text</li>
+                                <li><code>print(variable)</code> - Prints variable value</li>
+                                <li><code>print("Text", variable)</code> - Prints multiple items</li>
+                                <li><code>print("Num:", 5 + 3)</code> - Prints expression result</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 5.2 The input() Function</h4>
+                            <p>Get input from the user:</p>
+                            <ul>
+                                <li><code>name = input()</code> - Gets user input</li>
+                                <li><code>name = input("Enter name: ")</code> - Shows prompt</li>
+                                <li>input() always returns a string</li>
+                                <li>Use type casting for numbers: <code>int(input())</code></li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 5.3 String Formatting</h4>
+                            <p>Format output nicely:</p>
+                            <ul>
+                                <li><code>f-strings</code>: <code>f"Hello {name}"</code></li>
+                                <li><code>.format()</code>: <code>"Hello {}".format(name)</code></li>
+                                <li>Concatenation: <code>"Hello " + name</code></li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-python"></i> input_output.py</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code># Basic Input and Output
+
+# Simple print
+print("Welcome to KLEV!")
+print("Learning Python is fun!")
+
+# Print with variables
+name = "Alice"
+age = 20
+print("Name:", name)
+print("Age:", age)
+
+# Print multiple items
+print("Student:", name, "Age:", age)
+
+# Input - note: input returns string
+user_name = input("Enter your name: ")
+print(f"Hello, {user_name}!")
+
+# Input with type casting
+user_age = int(input("Enter your age: "))
+print(f"You are {user_age} years old")
+
+# Simple calculation
+birth_year = 2024 - user_age
+print(f"You were born in {birth_year}")
+
+# Using .format()
+message = "Welcome {} to KLEV!".format(user_name)
+print(message)</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>Welcome to KLEV!
+Learning Python is fun!
+Name: Alice
+Age: 20
+Student: Alice Age: 20
+Enter your name: Bob
+Hello, Bob!
+Enter your age: 25
+You are 25 years old
+You were born in 1999
+Welcome Bob to KLEV!</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Explanation</h3>
+                            <ul>
+                                <li><code>print()</code> - Displays output to screen</li>
+                                <li><code>input()</code> - Gets user input as string</li>
+                                <li><code>f-string</code> - Format strings: f"Text {variable}"</li>
+                                <li><code>.format()</code> - String formatting method</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will be able to use input() to get user data, use print() to display output, and format strings for clean presentation.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(5)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module5" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 5 Quiz</h3>
+                                <form id="quiz-form-5">
+                                    <div class="question">
+                                        <p>1. What does input() always return?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> Integer</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Float</label>
+                                        <label><input type="radio" name="q1" value="correct"> String</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Boolean</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. How do you get an integer from input?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> input(int)</label>
+                                        <label><input type="radio" name="q2" value="wrong"> int = input()</label>
+                                        <label><input type="radio" name="q2" value="correct"> int(input())</label>
+                                        <label><input type="radio" name="q2" value="wrong"> input().int()</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What is an f-string?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> A function</label>
+                                        <label><input type="radio" name="q3" value="wrong"> A loop</label>
+                                        <label><input type="radio" name="q3" value="correct"> Formatted string literal</label>
+                                        <label><input type="radio" name="q3" value="wrong"> A variable</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What prints: print("Hi", "there")?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> Hithere</label>
+                                        <label><input type="radio" name="q4" value="wrong"> "Hi there"</label>
+                                        <label><input type="radio" name="q4" value="correct"> Hi there</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Error</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. How to show a prompt with input?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> input prompt="Name:"</label>
+                                        <label><input type="radio" name="q5" value="wrong"> input:("Name:")</label>
+                                        <label><input type="radio" name="q5" value="correct"> input("Name: ")</label>
+                                        <label><input type="radio" name="q5" value="wrong"> ask("Name: ")</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(5)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-5" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- FINAL CODING SESSION -->
+                    <section id="final-quiz" class="module-section locked">
+                        <div class="module-card coding-session-card">
+                            <div class="module-header">
+                                <span class="module-number"><i class="fas fa-code"></i></span>
+                                <h2>Coding Session</h2>
+                            </div>
+                            
+                            <div class="coding-intro">
+                                <div class="coding-badge">
+                                    <i class="fas fa-rocket"></i>
+                                    <span>Unlock Your Certificate!</span>
+                                </div>
+                                <p>Congratulations on completing all 5 modules! Write Python code that demonstrates your understanding of variables and data types.</p>
+                            </div>
+
+                            <h3><i class="fas fa-clipboard-list"></i> Coding Requirements</h3>
+                            <p>Write Python code that includes all the required elements:</p>
+                            <ul class="requirements-list">
+                                <li><i class="fas fa-check"></i> Define at least one variable</li>
+                                <li><i class="fas fa-check"></i> Use at least 2 different data types (int, float, str, bool)</li>
+                                <li><i class="fas fa-check"></i> Use type casting (int(), float(), str())</li>
+                                <li><i class="fas fa-check"></i> Use <code>print()</code> to display output</li>
+                                <li><i class="fas fa-check"></i> Use an <code>if</code> statement for a decision</li>
+                                <li><i class="fas fa-check"></i> Write a complete, working program</li>
+                            </ul>
+
+                            <div class="coding-quiz">
+                                <div class="editor-header">
+                                    <div class="editor-tabs">
+                                        <span class="editor-tab active"><i class="fab fa-python"></i> solution.py</span>
+                                    </div>
+                                    <div class="editor-status" id="code-status">
+                                        <i class="fas fa-circle"></i> Ready
+                                    </div>
+                                </div>
+                                <textarea id="codeInput" rows="18"
+placeholder="Write your Python code here...
+
+Example:
+# Variables and Data Types
+name = "KLEV Student"
+age = 20
+height = 5.8
+
+print("Student Info:")
+print("Name:", name)
+print("Age:", age)
+
+# Type casting
+age_str = str(age)
+print("Age as string:", age_str)
+
+# Simple decision
+if age >= 18:
+    print("Adult student")">
+</textarea>
+                                <div class="coding-actions">
+                                    <button class="btn btn-primary submit-coding-quiz" onclick="validateCode()">
+                                        <i class="fas fa-play"></i> Validate Code
+                                    </button>
+                                </div>
+                                <div id="coding-result" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CERTIFICATE SECTION -->
+                    <section id="certificate" class="module-section locked">
+                        <div class="module-card">
+                            <div class="celebration-header">
+                                <div class="celebration-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <h2>Congratulations!</h2>
+                                <p>You have successfully completed the Variables & Data Types Course!</p>
+                            </div>
+                            
+                            <div class="certificate-section">
+                                <div class="certificate-preview">
+                                    <div class="certificate premium-certificate">
+                                        <div class="cert-watermark">KE</div>
+                                        <div class="cert-border-outer">
+                                            <div class="cert-border-middle">
+                                                <div class="cert-border-gold">
+                                                    <div class="cert-corner-top-left"></div>
+                                                    <div class="cert-corner-top-right"></div>
+                                                    <div class="cert-corner-bottom-left"></div>
+                                                    <div class="cert-corner-bottom-right"></div>
+                                                    <div class="cert-content">
+                                                        <div class="cert-logo">
+                                                            <div class="ke-logo">
+                                                                <span class="ke-text">KE</span>
+                                                            </div>
+                                                            <h2 class="company-name">KLEV</h2>
+                                                            <p class="cert-tagline">Smart Learning. No Noise.</p>
+                                                        </div>
+                                                        
+                                                        <div class="cert-title">
+                                                            <h3>Certificate of Completion</h3>
+                                                            <div class="title-line"></div>
+                                                        </div>
+                                                        
+                                                        <div class="cert-golden-badge">
+                                                            <div class="badge-outer">
+                                                                <div class="badge-inner">
+                                                                    <i class="fas fa-star"></i>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <div class="cert-body">
+                                                            <p class="cert-text">This is to certify that</p>
+                                                            <h4 id="student-name" class="student-name">Student Name</h4>
+                                                            <p class="cert-text">has successfully completed the course</p>
+                                                            <h5 class="course-name">Variables & Data Types</h5>
+                                                            <p class="completion-line">Demonstrated strong understanding of Python variables and data types.</p>
+                                                            <p class="completion-line">Successfully completed all required modules and coding assessments.</p>
+                                                        </div>
+                                                        
+                                                        <div class="cert-footer">
+                                                            <div class="cert-id">
+                                                                <span>Certificate ID: </span>
+                                                                <span id="cert-id">KLEV-XXXXXXXX</span>
+                                                            </div>
+                                                            
+                                                            <div class="cert-signature-date">
+                                                                <div class="signature-block">
+                                                                    <p class="signature-label">CEO Signature</p>
+                                                                    <p class="ceo-name">Kavana B Raj</p>
+                                                                    <p class="signature-title">Founder & CEO</p>
+                                                                </div>
+                                                                <div class="date-block">
+                                                                    <p class="date-label">Completion Date</p>
+                                                                    <p id="cert-date" class="completion-date">DD Month YYYY</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="certificate-actions">
+                                    <div class="name-input-container">
+                                        <i class="fas fa-user"></i>
+                                        <input type="text" id="name-input" placeholder="Enter your name for certificate" class="name-input">
+                                    </div>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary btn-download" id="download-cert-btn" onclick="generateCertificate()" disabled>
+                                            <i class="fas fa-download"></i> Download Certificate (PDF)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 KLEV. All rights reserved.</p>
+            <p>KLEV — Smart learning. No noise.</p>
+        </div>
+    </footer>
+
+    <script src="pythonvariables.js"></script>
+</body>
+</html>

@@ -1,0 +1,559 @@
+/* JavaScript Basics Course Styles - Based on pbasic.css pattern */
+
+.module-section {
+    display: none;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.module-section.active {
+    display: block;
+}
+
+.module-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.module-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ffd700, #ffed4e, #ffd700);
+}
+
+.module-card.locked {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+    cursor: not-allowed;
+}
+
+.module-card.locked::after {
+    content: "🔒 Complete previous module";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.module-card.coding-session-card {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.module-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.module-icon {
+    font-size: 2.5rem;
+    margin-right: 15px;
+}
+
+.module-title {
+    flex: 1;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ffd700, #ffed4e);
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+.subtopic {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    backdrop-filter: blur(10px);
+}
+
+.subtopic h4 {
+    color: #ffd700;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.subtopic h4::before {
+    content: attr(data-number);
+    background: #ffd700;
+    color: #333;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 15px;
+    font-size: 0.9rem;
+}
+
+.code-example {
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 15px 0;
+    font-family: 'Courier New', monospace;
+    color: #f8f8f2;
+    position: relative;
+}
+
+.code-output {
+    background: #2d2d2d;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 10px;
+    color: #00ff00;
+    font-family: 'Courier New', monospace;
+}
+
+.keywords {
+    background: rgba(255,215,0,0.2);
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.learning-outcome {
+    background: rgba(0,255,0,0.1);
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 5px solid #00ff00;
+}
+
+.quiz-container {
+    background: white;
+    color: #333;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.question {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.question:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.question label {
+    display: block;
+    margin: 10px 0;
+    cursor: pointer;
+    padding: 12px;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+.question label:hover {
+    background: #f8f9fa;
+}
+
+.coding-quiz {
+    background: #1a1a1a;
+    border-radius: 15px;
+    padding: 25px;
+    color: #f8f8f2;
+}
+
+.editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #333;
+}
+
+.editor-tab {
+    padding: 8px 16px;
+    background: #333;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.editor-tab.active {
+    background: #00d4aa;
+    color: #000;
+}
+
+#codeInput {
+    width: 100%;
+    height: 300px;
+    background: #1e1e1e;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    color: #f8f8f2;
+    resize: vertical;
+}
+
+#codeInput::placeholder {
+    color: #666;
+}
+
+.coding-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.editor-status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.status-valid { background: #00d4aa; color: #000; }
+.status-invalid { background: #ff4757; color: white; }
+.status-checking { background: #ffa502; color: #000; }
+
+.celebration-header {
+    text-align: center;
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    color: #333;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.certificate-section {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.certificate-preview {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.premium-certificate {
+    position: relative;
+}
+
+.cert-watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-15deg);
+    font-size: 8rem;
+    font-weight: bold;
+    color: rgba(102, 126, 234, 0.05);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.cert-border-outer {
+    border: 8px solid;
+    border-image: linear-gradient(45deg, #1e3c72, #2a5298, #1e3c72) 1;
+    border-radius: 25px;
+    padding: 20px;
+    position: relative;
+}
+
+.cert-border-middle {
+    border: 6px solid;
+    border-image: linear-gradient(45deg, #0f3460, #16537e, #0f3460) 1;
+    border-radius: 20px;
+    padding: 15px;
+}
+
+.cert-border-gold {
+    border: 3px solid;
+    border-image: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700) 1;
+    border-radius: 18px;
+    padding: 20px;
+    position: relative;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 50%, #f8f9fa 100%);
+}
+
+.cert-corner-top-left,
+.cert-corner-top-right,
+.cert-corner-bottom-left,
+.cert-corner-bottom-right {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(45deg, #ffd700, #ffed4e);
+}
+
+.cert-corner-top-left { top: 15px; left: 15px; }
+.cert-corner-top-right { top: 15px; right: 15px; }
+.cert-corner-bottom-left { bottom: 15px; left: 15px; }
+.cert-corner-bottom-right { bottom: 15px; right: 15px; }
+
+.cert-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 40px 30px;
+}
+
+.cert-logo {
+    margin-bottom: 30px;
+}
+
+.ke-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    margin-bottom: 15px;
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+}
+
+.ke-logo .ke-text {
+    font-size: 3rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #ffd700 0%, #ffffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.company-name {
+    font-size: 2.5rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 5px;
+}
+
+.cert-tagline {
+    color: #6c757d;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.cert-title h3 {
+    font-size: 2.2rem;
+    color: #1e3c72;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.title-line {
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #ffd700, #ffed4e);
+    margin: 0 auto 30px;
+    border-radius: 2px;
+}
+
+.cert-golden-badge {
+    margin: 40px auto;
+    width: 180px;
+    height: 180px;
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #ffd700 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 40px rgba(255, 215, 0, 0.4);
+    position: relative;
+}
+
+.cert-golden-badge::before {
+    content: '✓';
+    font-size: 4rem;
+    font-weight: bold;
+    color: #1e3c72;
+}
+
+.cert-body {
+    margin: 40px 0;
+}
+
+.cert-text {
+    font-size: 1.3rem;
+    color: #333;
+    margin: 15px 0;
+    font-weight: 300;
+}
+
+.student-name {
+    font-size: 2.5rem;
+    color: #1e3c72;
+    margin: 20px 0;
+    font-weight: 700;
+    font-family: 'Dancing Script', cursive;
+}
+
+.course-name {
+    font-size: 1.6rem;
+    color: #2a5298;
+    margin: 20px 0;
+    font-weight: 600;
+}
+
+.completion-line {
+    font-size: 1.1rem;
+    color: #495057;
+    margin: 10px 0;
+    font-style: italic;
+}
+
+.cert-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 2px solid #dee2e6;
+}
+
+.cert-id {
+    text-align: left;
+}
+
+.cert-id span:first-child {
+    font-weight: 600;
+    color: #6c757d;
+}
+
+.cert-id span:last-child {
+    font-weight: 700;
+    color: #1e3c72;
+    font-family: monospace;
+}
+
+.signature-block {
+    text-align: center;
+    margin-right: 40px;
+}
+
+.signature-label {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+
+.ceo-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #0f3460 !important;
+    font-family: 'Timur Type', serif;
+    margin-bottom: 5px;
+}
+
+.signature-title {
+    font-size: 0.9rem;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.date-block {
+    text-align: right;
+}
+
+.date-label {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+
+.completion-date {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1e3c72;
+}
+
+.download-section {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.download-section input {
+    padding: 12px 20px;
+    border: 2px solid #dee2e6;
+    border-radius: 50px;
+    font-size: 1rem;
+    margin-right: 15px;
+    min-width: 250px;
+}
+
+.download-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .module-card {
+        padding: 20px;
+    }
+    
+    .cert-footer {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .signature-block {
+        margin-right: 0;
+    }
+    
+    .download-section input {
+        min-width: 200px;
+        margin-bottom: 15px;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}

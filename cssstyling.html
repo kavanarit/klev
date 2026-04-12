@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Styling Course - KLEV</title>
+    <link rel="stylesheet" href="css/cssstyling.css">
+    <!-- jsPDF Library for Certificate Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-flex">
+                <div class="logo">
+                    <a href="index.html"><span>KLEV</span> - CSS Styling</a>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="#modules">Modules</a>
+                    <a href="#progress">Progress</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="course-main">
+        <div class="container">
+            <!-- Course Header -->
+            <div class="course-header">
+                <h1>CSS Styling Course</h1>
+                <p class="course-description">Master the art of styling web pages with CSS - from basic selectors to responsive layouts.</p>
+                
+                <!-- Progress Bar -->
+                <div class="progress-container" id="progress">
+                    <div class="progress-label">
+                        <span>Course Progress</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar Layout -->
+            <div class="course-layout">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <h3>Course Modules</h3>
+                    <ul class="module-list">
+                        <li><a href="#module1" class="module-link active" data-module="1">Module 1: CSS Syntax & Selectors</a></li>
+                        <li><a href="#module2" class="module-link locked" data-module="2">Module 2: Colors & Text</a></li>
+                        <li><a href="#module3" class="module-link locked" data-module="3">Module 3: The Box Model</a></li>
+                        <li><a href="#module4" class="module-link locked" data-module="4">Module 4: Layout Techniques</a></li>
+                        <li><a href="#module5" class="module-link locked" data-module="5">Module 5: Responsive Design</a></li>
+                        <li><a href="#final-quiz" class="module-link locked" data-module="final">Final Coding Quiz</a></li>
+                    </ul>
+                </aside>
+
+                <!-- Content Area -->
+                <div class="content-area">
+                    <!-- Module 1: CSS Syntax & Selectors -->
+                    <section id="module1" class="module-section">
+                        <div class="module-card">
+                            <h2>Module 1: CSS Syntax & Selectors</h2>
+                            
+                            <h3>Module Overview</h3>
+                            <p>This module introduces CSS (Cascading Style Sheets) as the language used to style and layout web pages. Learners understand how CSS works with HTML and how to write proper CSS syntax.</p>
+
+                            <h3>1.1 Basic CSS Syntax</h3>
+                            <p>CSS (Cascading Style Sheets) is used to control the visual presentation of HTML elements. A CSS rule consists of a <strong>selector</strong> and a <strong>declaration block</strong> containing properties and values.</p>
+
+                            <h3>1.2 Element Selectors</h3>
+                            <p>Element selectors target HTML tags directly. When you use an element selector, all instances of that element will be styled.</p>
+
+                            <h3>1.3 Class Selectors</h3>
+                            <p>Class selectors start with a dot (.) and can be reused on multiple elements. Classes allow you to apply the same style to different HTML elements.</p>
+
+                            <h3>1.4 ID Selectors</h3>
+                            <p>ID selectors start with a hash (#) and should be unique on a page. Use IDs for elements that appear only once.</p>
+
+                            <h3>1.5 Grouping & Universal Selectors</h3>
+                            <p>Grouping selectors let you apply the same style to multiple elements. The universal selector (*) targets all elements on the page.</p>
+
+                            <h3>Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>
+/* Element Selector */
+h1 {
+    color: blue;
+}
+
+/* Class Selector */
+.highlight {
+    background-color: yellow;
+}
+
+/* ID Selector */
+#header {
+    font-size: 24px;
+}
+
+/* Grouping Selectors */
+h1, h2, h3 {
+    font-family: Arial;
+}
+
+/* Universal Selector */
+* {
+    margin: 0;
+    padding: 0;
+}
+</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4>Output</h4>
+                                    <div class="output-box">
+                                        <h1 style="color: blue; font-family: Arial;">Heading 1 (Blue)</h1>
+                                        <h2 style="font-family: Arial;">Heading 2</h2>
+                                        <p class="highlight" style="background-color: yellow; padding: 10px;">This paragraph has a yellow background (class)</p>
+                                        <div id="header" style="font-size: 24px; padding: 10px; border: 1px solid #ccc;">This is a header div (ID)</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3>Properties Used & Explanation</h3>
+                            <ul>
+                                <li><code>color</code> → Changes text color</li>
+                                <li><code>background-color</code> → Sets background color</li>
+                                <li><code>font-size</code> → Changes text size</li>
+                                <li><code>font-family</code> → Changes text font</li>
+                                <li><code>margin</code> → Space outside element</li>
+                                <li><code>padding</code> → Space inside element</li>
+                            </ul>
+
+                            <h3>Learning Outcome</h3>
+                            <p>Learners will be able to write basic CSS rules, use element, class, and ID selectors, and understand the difference between them.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(1)">Start Quiz</button>
+                            
+                            <!-- Quiz Section -->
+                            <div id="quiz-module1" class="quiz-section" style="display: none;">
+                                <h3>Module 1 Quiz</h3>
+                                <form id="quiz-form-1">
+                                    <div class="question">
+                                        <p>1. What does CSS stand for?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> Computer Style Sheets</label>
+                                        <label><input type="radio" name="q1" value="correct"> Cascading Style Sheets</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Creative Style Sheets</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Colorful Style Sheets</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What is the correct CSS syntax?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> {p: color: blue;}</label>
+                                        <label><input type="radio" name="q2" value="wrong"> p {color: blue}</label>
+                                        <label><input type="radio" name="q2" value="correct"> p { color: blue; }</label>
+                                        <label><input type="radio" name="q2" value="wrong"> p = color: blue;</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. Which selector targets a class?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> #highlight</label>
+                                        <label><input type="radio" name="q3" value="wrong"> p</label>
+                                        <label><input type="radio" name="q3" value="correct"> .highlight</label>
+                                        <label><input type="radio" name="q3" value="wrong"> *highlight</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Which selector targets an ID?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> .header</label>
+                                        <label><input type="radio" name="q4" value="wrong"> header</label>
+                                        <label><input type="radio" name="q4" value="wrong"> *header</label>
+                                        <label><input type="radio" name="q4" value="correct"> #header</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. What does the universal selector (*) target?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> Only headings</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Only paragraphs</label>
+                                        <label><input type="radio" name="q5" value="correct"> All elements</label>
+                                        <label><input type="radio" name="q5" value="wrong"> No elements</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(1)">Submit Quiz</button>
+                                </form>
+                                <div id="quiz-result-1" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Module 2: Colors, Backgrounds & Text Styling -->
+                    <section id="module2" class="module-section locked">
+                        <div class="module-card">
+                            <h2>Module 2: Colors, Backgrounds & Text Styling</h2>
+                            
+                            <h3>Module Overview</h3>
+                            <p>This module teaches learners how to apply colors, backgrounds, and text styling to HTML elements using CSS properties.</p>
+
+                            <h3>2.1 Text Color</h3>
+                            <p>The <code>color</code> property changes the color of text. You can use color names, hex codes, RGB, or HSL values.</p>
+
+                            <h3>2.2 Background Color</h3>
+                            <p>The <code>background-color</code> property sets the background color of an element. It can be any valid CSS color value.</p>
+
+                            <h3>2.3 Background Images</h3>
+                            <p>The <code>background-image</code> property sets an image as the background. Use <code>background-size</code> to control the image size.</p>
+
+                            <h3>2.4 Font Family, Size, Weight</h3>
+                            <p>CSS provides multiple font properties: <code>font-family</code> for the font type, <code>font-size</code> for size, and <code>font-weight</code> for thickness.</p>
+
+                            <h3>2.5 Text Alignment & Decoration</h3>
+                            <p>Use <code>text-align</code> to align text (left, right, center, justify) and <code>text-decoration</code> for underlines, overlines, or line-through.</p>
+
+                            <h3>Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>
+/* Text Color */
+.text-blue {
+    color: #0066cc;
+}
+
+/* Background Color */
+.bg-yellow {
+    background-color: #fffacd;
+}
+
+/* Background Image */
+.hero {
+    background-image: url('bg.jpg');
+    background-size: cover;
+}
+
+/* Font Properties */
+.custom-font {
+    font-family: 'Georgia', serif;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Text Alignment */
+.center-text {
+    text-align: center;
+    text-decoration: underline;
+}
+</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4>Output</h4>
+                                    <div class="output-box">
+                                        <p style="color: #0066cc;">Blue text (#0066cc)</p>
+                                        <div style="background-color: #fffacd; padding: 15px; margin: 10px 0;">Yellow background</div>
+                                        <div style="font-family: Georgia, serif; font-size: 18px; font-weight: bold; margin: 10px 0;">Georgia Bold Text (18px)</div>
+                                        <div style="text-align: center; text-decoration: underline; padding: 10px; border: 1px dashed #ccc;">Centered & Underlined</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3>Properties Used & Explanation</h3>
+                            <ul>
+                                <li><code>color</code> → Text color</li>
+                                <li><code>background-color</code> → Background color</li>
+                                <li><code>background-image</code> → Background image URL</li>
+                                <li><code>background-size</code> → Size of background image</li>
+                                <li><code>font-family</code> → Font type</li>
+                                <li><code>font-size</code> → Font size</li>
+                                <li><code>font-weight</code> → Font thickness (bold/normal)</li>
+                                <li><code>text-align</code> → Text alignment</li>
+                                <li><code>text-decoration</code> → Text decoration (underline)</li>
+                            </ul>
+
+                            <h3>Learning Outcome</h3>
+                            <p>After completing this module, learners will be able to style text and backgrounds using various CSS color formats and font properties.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(2)">Start Quiz</button>
+                            
+                            <!-- Quiz Section -->
+                            <div id="quiz-module2" class="quiz-section" style="display: none;">
+                                <h3>Module 2 Quiz</h3>
+                                <form id="quiz-form-2">
+                                    <div class="question">
+                                        <p>1. Which property changes the text color?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> text-color</label>
+                                        <label><input type="radio" name="q1" value="wrong"> font-color</label>
+                                        <label><input type="radio" name="q1" value="correct"> color</label>
+                                        <label><input type="radio" name="q1" value="wrong"> foreground-color</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Which property changes the background color?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> bg-color</label>
+                                        <label><input type="radio" name="q2" value="correct"> background-color</label>
+                                        <label><input type="radio" name="q2" value="wrong"> color</label>
+                                        <label><input type="radio" name="q2" value="wrong"> page-color</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. How do you set a background image?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> background: url('image.jpg')</label>
+                                        <label><input type="radio" name="q3" value="wrong"> image: 'image.jpg'</label>
+                                        <label><input type="radio" name="q3" value="correct"> background-image: url('image.jpg')</label>
+                                        <label><input type="radio" name="q3" value="wrong"> src: 'image.jpg'</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Which property changes font size?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> font-style</label>
+                                        <label><input type="radio" name="q4" value="wrong"> text-size</label>
+                                        <label><input type="radio" name="q4" value="correct"> font-size</label>
+                                        <label><input type="radio" name="q4" value="wrong"> size</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Which property is used to center text?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> text-center</label>
+                                        <label><input type="radio" name="q5" value="wrong"> align</label>
+                                        <label><input type="radio" name="q5" value="correct"> text-align</label>
+                                        <label><input type="radio" name="q5" value="wrong"> center</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(2)">Submit Quiz</button>
+                                </form>
+                                <div id="quiz-result-2" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Module 3: The Box Model -->
+                    <section id="module3" class="module-section locked">
+                        <div class="module-card">
+                            <h2>Module 3: The Box Model</h2>
+                            
+                            <h3>Module Overview</h3>
+                            <p>Every HTML element is a rectangular box. The CSS box model describes how these boxes are sized and spaced. Understanding the box model is essential for layout and spacing.</p>
+
+                            <h3>3.1 Content</h3>
+                            <p>The <strong>content</strong> area is where text and images appear. Its size is determined by <code>width</code> and <code>height</code> properties.</p>
+
+                            <h3>3.2 Padding</h3>
+                            <p><strong>Padding</strong> is the space between the content and the element's border. It creates internal spacing inside the element.</p>
+
+                            <h3>3.3 Border</h3>
+                            <p>The <strong>border</strong> surrounds the padding and content. You can set border width, style, and color.</p>
+
+                            <h3>3.4 Margin</h3>
+                            <p><strong>Margin</strong> is the space outside the border, creating separation between elements. Margins collapse vertically.</p>
+
+                            <h3>3.5 Box Sizing</h3>
+                            <p>The <code>box-sizing</code> property controls how width and height are calculated. Use <code>border-box</code> to include padding and border in the element's total width.</p>
+
+                            <h3>Visual Explanation with Code Example</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>
+/* Default box model (content-box) */
+.box1 {
+    width: 200px;
+    padding: 20px;
+    border: 5px solid blue;
+    margin: 10px;
+    /* Total width: 200 + 40 + 10 = 250px */
+}
+
+/* Better box model (border-box) */
+.box2 {
+    width: 200px;
+    padding: 20px;
+    border: 5px solid green;
+    margin: 10px;
+    box-sizing: border-box;
+    /* Total width stays 200px */
+}
+</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4>Visual Box Model</h4>
+                                    <div class="output-box">
+                                        <div style="margin: 10px; padding: 20px; border: 5px solid #2563eb; background: #eff6ff;">
+                                            <strong>Content Area</strong>
+                                            <p style="margin-top: 10px;">Padding (20px) → Space inside border</p>
+                                            <p>Border (5px solid blue)</p>
+                                            <p>Margin (10px) → Space outside border</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3>Properties Used & Explanation</h3>
+                            <ul>
+                                <li><code>width</code> → Content width</li>
+                                <li><code>height</code> → Content height</li>
+                                <li><code>padding</code> → Space inside border</li>
+                                <li><code>border</code> → Border around padding</li>
+                                <li><code>margin</code> → Space outside border</li>
+                                <li><code>box-sizing</code> → How width/height are calculated</li>
+                            </ul>
+
+                            <h3>Learning Outcome</h3>
+                            <p>After completing this module, learners will understand the CSS box model and be able to control content, padding, borders, and margins effectively.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(3)">Start Quiz</button>
+                            
+                            <!-- Quiz Section -->
+                            <div id="quiz-module3" class="quiz-section" style="display: none;">
+                                <h3>Module 3 Quiz</h3>
+                                <form id="quiz-form-3">
+                                    <div class="question">
+                                        <p>1. What does the CSS box model include?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> Only content</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Content and padding</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Content and border</label>
+                                        <label><input type="radio" name="q1" value="correct"> Content, padding, border, and margin</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What does padding control?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Space outside the border</label>
+                                        <label><input type="radio" name="q2" value="correct"> Space between content and border</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Size of content</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Border style</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What does border control?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> Space outside element</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Space inside element</label>
+                                        <label><input type="radio" name="q3" value="correct"> Line around padding and content</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Element width</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What does margin control?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> Space inside border</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Content size</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Border style</label>
+                                        <label><input type="radio" name="q4" value="correct"> Space outside border (between elements)</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. What does box-sizing: border-box do?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> Adds padding to width</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Removes margins</label>
+                                        <label><input type="radio" name="q5" value="correct"> Includes padding and border in width/height</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Changes content size</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(3)">Submit Quiz</button>
+                                </form>
+                                <div id="quiz-result-3" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Module 4: Layout Techniques -->
+                    <section id="module4" class="module-section locked">
+                        <div class="module-card">
+                            <h2>Module 4: Layout Techniques</h2>
+                            
+                            <h3>Module Overview</h3>
+                            <p>This module introduces CSS layout techniques including the display property, positioning, Flexbox, and Grid for creating modern web layouts.</p>
+
+                            <h3>4.1 Display Property</h3>
+                            <p>The <code>display</code> property determines how an element is displayed. Common values include <code>block</code>, <code>inline</code>, <code>inline-block</code>, and <code>none</code>.</p>
+
+                            <h3>4.2 Position Property</h3>
+                            <p>The <code>position</code> property controls element positioning: <code>static</code> (default), <code>relative</code> (relative to normal position), <code>absolute</code> (relative to nearest positioned ancestor), and <code>fixed</code> (relative to viewport).</p>
+
+                            <h3>4.3 Flexbox Basics</h3>
+                            <p><strong>Flexbox</strong> (Flexible Box) is a one-dimensional layout method for arranging items in rows or columns. Use <code>display: flex</code> on the container.</p>
+
+                            <h3>4.4 Grid Basics</h3>
+                            <p><strong>CSS Grid</strong> is a two-dimensional layout system for columns and rows. Use <code>display: grid</code> on the container.</p>
+
+                            <h3>4.5 Aligning Elements</h3>
+                            <p>Both Flexbox and Grid provide properties for aligning items: <code>justify-content</code> (horizontal), <code>align-items</code> (vertical), and <code>place-items</code> (shorthand).</p>
+
+                            <h3>Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>
+/* Flexbox Example */
+.flex-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Grid Example */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Position Example */
+.relative-box {
+    position: relative;
+    left: 20px;
+}
+
+.fixed-box {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+}
+</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4>Output</h4>
+                                    <div class="output-box">
+                                        <p><strong>Flexbox Layout:</strong></p>
+                                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #f3f4f6; margin: 10px 0;">
+                                            <span style="background: #3b82f6; color: white; padding: 8px 16px; border-radius: 4px;">Item 1</span>
+                                            <span style="background: #10b981; color: white; padding: 8px 16px; border-radius: 4px;">Item 2</span>
+                                            <span style="background: #f59e0b; color: white; padding: 8px 16px; border-radius: 4px;">Item 3</span>
+                                        </div>
+                                        <p><strong>Grid Layout:</strong></p>
+                                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px; background: #f3f4f6;">
+                                            <div style="background: #3b82f6; color: white; padding: 20px; text-align: center; border-radius: 4px;">Grid 1</div>
+                                            <div style="background: #10b981; color: white; padding: 20px; text-align: center; border-radius: 4px;">Grid 2</div>
+                                            <div style="background: #f59e0b; color: white; padding: 20px; text-align: center; border-radius: 4px;">Grid 3</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3>Properties Used & Explanation</h3>
+                            <ul>
+                                <li><code>display: flex</code> → Enable flexbox layout</li>
+                                <li><code>display: grid</code> → Enable grid layout</li>
+                                <li><code>justify-content</code> → Horizontal alignment</li>
+                                <li><code>align-items</code> → Vertical alignment</li>
+                                <li><code>position: relative</code> → Position relative to normal</li>
+                                <li><code>position: absolute</code> → Position relative to parent</li>
+                                <li><code>position: fixed</code> → Position relative to viewport</li>
+                                <li><code>grid-template-columns</code> → Define grid columns</li>
+                                <li><code>gap</code> → Space between items</li>
+                            </ul>
+
+                            <h3>Learning Outcome</h3>
+                            <p>After completing this module, learners will be able to create layouts using display properties, positioning, Flexbox, and CSS Grid.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(4)">Start Quiz</button>
+                            
+                            <!-- Quiz Section -->
+                            <div id="quiz-module4" class="quiz-section" style="display: none;">
+                                <h3>Module 4 Quiz</h3>
+                                <form id="quiz-form-4">
+                                    <div class="question">
+                                        <p>1. What does the display property control?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> Text color</label>
+                                        <label><input type="radio" name="q1" value="correct"> How an element is displayed</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Font size</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Background color</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Which position is relative to the normal document flow?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> absolute</label>
+                                        <label><input type="radio" name="q2" value="wrong"> fixed</label>
+                                        <label><input type="radio" name="q2" value="correct"> static</label>
+                                        <label><input type="radio" name="q2" value="wrong"> relative</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What is Flexbox used for?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> Two-dimensional layouts</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Table layouts only</label>
+                                        <label><input type="radio" name="q3" value="correct"> One-dimensional layouts (row or column)</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Text formatting</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What is CSS Grid used for?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> One-dimensional layouts</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Text formatting only</label>
+                                        <label><input type="radio" name="q4" value="correct"> Two-dimensional layouts (rows and columns)</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Image styling</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Which property aligns items horizontally in Flexbox?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> align-items</label>
+                                        <label><input type="radio" name="q5" value="wrong"> vertical-align</label>
+                                        <label><input type="radio" name="q5" value="correct"> justify-content</label>
+                                        <label><input type="radio" name="q5" value="wrong"> text-align</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(4)">Submit Quiz</button>
+                                </form>
+                                <div id="quiz-result-4" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Module 5: Responsive Design & Media Queries -->
+                    <section id="module5" class="module-section locked">
+                        <div class="module-card">
+                            <h2>Module 5: Responsive Design & Media Queries</h2>
+                            
+                            <h3>Module Overview</h3>
+                            <p>This module teaches responsive web design - creating websites that adapt to different screen sizes using media queries and flexible units.</p>
+
+                            <h3>5.1 Introduction to Responsive Design</h3>
+                            <p><strong>Responsive Design</strong> is an approach where websites adapt to different screen sizes and devices. It uses flexible layouts, images, and CSS media queries.</p>
+
+                            <h3>5.2 @media Rules</h3>
+                            <p>The <code>@media</code> rule applies different styles for different devices. It checks the device type, width, height, or orientation.</p>
+
+                            <h3>5.3 Breakpoints</h3>
+                            <p><strong>Breakpoints</strong> are specific screen widths where the layout changes. Common breakpoints are 768px (tablet) and 1024px (desktop).</p>
+
+                            <h3>5.4 Flexible Units</h3>
+                            <p>CSS provides flexible units: <code>%</code> (percentage of parent), <code>em</code> (relative to font-size), <code>rem</code> (relative to root font-size), <code>vh</code> (viewport height), <code>vw</code> (viewport width).</p>
+
+                            <h3>5.5 Simple Mobile Layout Example</h3>
+                            <p>A simple responsive layout uses media queries to change styles at different screen sizes.</p>
+
+                            <h3>Simple Code Example</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>
+/* Base styles (mobile first) */
+.container {
+    width: 100%;
+    padding: 10px;
+}
+
+/* Tablet breakpoint */
+@media (min-width: 768px) {
+    .container {
+        width: 750px;
+        margin: 0 auto;
+    }
+}
+
+/* Desktop breakpoint */
+@media (min-width: 1024px) {
+    .container {
+        width: 960px;
+    }
+    
+    .column {
+        width: 33.33%;
+        float: left;
+    }
+}
+
+/* Using flexible units */
+.box {
+    width: 50%;      /* 50% of parent */
+    height: 100vh;   /* Full viewport height */
+    font-size: 1.5rem;  /* 1.5x root font size */
+}
+</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4>Output</h4>
+                                    <div class="output-box">
+                                        <p><strong>Mobile View (Default):</strong></p>
+                                        <div style="width: 100%; background: #3b82f6; color: white; padding: 15px; text-align: center; border-radius: 4px; margin: 5px 0;">Full Width (100%)</div>
+                                        <p><strong>Desktop View (min-width: 1024px):</strong></p>
+                                        <div style="display: flex; gap: 10px;">
+                                            <div style="flex: 1; background: #10b981; color: white; padding: 20px; text-align: center; border-radius: 4px;">Column 1</div>
+                                            <div style="flex: 1; background: #10b981; color: white; padding: 20px; text-align: center; border-radius: 4px;">Column 2</div>
+                                            <div style="flex: 1; background: #10b981; color: white; padding: 20px; text-align: center; border-radius: 4px;">Column 3</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3>Properties & Units Explained</h3>
+                            <ul>
+                                <li><code>@media</code> → Apply styles conditionally</li>
+                                <li><code>min-width</code> → Apply styles when width is at least this value</li>
+                                <li><code>max-width</code> → Apply styles when width is at most this value</li>
+                                <li><code>%</code> → Percentage relative to parent</li>
+                                <li><code>em</code> → Relative to parent font size</li>
+                                <li><code>rem</code> → Relative to root font size</li>
+                                <li><code>vh</code> → Percentage of viewport height</li>
+                                <li><code>vw</code> → Percentage of viewport width</li>
+                            </ul>
+
+                            <h3>Learning Outcome</h3>
+                            <p>After completing this module, learners will be able to create responsive websites using media queries and flexible CSS units.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(5)">Start Quiz</button>
+                            
+                            <!-- Quiz Section -->
+                            <div id="quiz-module5" class="quiz-section" style="display: none;">
+                                <h3>Module 5 Quiz</h3>
+                                <form id="quiz-form-5">
+                                    <div class="question">
+                                        <p>1. What is responsive design?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> Designing for only mobile devices</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Using only fixed widths</label>
+                                        <label><input type="radio" name="q1" value="correct"> Creating layouts that adapt to different screen sizes</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Adding animations to websites</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What does @media do?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Creates media elements</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Adds video content</label>
+                                        <label><input type="radio" name="q2" value="correct"> Applies different styles for different devices</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Sets font styles</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What are breakpoints?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> Font size limits</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Image sizes</label>
+                                        <label><input type="radio" name="q3" value="correct"> Screen widths where layout changes</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Color transitions</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Which unit is relative to the font size of the root element?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> em</label>
+                                        <label><input type="radio" name="q4" value="wrong"> %</label>
+                                        <label><input type="radio" name="q4" value="correct"> rem</label>
+                                        <label><input type="radio" name="q4" value="wrong"> px</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Which unit is relative to the viewport width?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> em</label>
+                                        <label><input type="radio" name="q5" value="wrong"> rem</label>
+                                        <label><input type="radio" name="q5" value="wrong"> %</label>
+                                        <label><input type="radio" name="q5" value="correct"> vw</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(5)">Submit Quiz</button>
+                                </form>
+                                <div id="quiz-result-5" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Final Coding Quiz / Coding Session -->
+                    <section id="final-quiz" class="module-section locked">
+                        <div class="module-card">
+                            <h2>🚀 Coding Session</h2>
+                            
+                            <h3>Module Overview</h3>
+                            <p>Welcome to the final Coding Session! This is your opportunity to showcase your CSS skills by writing real code. After passing this session, you'll earn your certificate!</p>
+
+                            <h3>Coding Requirements</h3>
+                            <p>Write CSS code that includes the required CSS properties. Your code must contain:</p>
+                            <ul class="requirements-list">
+                                <li>CSS selector with curly braces <code>{ }</code></li>
+                                <li>Either <code>color</code> or <code>background-color</code> property</li>
+                                <li>Either <code>background</code> property</li>
+                                <li>Either <code>margin</code> or <code>padding</code> property</li>
+                                <li>Either <code>display</code> property</li>
+                                <li>Optionally <code>@media</code> rule for responsiveness</li>
+                            </ul>
+
+                            <div class="coding-quiz">
+                                <h3>Write Your CSS Code</h3>
+                                <textarea id="codeInput" rows="15" placeholder="Write your CSS code here...
+
+Example:
+h1 {
+    color: blue;
+    background-color: lightblue;
+    padding: 20px;
+    margin: 10px;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 24px;
+    }
+}"></textarea>
+                                <button class="btn btn-primary submit-coding-quiz" onclick="validateCode()">Submit Code</button>
+                                <div id="coding-result" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Certificate Section -->
+                    <section id="certificate" class="module-section locked">
+                        <div class="module-card">
+                            <h2>🎉 Congratulations!</h2>
+                            
+                            <div class="certificate-section">
+                                <p>You have successfully completed the CSS Styling Program!</p>
+                                
+                                <div class="certificate-preview">
+                                    <div class="certificate">
+                                        <h2>KLEV</h2>
+                                        <h3>CERTIFICATE OF COMPLETION</h3>
+                                        <p>This is to certify that</p>
+                                        <h4 id="student-name">Student Name</h4>
+                                        <p>has successfully completed the</p>
+                                        <h3>CSS Styling Program</h3>
+                                        <p>Duration: 3 hrs | Project: CSS Styling</p>
+                                        <div class="skills">
+                                            <p><strong>Skills Gained:</strong> The participant has learned CSS selectors, colors, backgrounds, text styling, the box model, layout techniques (Flexbox & Grid), and responsive design using media queries.</p>
+                                        </div>
+                                        <p>Certificate ID: <span id="cert-id">ABC12345</span></p>
+                                        <p>Date: <span id="cert-date">19 February 2026</span></p>
+                                        
+                                        <div class="signature">
+                                            <p class="signature-name">Kavana B Raj</p>
+                                            <p>Signature:</p>
+                                            <p>Founder & CEO</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="certificate-actions">
+                                    <input type="text" id="name-input" placeholder="Enter your name for certificate" class="name-input">
+                                    <button class="btn btn-primary" onclick="generateCertificate()">Download Certificate (PDF)</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 KLEV. All rights reserved.</p>
+            <p>KLEV — Smart learning. No noise.</p>
+        </div>
+    </footer>
+
+    <script src="js/cssstyling.js"></script>
+</body>
+</html>
+
+
+
+
+
+

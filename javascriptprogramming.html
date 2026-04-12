@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Programming - KLEV</title>
+    <link rel="stylesheet" href="css/cssstyling.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-flex">
+                <div class="logo">
+                    <a href="index.html">KLEV<span>.</span></a>
+                </div>
+                <nav class="nav-links">
+                    <a href="webdevcourse.html">← Back to Web Dev</a>
+                    <a href="index.html">Home</a>
+                </nav>
+                <div class="header-actions">
+                    <a href="login.php" class="login-link">Login</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="course-main">
+        <div class="container">
+            <!-- Course Header -->
+            <div class="course-header">
+                <h1>JavaScript Programming Course</h1>
+                <p class="course-description">Master JavaScript fundamentals - from basics and control structures to DOM manipulation and events.</p>
+                
+                <!-- Progress Bar -->
+                <div class="progress-container" id="progress">
+                    <div class="progress-label">
+                        <span>Course Progress</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar Layout -->
+            <div class="course-layout">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <h3><i class="fas fa-book-open"></i> Course Modules</h3>
+                    <ul class="module-list">
+                        <li><a href="#module1" class="module-link active" data-module="1">
+                            <i class="fas fa-bolt"></i> Module 1: JavaScript Basics & Syntax
+                        </a></li>
+                        <li><a href="#module2" class="module-link locked" data-module="2">
+                            <i class="fas fa-random"></i> Module 2: Control Structures
+                        </a></li>
+                        <li><a href="#module3" class="module-link locked" data-module="3">
+                            <i class="fas fa-cogs"></i> Module 3: Functions & Scope
+                        </a></li>
+                        <li><a href="#module4" class="module-link locked" data-module="4">
+                            <i class="fas fa-box"></i> Module 4: Objects & Arrays
+                        </a></li>
+                        <li><a href="#module5" class="module-link locked" data-module="5">
+                            <i class="fas fa-mouse-pointer"></i> Module 5: DOM Manipulation & Events
+                        </a></li>
+                        <li><a href="#final-quiz" class="module-link locked" data-module="final">
+                            <i class="fas fa-laptop-code"></i> Final Coding Quiz
+                        </a></li>
+                    </ul>
+                </aside>
+
+                <!-- Content Area -->
+                <div class="content-area">
+
+                    <!-- Module 1: JavaScript Basics & Syntax -->
+                    <section id="module1" class="module-section">
+                        <div class="module-card">
+                            <h2>Module 1: JavaScript Basics & Syntax</h2>
+
+                            <h3>Module Overview</h3>
+                            <p>This module introduces JavaScript as a client-side scripting language used to make web pages interactive. Learners will understand how JavaScript integrates with HTML and how to write basic programs.</p>
+
+                            <h3>1.1 Introduction to JavaScript</h3>
+                            <p>JavaScript runs in the browser and allows dynamic behavior such as updating content, handling user input, and validating forms. It can also run outside browsers using environments like Node.js.</p>
+
+                            <h3>1.2 Variables</h3>
+                            <p>Variables store data values:</p>
+                            <ul>
+                                <li><code>var</code> → function scoped (older, less used)</li>
+                                <li><code>let</code> → block scoped (preferred)</li>
+                                <li><code>const</code> → block scoped, cannot be reassigned</li>
+                            </ul>
+
+                            <h3>1.3 Data Types</h3>
+                            <p>Primitive: string, number, boolean, null, undefined. Non-primitive: object, array.</p>
+
+                            <h3>1.4 Operators</h3>
+                            <p>Arithmetic: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>. Comparison: <code>==</code>, <code>===</code>. Assignment: <code>=</code>.</p>
+
+                            <h3>1.5 Type Conversion</h3>
+                            <p>JavaScript automatically converts types when needed (type coercion).</p>
+
+                            <h3>1.6 Output Methods</h3>
+                            <p><code>console.log()</code> → debug output. <code>alert()</code> → popup. <code>document.write()</code> → writes to page.</p>
+
+                            <h3>Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>let num1 = 10;
+let num2 = 5;
+
+let sum = num1 + num2;
+
+console.log("Sum is:", sum);</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4>Output</h4>
+                                    <div class="output-box">
+                                        <code>Sum is: 15</code>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3>Properties Used & Explanation</h3>
+                            <ul>
+                                <li><code>let</code> → declares variable</li>
+                                <li><code>+</code> → adds values</li>
+                                <li><code>console.log()</code> → prints output</li>
+                            </ul>
+
+                            <h3>Learning Outcome</h3>
+                            <p>Learners will understand JavaScript syntax, variables, and basic operations.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(1)">Start Quiz</button>
+                            
+                            <!-- Quiz Section -->
+                            <div id="quiz-module1" class="quiz-section" style="display: none;">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 1 Quiz</h3>
+                                <form id="quiz-form-1">
+                                    <div class="question">
+                                        <p>1. Difference between <code>let</code> and <code>const</code>?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> Both same</label>
+                                        <label><input type="radio" name="q1" value="correct"> const cannot be reassigned</label>
+                                        <label><input type="radio" name="q1" value="wrong"> let is global</label>
+                                        <label><input type="radio" name="q1" value="wrong"> No difference</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What is type coercion?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Manual conversion</label>
+                                        <label><input type="radio" name="q2" value="correct"> Automatic type conversion</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Error handling</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Variable declaration</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What will <code>"10" - 5</code> output?</p>
+                                        <label><input type="radio" name="q3" value="wrong">"105"</label>
+                                        <label><input type="radio" name="q3" value="correct">5</label>
+                                        <label><input type="radio" name="q3" value="wrong">15</label>
+                                        <label><input type="radio" name="q3" value="wrong">"5"</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Which is block-scoped?</p>
+                                        <label><input type="radio" name="q4" value="wrong">a) var</label>
+                                        <label><input type="radio" name="q4" value="correct">b) let</label>
+                                        <label><input type="radio" name="q4" value="wrong">c) both</label>
+                                        <label><input type="radio" name="q4" value="wrong">d) none</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(1)">Submit Quiz</button>
+                                </form>
+                                <div id="quiz-result-1" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Module 2: Control Structures -->
+                    <section id="module2" class="module-section locked">
+                        <div class="module-card">
+                            <h2>Module 2: Control Structures</h2>
+                            
+                            <h3>Module Overview</h3>
+                            <p>This module focuses on decision-making and repetition in JavaScript programs.</p>
+
+                            <h3>2.1 Conditional Statements</h3>
+                            <p>Used to execute code based on conditions:</p>
+                            <pre><code>if (age >= 18) {
+    console.log("Adult");
+} else {
+    console.log("Minor");
+}</code></pre>
+
+                            <h3>2.2 Switch Statement</h3>
+                            <p>Used when multiple conditions exist:</p>
+                            <pre><code>let day = 2;
+switch(day) {
+    case 1: console.log("Monday"); break;
+    case 2: console.log("Tuesday"); break;
+}</code></pre>
+
+                            <h3>2.3 Loops</h3>
+                            <p><code>for</code> → fixed iterations. <code>while</code> → condition-based. <code>do...while</code> → runs at least once.</p>
+
+                            <h3>2.4 Nested Loops</h3>
+                            <p>Loops inside loops (used in patterns, tables).</p>
+
+                            <h3>2.5 Logical Operators</h3>
+                            <p><code>&amp;&amp;</code> → AND. <code>||</code> → OR. <code>!</code> → NOT.</p>
+
+                            <h3>Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>for (let i = 1; i <= 3; i++) {
+    console.log("Iteration:", i);
+}</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4>Output</h4>
+                                    <div class="output-box">
+                                        <code>Iteration: 1
+Iteration: 2
+Iteration: 3</code>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3>Properties Used & Explanation</h3>
+                            <ul>
+                                <li><code>for</code> → loop structure</li>
+                                <li><code>i++</code> → increment</li>
+                                <li><code><=</code> → condition check</li>
+                            </ul>
+
+                            <h3>Learning Outcome</h3>
+                            <p>Learners will control program execution using conditions and loops.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(2)">Start Quiz</button>
+                            
+                            <!-- Quiz Section -->
+                            <div id="quiz-module2" class="quiz-section" style="display: none;">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 2 Quiz</h3>
+                                <form id="quiz-form-2">
+                                    <div class="question">
+                                        <p>1. Difference between <code>while</code> and <code>do...while</code>?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> Same</label>
+                                        <label><input type="radio" name="q1" value="correct"> do-while runs at least once</label>
+                                        <label><input type="radio" name="q1" value="wrong"> while infinite</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What does <code>continue</code> do?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Exit loop</label>
+                                        <label><input type="radio" name="q2" value="correct"> Skip iteration</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Pause loop</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. Write syntax of <code>switch</code>.</p>
+                                        <label><input type="radio" name="q3" value="wrong"> if(day==1)</label>
+                                        <label><input type="radio" name="q3" value="correct">switch(day){case 1:...}</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Output of <code>false || true</code>?</p>
+                                        <label><input type="radio" name="q4" value="wrong">false</label>
+                                        <label><input type="radio" name="q4" value="correct">true</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(2)">Submit Quiz</button>
+                                </form>
+                                <div id="quiz-result-2" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Module 3: Functions & Scope -->
+                    <section id="module3" class="module-section locked">
+                        <div class="module-card">
+                            <h2>Module 3: Functions & Scope</h2>
+                            
+                            <h3>Module Overview</h3>
+                            <p>This module explains reusable code blocks and variable accessibility.</p>
+
+                            <h3>3.1 Function Declaration</h3>
+                            <pre><code>function greet() {
+    console.log("Hello");
+}</code></pre>
+
+                            <h3>3.2 Function Parameters</h3>
+                            <pre><code>function greet(name) {
+    console.log("Hello " + name);
+}</code></pre>
+
+                            <h3>3.3 Return Statement</h3>
+                            <p>Returns value from function:</p>
+                            <pre><code>function square(x) {
+    return x * x;
+}</code></pre>
+
+                            <h3>3.4 Arrow Functions</h3>
+                            <p>Short syntax:</p>
+                            <pre><code>const add = (a, b) => a + b;</code></pre>
+
+                            <h3>3.5 Scope</h3>
+                            <p>Global → accessible everywhere. Local → inside function.</p>
+
+                            <h3>3.6 Closures (Intro)</h3>
+                            <pre><code>function outer() {
+    let x = 10;
+    return function() {
+        console.log(x);
+    };
+}</code></pre>
+
+                            <h3>Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>const multiply = (a, b) => a * b;
+
+console.log(multiply(4, 5));</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4>Output</h4>
+                                    <div class="output-box">
+                                        <code>20</code>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3>Properties Used & Explanation</h3>
+                            <ul>
+                                <li><code>=></code> → arrow function</li>
+                                <li><code>return</code> → outputs value</li>
+                            </ul>
+
+                            <h3>Learning Outcome</h3>
+                            <p>Learners will create reusable logic using functions and understand scope.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(3)">Start Quiz</button>
+                            
+                            <!-- Quiz Section -->
+                            <div id="quiz-module3" class="quiz-section" style="display: none;">
+                                <h3>Module 3 Quiz</h3>
+                                <form id="quiz-form-3">
+                                    <div class="question">
+                                        <p>1. What is a closure?</p>
+                                        <label><input type="radio" name="q1" value="wrong">Global var</label>
+                                        <label><input type="radio" name="q1" value="correct">Inner fn remembers outer vars</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Difference between function and arrow function?</p>
+                                        <label><input type="radio" name="q2" value="wrong">No difference</label>
+                                        <label><input type="radio" name="q2" value="correct">Arrow is shorter, no 'this'</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What is global scope?</p>
+                                        <label><input type="radio" name="q3" value="wrong">Inside fn</label>
+                                        <label><input type="radio" name="q3" value="correct">Everywhere accessible</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Which keyword returns value?</p>
+                                        <label><input type="radio" name="q4" value="wrong">print</label>
+                                        <label><input type="radio" name="q4" value="correct">return</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(3)">Submit Quiz</button>
+                                </form>
+                                <div id="quiz-result-3" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Module 4: Objects & Arrays -->
+                    <section id="module4" class="module-section locked">
+                        <div class="module-card">
+                            <h2>Module 4: Objects & Arrays</h2>
+                            
+                            <h3>Module Overview</h3>
+                            <p>This module focuses on structured data storage.</p>
+
+                            <h3>4.1 Objects</h3>
+                            <pre><code>let person = {
+    name: "John",
+    age: 25
+};</code></pre>
+
+                            <h3>4.2 Accessing Object Properties</h3>
+                            <pre><code>console.log(person.name);
+console.log(person["age"]);</code></pre>
+
+                            <h3>4.3 Arrays</h3>
+                            <pre><code>let numbers = [1, 2, 3];</code></pre>
+
+                            <h3>4.4 Array Methods</h3>
+                            <p><code>push()</code> → add. <code>pop()</code> → remove. <code>map()</code> → transform. <code>filter()</code> → filter data.</p>
+
+                            <h3>4.5 Iteration Methods</h3>
+                            <pre><code>numbers.forEach(n => console.log(n));</code></pre>
+
+                            <h3>Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>let nums = [1, 2, 3, 4];
+
+let doubled = nums.map(n => n * 2);
+
+console.log(doubled);</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4>Output</h4>
+                                    <div class="output-box">
+                                        <code>[2, 4, 6, 8]</code>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3>Properties Used & Explanation</h3>
+                            <ul>
+                                <li><code>map()</code> → creates new array</li>
+                                <li><code>=></code> → arrow function</li>
+                            </ul>
+
+                            <h3>Learning Outcome</h3>
+                            <p>Learners will handle structured data efficiently.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(4)">Start Quiz</button>
+                            
+                            <!-- Quiz Section -->
+                            <div id="quiz-module4" class="quiz-section" style="display: none;">
+                                <h3>Module 4 Quiz</h3>
+                                <form id="quiz-form-4">
+                                    <div class="question">
+                                        <p>1. What is an object?</p>
+                                        <label><input type="radio" name="q1" value="wrong">Array</label>
+                                        <label><input type="radio" name="q1" value="correct">Key-value pairs</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Difference between <code>map()</code> and <code>forEach()</code>?</p>
+                                        <label><input type="radio" name="q2" value="wrong">Same</label>
+                                        <label><input type="radio" name="q2" value="correct">map returns new array</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. Which method removes last element?</p>
+                                        <label><input type="radio" name="q3" value="wrong">push</label>
+                                        <label><input type="radio" name="q3" value="correct">pop</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Syntax for array?</p>
+                                        <label><input type="radio" name="q4" value="wrong">{}</label>
+                                        <label><input type="radio" name="q4" value="correct">[]</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(4)">Submit Quiz</button>
+                                </form>
+                                <div id="quiz-result-4" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Module 5: DOM Manipulation & Events -->
+                    <section id="module5" class="module-section locked">
+                        <div class="module-card">
+                            <h2>Module 5: DOM Manipulation & Events</h2>
+                            
+                            <h3>Module Overview</h3>
+                            <p>This module explains how JavaScript interacts with web pages.</p>
+
+                            <h3>5.1 DOM Structure</h3>
+                            <p>HTML is converted into a tree of objects (DOM).</p>
+
+                            <h3>5.2 Selecting Elements</h3>
+                            <pre><code>document.getElementById("title");
+document.querySelector(".class");</code></pre>
+
+                            <h3>5.3 Changing Content</h3>
+                            <pre><code>document.getElementById("title").innerHTML = "New Title";</code></pre>
+
+                            <h3>5.4 Changing Styles</h3>
+                            <pre><code>element.style.color = "red";</code></pre>
+
+                            <h3>5.5 Events</h3>
+                            <p>User actions: click, submit, mouseover.</p>
+
+                            <h3>5.6 Event Listeners</h3>
+                            <pre><code>button.addEventListener("click", function() {
+    alert("Clicked!");
+});</code></pre>
+
+                            <h3>Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>document.getElementById("demo").onclick = function() {
+    document.getElementById("demo").innerHTML = "Hello!";
+};</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4>Output</h4>
+                                    <div class="output-box">
+                                        Click → Text changes to "Hello!"
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3>Properties Used & Explanation</h3>
+                            <ul>
+                                <li><code>innerHTML</code> → changes content</li>
+                                <li><code>addEventListener()</code> → handles events</li>
+                            </ul>
+
+                            <h3>Learning Outcome</h3>
+                            <p>Learners will build interactive web applications.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(5)">Start Quiz</button>
+                            
+                            <!-- Quiz Section -->
+                            <div id="quiz-module5" class="quiz-section" style="display: none;">
+                                <h3>Module 5 Quiz</h3>
+                                <form id="quiz-form-5">
+                                    <div class="question">
+                                        <p>1. What is DOM?</p>
+                                        <label><input type="radio" name="q1" value="wrong">CSS</label>
+                                        <label><input type="radio" name="q1" value="correct">HTML object tree</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Difference between <code>innerHTML</code> and <code>textContent</code>?</p>
+                                        <label><input type="radio" name="q2" value="wrong">Same</label>
+                                        <label><input type="radio" name="q2" value="correct">innerHTML parses HTML</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What is an event listener?</p>
+                                        <label><input type="radio" name="q3" value="wrong">CSS</label>
+                                        <label><input type="radio" name="q3" value="correct">User action handler</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Which method selects class?</p>
+                                        <label><input type="radio" name="q4" value="wrong">getElementById</label>
+                                        <label><input type="radio" name="q4" value="correct">querySelector</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(5)">Submit Quiz</button>
+                                </form>
+                                <div id="quiz-result-5" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Final Coding Quiz / Coding Session -->
+                    <section id="final-quiz" class="module-section locked">
+                        <div class="module-card coding-session-card">
+                            <div class="module-header">
+                                <span class="module-icon">💻</span>
+                                <h2>Final Coding Challenge</h2>
+                            </div>
+                            <h3>Module Overview</h3>
+                            <p>Create a complete JavaScript program demonstrating all course concepts. Earn your certificate upon successful validation!</p>
+
+                            <div class="coding-quiz">
+                                <h3>JavaScript Coding Requirements</h3>
+                                <ul class="requirements-list">
+                                    <li>Declare variables (<code>let</code>/<code>const</code>)</li>
+                                    <li>Function or arrow function definition</li>
+                                    <li><code>console.log()</code> statement</li>
+                                    <li>Control structure (<code>if</code>/loop)</li>
+                                    <li>DOM manipulation (<code>getElementById</code> or <code>querySelector</code>)</li>
+                                </ul>
+                                <div class="editor-header">
+                                    <span class="editor-tab active">script.js</span>
+                                    <span id="editorStatus" class="editor-status status-checking">Ready to code</span>
+                                </div>
+                                <textarea id="codeInput" rows="15" placeholder="Write your complete JavaScript code here...
+
+Example solution:
+let name = 'Learner';
+const greetUser = (name) => {
+    if (name) {
+        console.log('Hello', name);
+        document.getElementById('demo').innerHTML = `Welcome ${name}!`;
+    }
+};
+for(let i=1; i<=3; i++) {
+    console.log('Count:', i);
+}
+greetUser(name);"></textarea>
+                                <div class="coding-actions">
+                                    <button id="validateCode" class="btn">Validate Code</button>
+                                    <button id="resetCode" class="btn btn-outline">Reset</button>
+                                </div>
+                                <div id="coding-result" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Certificate Section -->
+                    <section id="certificate" class="module-section locked">
+                        <div class="module-card">
+                            <div class="celebration-header">
+                                <h1>🎉 Congratulations!</h1>
+                                <p>You have successfully completed JavaScript Programming Course!</p>
+                            </div>
+                            <div class="certificate-section">
+                                <div class="certificate-preview premium-certificate">
+                                    <div class="cert-watermark">KLEV</div>
+                                    <div class="cert-border-outer">
+                                        <div class="cert-border-middle">
+                                            <div class="cert-border-gold">
+                                                <div class="cert-corner-top-left"></div>
+                                                <div class="cert-corner-top-right"></div>
+                                                <div class="cert-corner-bottom-left"></div>
+                                                <div class="cert-corner-bottom-right"></div>
+                                                
+                                                <div class="cert-content">
+                                                    <div class="cert-logo">
+                                                        <div class="ke-logo">
+                                                            <span class="ke-text">KLEV</span>
+                                                        </div>
+                                                    </div>
+                                                    <h2 class="company-name">KLEV Academy</h2>
+                                                    <p class="cert-tagline">Certificate of Completion</p>
+                                                    
+                                                    <div class="cert-title">
+                                                        <h3>This is to certify that</h3>
+                                                        <div class="title-line"></div>
+                                                    </div>
+                                                    
+                                                    <div class="cert-golden-badge"></div>
+                                                    
+                                                    <div class="cert-body">
+                                                        <div id="certStudentName" class="student-name">Your Name</div>
+                                                        <div class="course-name">JavaScript Programming</div>
+                                                        <p class="cert-text">has successfully completed the JavaScript Programming course</p>
+                                                        <p class="completion-line">Mastered JavaScript fundamentals including variables, functions, arrays, objects, control structures, and DOM manipulation.</p>
+                                                        <p class="completion-line">Ready to build dynamic and interactive web applications.</p>
+                                                    </div>
+                                                    
+                                                    <div class="cert-footer">
+                                                        <div class="cert-id">
+                                                            <span>Certificate ID:</span>
+                                                            <span id="certId">JSP-0001</span>
+                                                        </div>
+                                                        <div class="signature-block">
+                                                            <div class="signature-label">CEO Signature</div>
+                                                            <div class="ceo-name">Timur K.</div>
+                                                            <div class="signature-title">Founder & CEO, KLEV Academy</div>
+                                                        </div>
+                                                        <div class="date-block">
+                                                            <div class="date-label">Date of Completion</div>
+                                                            <div id="completionDate" class="completion-date">January 1, 2024</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="download-section">
+                                    <input type="text" id="certNameInput" placeholder="Enter your full name for certificate" value="">
+                                    <button id="generateCert" class="download-btn">Generate Certificate</button>
+                                    <button id="downloadPDF" class="download-btn" style="display:none;">📄 Download PDF</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 KLEV. All rights reserved. | JavaScript Programming Course</p>
+        </div>
+    </footer>
+
+    <script src="js/javascriptbasics.js"></script>
+</body>
+</html>
+

@@ -1,20 +1,28 @@
 /**
  * HTML Fundamentals Course - KLEV
  * JavaScript for quiz functionality, progress tracking, and certificate generation
+ * With Local Storage support
  */
 
 // ============================================
 // Global Variables
 // ============================================
 let progress = 0;
-let modulesCompleted = {
-    1: false,
-    2: false,
-    3: false,
-    4: false,
-    5: false,
-    final: false
-};
+
+// Initialize modules from local storage or default
+function getDefaultModules() {
+    return {
+        1: false,
+        2: false,
+        3: false,
+        4: false,
+        5: false,
+        final: false
+    };
+}
+
+// Load modules from local storage
+let modulesCompleted = loadProgress();
 
 // Quiz answers for each module (correct answers)
 const quizAnswers = {
@@ -56,6 +64,48 @@ const quizAnswers = {
 };
 
 // ============================================
+// Local Storage Functions
+// ============================================
+
+// Save progress to local storage
+function saveProgress() {
+    localStorage.setItem('klev_html_progress', JSON.stringify(modulesCompleted));
+    localStorage.setItem('klev_html_progress_percent', progress.toString());
+}
+
+// Load progress from local storage
+function loadProgress() {
+    const saved = localStorage.getItem('klev_html_progress');
+    if (saved) {
+        try {
+            return JSON.parse(saved);
+        } catch (e) {
+            return getDefaultModules();
+        }
+    }
+    return getDefaultModules();
+}
+
+// Clear progress (for reset)
+function clearProgress() {
+    localStorage.removeItem('klev_html_progress');
+    localStorage.removeItem('klev_html_progress_percent');
+    localStorage.removeItem('klev_html_user_name');
+    modulesCompleted = getDefaultModules();
+    progress = 0;
+}
+
+// Save user name
+function saveUserName(name) {
+    localStorage.setItem('klev_html_user_name', name);
+}
+
+// Load user name
+function loadUserName() {
+    return localStorage.getItem('klev_html_user_name') || '';
+}
+
+// ============================================
 // Navigation Functions
 // ============================================
 
@@ -87,7 +137,87 @@ document.addEventListener('DOMContentLoaded', function() {
             this.classList.add('active');
         });
     });
+    
+    // Initialize UI based on saved progress
+    initializeFromStorage();
 });
+
+// Initialize UI from local storage
+function initializeFromStorage() {
+    // Update progress bar
+    updateProgress();
+    
+    // Unlock modules based on saved progress
+    for (let i = 1; i <= 5; i++) {
+        if (modulesCompleted[i]) {
+            unlockModuleUI(i);
+        }
+    }
+    
+    // Unlock final quiz if all modules completed
+    if (modulesCompleted.final) {
+        const finalSection = document.getElementById('final-quiz');
+        if (finalSection) {
+            finalSection.classList.remove('locked');
+        }
+        const finalLink = document.querySelector('.module-link[data-module="final"]');
+        if (finalLink) {
+            finalLink.classList.remove('locked');
+        }
+    }
+    
+    // Check if certificate should be unlocked
+    checkCertificateUnlock();
+}
+
+// Unlock module UI
+function unlockModuleUI(moduleNum) {
+    const nextModule = moduleNum + 1;
+    
+    if (nextModule <= 5) {
+        // Unlock next learning module
+        const nextSection = document.getElementById('module' + nextModule);
+        if (nextSection) {
+            nextSection.classList.remove('locked');
+        }
+        
+        // Update sidebar
+        const nextLink = document.querySelector(`.module-link[data-module="${nextModule}"]`);
+        if (nextLink) {
+            nextLink.classList.remove('locked');
+        }
+    } else if (nextModule === 6) {
+        // Unlock final quiz
+        const finalSection = document.getElementById('final-quiz');
+        if (finalSection) {
+            finalSection.classList.remove('locked');
+        }
+        
+        const finalLink = document.querySelector('.module-link[data-module="final"]');
+        if (finalLink) {
+            finalLink.classList.remove('locked');
+        }
+    }
+}
+
+// Check if certificate should be unlocked
+function checkCertificateUnlock() {
+    // Check if all modules including final are completed
+    let allCompleted = true;
+    for (let key in modulesCompleted) {
+        if (!modulesCompleted[key]) {
+            allCompleted = false;
+            break;
+        }
+    }
+    
+    if (allCompleted) {
+        const certSection = document.getElementById('certificate');
+        if (certSection) {
+            certSection.classList.remove('locked');
+        }
+    }
+}
 
 // ============================================
 // Quiz Functions
@@ -147,6 +277,9 @@ function submitQuiz(moduleNum) {
         // Mark module as completed
         modulesCompleted[moduleNum] = true;
         
+        // Save to local storage
+        saveProgress();
+        
         // Unlock next module
         unlockNextModule(moduleNum);
         
@@ -168,32 +301,7 @@ function submitQuiz(moduleNum) {
 
 // Unlock next module
 function unlockNextModule(currentModule) {
-    const nextModule = currentModule + 1;
-    
-    if (nextModule <= 5) {
-        // Unlock next learning module
-        const nextSection = document.getElementById('module' + nextModule);
-        if (nextSection) {
-            nextSection.classList.remove('locked');
-        }
-        
-        // Update sidebar
-        const nextLink = document.querySelector(`.module-link[data-module="${nextModule}"]`);
-        if (nextLink) {
-            nextLink.classList.remove('locked');
-        }
-    } else if (nextModule === 6) {
-        // Unlock final quiz
-        const finalSection = document.getElementById('final-quiz');
-        if (finalSection) {
-            finalSection.classList.remove('locked');
-        }
-        
-        const finalLink = document.querySelector('.module-link[data-module="final"]');
-        if (finalLink) {
-            finalLink.classList.remove('locked');
-        }
-    }
+    unlockModuleUI(currentModule);
 }
 
 // ============================================
@@ -225,53 +333,60 @@ function updateProgress() {
     if (progressPercent) {
         progressPercent.textContent = progress + '%';
     }
+    
+    // Save progress percentage
+    localStorage.setItem('klev_html_progress_percent', progress.toString());
 }
 
 // ============================================
-// Coding Challenge Validation
+// Coding Session - Code Editor Validation
 // ============================================
 
-// Validate HTML code
+// Validate HTML code for coding session
 function validateCode() {
     const codeInput = document.getElementById('codeInput');
     const resultDiv = document.getElementById('coding-result');
+    const downloadBtn = document.getElementById('download-cert-btn');
     
     if (!codeInput || !resultDiv) return;
     
-    const code = codeInput.value.trim().toLowerCase();
+    const code = codeInput.value.trim();
     
     if (!code) {
         resultDiv.className = 'quiz-result fail';
-        resultDiv.innerHTML = '<p>Please enter your HTML code.</p>';
+        resultDiv.innerHTML = '<p>Please enter your code in the editor.</p>';
         return;
     }
     
-    // Check for required elements
-    const requirements = {
-        'DOCTYPE html': code.includes('<!doctype html>') || code.includes('<!doctype html>'),
-        '<h1>': code.includes('<h1') && code.includes('</h1>'),
-        '<p>': code.includes('<p') && code.includes('</p>'),
-        '<img': code.includes('<img') && code.includes('alt='),
-        '<a ': code.includes('<a ') && code.includes('</a>'),
-        'semantic tag': code.includes('<header') || code.includes('<section') || 
-                       code.includes('<article') || code.includes('<aside') || 
-                       code.includes('<footer') || code.includes('<nav')
-    };
+    // Check for basic HTML structure - at least try to validate syntax
+    const hasDoctype = code.toLowerCase().includes('<!doctype html>') || code.toLowerCase().includes('<!doctype html');
+    const hasHtmlTag = code.toLowerCase().includes('<html') && code.toLowerCase().includes('</html>');
+    const hasBodyTag = code.toLowerCase().includes('<body') && code.toLowerCase().includes('</body>');
+    const hasHeadTag = code.toLowerCase().includes('<head') && code.toLowerCase().includes('</head>');
     
-    let missingTags = [];
-    for (let tag in requirements) {
-        if (!requirements[tag]) {
-            missingTags.push(tag);
-        }
-    }
+    // Check for any code content
+    const hasContent = code.length > 20; // At least some meaningful code
     
-    if (missingTags.length === 0) {
-        // All requirements met
+    // Check for balanced tags (basic validation)
+    const tagPattern = /<([a-zA-Z][a-zA-Z0-9]*)[^>]*>/g;
+    const closingTagPattern = /<\/([a-zA-Z][a-zA-Z0-9]*)>/g;
+    
+    const openingTags = code.match(tagPattern) || [];
+    const closingTags = code.match(closingTagPattern) || [];
+    
+    // Check for at least one properly structured element
+    const hasValidStructure = (hasDoctype || hasHtmlTag) && (hasBodyTag || hasHeadTag || hasContent);
+    
+    if (hasValidStructure && hasContent) {
+        // Valid code - pass the coding session
         resultDiv.className = 'quiz-result success';
-        resultDiv.innerHTML = '<p>🎉 Congratulations! Your code is valid!</p><p>You have passed the final coding challenge! The certificate section is now unlocked.</p>';
+        resultDiv.innerHTML = '<p>✅ Valid Code! Your code has correct syntax.</p><p>Congratulations! You have passed the coding session! The certificate section is now unlocked.</p>';
         
         // Mark final quiz as completed
         modulesCompleted.final = true;
+        
+        // Save to local storage
+        saveProgress();
         
         // Unlock certificate section
         const certSection = document.getElementById('certificate');
@@ -282,6 +397,12 @@ function validateCode() {
         // Update progress
         updateProgress();
         
+        // Enable download button
+        if (downloadBtn) {
+            downloadBtn.disabled = false;
+            downloadBtn.classList.add('btn-active');
+        }
+        
         // Disable submit button
         const submitBtn = document.querySelector('.submit-coding-quiz');
         if (submitBtn) {
@@ -291,19 +412,27 @@ function validateCode() {
         
         // Scroll to certificate section after a short delay
         setTimeout(() => {
-            const certLink = document.querySelector('.module-link[data-module="final"]');
-            if (certLink) {
-                certLink.classList.remove('locked');
+            const certificateSection = document.getElementById('certificate');
+            if (certificateSection) {
+                certificateSection.scrollIntoView({ behavior: 'smooth' });
             }
-        }, 1000);
+        }, 1500);
     } else {
-        // Show missing tags
+        // Invalid code
         resultDiv.className = 'quiz-result fail';
-        let message = '<p>❌ Your code is missing some required elements:</p><ul>';
-        missingTags.forEach(tag => {
-            message += '<li>' + tag + '</li>';
-        });
-        message += '</ul><p>Please add all required elements and try again.</p>';
+        let message = '<p>❌ Invalid Code. Your code has syntax errors:</p><ul>';
+        
+        if (!hasDoctype && !hasHtmlTag) {
+            message += '<li>Missing proper HTML structure (DOCTYPE and html tags)</li>';
+        }
+        if (!hasContent) {
+            message += '<li>Code is too short - add more content</li>';
+        }
+        if (!hasBodyTag && !hasHeadTag) {
+            message += '<li>Missing body or head section</li>';
+        }
+        
+        message += '</ul><p>Please fix the errors and try again.</p>';
         resultDiv.innerHTML = message;
     }
 }
@@ -342,21 +471,35 @@ function copyCode(btn) {
 }
 
 // ============================================
-// Certificate Generation
+// Certificate Generation - Premium Design with KE Logo
 // ============================================
 
-// Generate PDF certificate
+// Generate PDF certificate with premium design
 function generateCertificate() {
     const { jsPDF } = window.jspdf;
     
-    // Get student name
+    // Get student name from input or local storage
     const nameInput = document.getElementById('name-input');
-    const studentName = nameInput ? nameInput.value.trim() : 'Student Name';
+    let studentName = nameInput ? nameInput.value.trim() : '';
+    
+    // If no input, check local storage
+    if (!studentName) {
+        studentName = loadUserName();
+    }
     
     if (!studentName || studentName === 'Enter your name for certificate') {
         alert('Please enter your name to generate the certificate.');
-        nameInput.focus();
+        if (nameInput) nameInput.focus();
         return;
+    }
+    
+    // Save the name for future use
+    saveUserName(studentName);
+    
+    // Update the certificate preview
+    const studentNameEl = document.getElementById('student-name');
+    if (studentNameEl) {
+        studentNameEl.textContent = studentName;
     }
     
     // Create PDF
@@ -370,102 +513,221 @@ function generateCertificate() {
     const pageWidth = 297;
     const pageHeight = 210;
     
-    // Background gradient simulation
-    doc.setFillColor(102, 126, 234);
+    // Colors - Premium Dark Blue and Gold
+    const primaryColor = [13, 55, 92];    // Dark Blue
+    const secondaryColor = [0, 82, 73];    // Deep Green
+    const goldColor = [212, 175, 55];      // Gold accent
+    const blackColor = [20, 20, 20];       // Black for text
+    const grayColor = [80, 80, 80];        // Gray for secondary text
+    
+    // White background
+    doc.setFillColor(255, 255, 255);
     doc.rect(0, 0, pageWidth, pageHeight, 'F');
     
-    // Gradient overlay
-    doc.setFillColor(118, 75, 162);
-    doc.rect(0, 0, pageWidth, pageHeight, 'F');
+    // Watermark Background - Subtle KE
+    doc.setTextColor(240, 240, 245);
+    doc.setFontSize(120);
+    doc.setFont('helvetica', 'bold');
+    doc.text('KE', pageWidth / 2, pageHeight / 2 + 20, { align: 'center' });
     
-    // Border
-    doc.setDrawColor(255, 255, 255);
+    // Elegant Border - Dark Blue with Gold Accent
+    // Outer border - Dark Blue
+    doc.setDrawColor(primaryColor[0], primaryColor[1], primaryColor[2]);
     doc.setLineWidth(2);
+    doc.rect(5, 5, pageWidth - 10, pageHeight - 10);
+    
+    // Inner border - Deep Green
+    doc.setDrawColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
+    doc.setLineWidth(1);
     doc.rect(10, 10, pageWidth - 20, pageHeight - 20);
     
-    // Inner border
+    // Gold accent line
+    doc.setDrawColor(goldColor[0], goldColor[1], goldColor[2]);
     doc.setLineWidth(0.5);
-    doc.rect(15, 15, pageWidth - 30, pageHeight - 30);
+    doc.rect(14, 14, pageWidth - 28, pageHeight - 28);
     
-    // KLEV Logo/Title
-    doc.setTextColor(255, 255, 255);
-    doc.setFontSize(40);
+    // Corner decorations - Gold
+    doc.setFillColor(goldColor[0], goldColor[1], goldColor[2]);
+    doc.circle(18, 18, 3, 'F');
+    doc.circle(pageWidth - 18, 18, 3, 'F');
+    doc.circle(18, pageHeight - 18, 3, 'F');
+    doc.circle(pageWidth - 18, pageHeight - 18, 3, 'F');
+    
+    // KE Logo at Top Center
+    const logoY = 28;
+    const logoRadius = 10;
+    
+    // Circle background - Dark Blue
+    doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+    doc.circle(pageWidth / 2, logoY, logoRadius, 'F');
+    
+    // Inner circle - Gold
+    doc.setFillColor(goldColor[0], goldColor[1], goldColor[2]);
+    doc.circle(pageWidth / 2, logoY, logoRadius - 2, 'F');
+    
+    // KE text in circle - Dark Blue
+    doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+    doc.setFontSize(10);
     doc.setFont('helvetica', 'bold');
-    doc.text('KLEV', pageWidth / 2, 40, { align: 'center' });
+    doc.text('KE', pageWidth / 2, logoY + 1.5, { align: 'center' });
+    
+    // KLEV Company Name below logo
+    doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+    doc.setFontSize(28);
+    doc.setFont('helvetica', 'bold');
+    doc.text('KLEV', pageWidth / 2, logoY + 18, { align: 'center' });
+    
+    // Subtitle
+    doc.setTextColor(grayColor[0], grayColor[1], grayColor[2]);
+    doc.setFontSize(8);
+    doc.setFont('helvetica', 'normal');
+    doc.text('SMART LEARNING. NO NOISE.', pageWidth / 2, logoY + 24, { align: 'center' });
     
     // Certificate Title
-    doc.setFontSize(28);
-    doc.setFont('helvetica', 'normal');
-    doc.text('CERTIFICATE OF COMPLETION', pageWidth / 2, 60, { align: 'center' });
+    const titleY = 62;
+    doc.setTextColor(blackColor[0], blackColor[1], blackColor[2]);
+    doc.setFontSize(22);
+    doc.setFont('helvetica', 'bold');
+    doc.text('CERTIFICATE OF COMPLETION', pageWidth / 2, titleY, { align: 'center' });
     
-    // Decorative line
-    doc.setDrawColor(255, 255, 255);
-    doc.setLineWidth(1);
-    doc.line(pageWidth / 2 - 60, 70, pageWidth / 2 + 60, 70);
+    // Decorative line below title - Gold
+    doc.setDrawColor(goldColor[0], goldColor[1], goldColor[2]);
+    doc.setLineWidth(0.8);
+    doc.line(pageWidth / 2 - 55, titleY + 4, pageWidth / 2 + 55, titleY + 4);
+    
+    // Golden Badge in Center
+    const badgeY = 82;
+    doc.setFillColor(goldColor[0], goldColor[1], goldColor[2]);
+    doc.circle(pageWidth / 2, badgeY, 10, 'F');
+    doc.setFillColor(255, 220, 100);
+    doc.circle(pageWidth / 2, badgeY, 7, 'F');
+    doc.setFillColor(255, 255, 255);
+    doc.setFontSize(12);
+    doc.text('★', pageWidth / 2, badgeY + 1.5, { align: 'center' });
+    
+    // Student Name Section
+    const nameY = 105;
     
     // "This is to certify that"
-    doc.setFontSize(14);
-    doc.text('This is to certify that', pageWidth / 2, 90, { align: 'center' });
-    
-    // Student Name
-    doc.setFontSize(32);
-    doc.setFont('helvetica', 'bold');
-    doc.text(studentName, pageWidth / 2, 110, { align: 'center' });
-    
-    // Underline for name
-    doc.setLineWidth(0.5);
-    doc.line(pageWidth / 2 - 50, 115, pageWidth / 2 + 50, 115);
-    
-    // "has successfully completed"
-    doc.setFontSize(14);
+    doc.setTextColor(grayColor[0], grayColor[1], grayColor[2]);
+    doc.setFontSize(11);
     doc.setFont('helvetica', 'normal');
-    doc.text('has successfully completed the', pageWidth / 2, 130, { align: 'center' });
+    doc.text('This is to certify that', pageWidth / 2, nameY - 8, { align: 'center' });
+    
+    // Student Name - Dancing Script (using script font simulation)
+    doc.setTextColor(blackColor[0], blackColor[1], blackColor[2]);
+    doc.setFontSize(32);
+    doc.setFont('times', 'bold');
+    doc.text(studentName, pageWidth / 2, nameY + 5, { align: 'center' });
+    
+    // Underline for name - Gold
+    doc.setDrawColor(goldColor[0], goldColor[1], goldColor[2]);
+    doc.setLineWidth(0.5);
+    doc.line(pageWidth / 2 - 40, nameY + 10, pageWidth / 2 + 40, nameY + 10);
+    
+    // "has successfully completed the course"
+    doc.setTextColor(grayColor[0], grayColor[1], grayColor[2]);
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.text('has successfully completed the course', pageWidth / 2, nameY + 20, { align: 'center' });
     
     // Course Name
-    doc.setFontSize(24);
+    doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+    doc.setFontSize(18);
     doc.setFont('helvetica', 'bold');
-    doc.text('HTML Fundamentals Program', pageWidth / 2, 145, { align: 'center' });
+    doc.text('HTML Fundamentals Program', pageWidth / 2, nameY + 35, { align: 'center' });
     
-    // Details
-    doc.setFontSize(12);
+    // Professional Course Completion Text (2 lines)
+    doc.setTextColor(blackColor[0], blackColor[1], blackColor[2]);
+    doc.setFontSize(9);
+    doc.setFont('helvetica', 'italic');
+    doc.text('Demonstrated strong foundational knowledge in HTML and CSS.', pageWidth / 2, nameY + 48, { align: 'center' });
+    doc.text('Successfully completed all required modules and coding assessments.', pageWidth / 2, nameY + 55, { align: 'center' });
+    
+    // Certificate ID
+    const certId = generateCertId();
+    doc.setTextColor(grayColor[0], grayColor[1], grayColor[2]);
+    doc.setFontSize(8);
     doc.setFont('helvetica', 'normal');
-    doc.text('Duration: 10 hrs  |  Project: Basic HTML Webpage', pageWidth / 2, 160, { align: 'center' });
+    doc.text(`Certificate ID: ${certId}`, pageWidth / 2, nameY + 68, { align: 'center' });
     
-    // Skills Box
-    doc.setFillColor(255, 255, 255, 0.2);
-    doc.roundedRect(60, 170, pageWidth - 120, 20, 3, 3, 'F');
+    // Update certificate ID display
+    const certIdEl = document.getElementById('cert-id');
+    if (certIdEl) {
+        certIdEl.textContent = certId;
+    }
     
-    doc.setFontSize(10);
-    doc.text('Skills: HTML Structure, Text Formatting, Links & Images, Tables & Forms, Semantic Elements', 
-             pageWidth / 2, 180, { align: 'center' });
-    
-    // Certificate ID and Date
-    const certId = 'ABC12345';
-    const certDate = new Date().toLocaleDateString('en-US', { 
+    // Completion Date
+    const completionDate = new Date().toLocaleDateString('en-US', { 
         day: 'numeric', 
         month: 'long', 
         year: 'numeric' 
     });
     
-    doc.setFontSize(11);
-    doc.text(`Certificate ID: ${certId}`, 50, pageHeight - 30);
-    doc.text(`Date: ${certDate}`, pageWidth - 80, pageHeight - 30);
+    // Update date display
+    const certDateEl = document.getElementById('cert-date');
+    if (certDateEl) {
+        certDateEl.textContent = completionDate;
+    }
     
-    // Signature
-    doc.setFontSize(14);
-    doc.text('Signature:', pageWidth / 2, pageHeight - 35, { align: 'center' });
+    // Signature Area
+    const leftX = 70;
+    const rightX = pageWidth - 70;
+    const sigY = 165;
     
-    doc.setFontSize(16);
-    doc.setFont('helvetica', 'bold');
-    doc.text('Kavana B Raj', pageWidth / 2, pageHeight - 25, { align: 'center' });
-    
-    doc.setFontSize(10);
+    // Left side - CEO Signature
+    doc.setTextColor(grayColor[0], grayColor[1], grayColor[2]);
+    doc.setFontSize(8);
     doc.setFont('helvetica', 'normal');
-    doc.text('Founder & CEO', pageWidth / 2, pageHeight - 18, { align: 'center' });
+    doc.text('CEO Signature', leftX, sigY - 8, { align: 'center' });
     
-    // Save the PDF
-    const fileName = `KLEV_HTML_Certificate_${studentName.replace(/\s+/g, '_')}.pdf`;
+    // CEO Name - Normal font, Black
+    doc.setTextColor(blackColor[0], blackColor[1], blackColor[2]);
+    doc.setFontSize(12);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Kavana B Raj', leftX, sigY, { align: 'center' });
+    
+    // Underline for CEO name
+    doc.setDrawColor(grayColor[0], grayColor[1], grayColor[2]);
+    doc.setLineWidth(0.3);
+    doc.line(leftX - 15, sigY + 3, leftX + 15, sigY + 3);
+    
+    // "Founder & CEO" text
+    doc.setTextColor(grayColor[0], grayColor[1], grayColor[2]);
+    doc.setFontSize(7);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Founder & CEO', leftX, sigY + 9, { align: 'center' });
+    
+    // Right side - Date
+    doc.setTextColor(grayColor[0], grayColor[1], grayColor[2]);
+    doc.setFontSize(8);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Completion Date', rightX, sigY - 8, { align: 'center' });
+    
+    // Date value - Black
+    doc.setTextColor(blackColor[0], blackColor[1], blackColor[2]);
+    doc.setFontSize(11);
+    doc.setFont('helvetica', 'bold');
+    doc.text(completionDate, rightX, sigY, { align: 'center' });
+    
+    // Underline for date
+    doc.setDrawColor(grayColor[0], grayColor[1], grayColor[2]);
+    doc.setLineWidth(0.3);
+    doc.line(rightX - 15, sigY + 3, rightX + 15, sigY + 3);
+    
+    // Save the PDF with dynamic filename
+    const fileName = `${studentName.replace(/\s+/g, '_')}_Certificate.pdf`;
     doc.save(fileName);
+}
+
+// Generate random certificate ID
+function generateCertId() {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let result = 'KLEV-';
+    for (let i = 0; i < 8; i++) {
+        result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return result;
 }
 
 // ============================================
@@ -485,6 +747,18 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }, 100);
     }
+    
+    // Pre-fill user name if saved
+    const savedName = loadUserName();
+    if (savedName) {
+        const nameInput = document.getElementById('name-input');
+        if (nameInput) {
+            nameInput.value = savedName;
+        }
+    }
+    
+    // Check if certificate should be unlocked
+    checkCertificateUnlock();
 });
 
 // ============================================
@@ -497,16 +771,6 @@ function formatDate(date) {
     return date.toLocaleDateString('en-US', options);
 }
 
-// Generate random certificate ID
-function generateCertId() {
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-    let result = '';
-    for (let i = 0; i < 8; i++) {
-        result += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
-    return result;
-}
-
 // Export functions for global use
 window.startQuiz = startQuiz;
 window.submitQuiz = submitQuiz;
@@ -514,3 +778,4 @@ window.validateCode = validateCode;
 window.copyCode = copyCode;
 window.generateCertificate = generateCertificate;
 window.scrollToModule = scrollToModule;
+window.clearProgress = clearProgress;

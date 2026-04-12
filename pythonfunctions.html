@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functions in Python - KLEV</title>
+    <link rel="stylesheet" href="pythonfunctions.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-flex">
+                <div class="logo">
+                    <a href="index.html"><span>KLEV</span> - Functions in Python</a>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="pythoncourse.html">Courses</a>
+                    <a href="#modules">Modules</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="btn-reset" onclick="clearProgress()" title="Reset Progress"><i class="fas fa-redo"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="course-main">
+        <div class="container">
+            <div class="course-header">
+                <h1>Functions in Python</h1>
+                <p class="course-description">Master Python functions with our comprehensive beginner-friendly course.</p>
+                <div class="progress-container" id="progress">
+                    <div class="progress-label">
+                        <span>Course Progress</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-layout">
+                <aside class="sidebar">
+                    <h3><i class="fas fa-book-open"></i> Course Modules</h3>
+                    <ul class="module-list">
+                        <li><a href="#module1" class="module-link active" data-module="1">
+                            <span class="module-icon"><i class="fas fa-play"></i></span>
+                            <span>Module 1: Function Definition</span>
+                        </a></li>
+                        <li><a href="#module2" class="module-link locked" data-module="2">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 2: Parameters & Arguments</span>
+                        </a></li>
+                        <li><a href="#module3" class="module-link locked" data-module="3">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 3: Return Statement</span>
+                        </a></li>
+                        <li><a href="#module4" class="module-link locked" data-module="4">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 4: Scope & Lifetime</span>
+                        </a></li>
+                        <li><a href="#module5" class="module-link locked" data-module="5">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 5: Types of Functions</span>
+                        </a></li>
+                        <li><a href="#final-quiz" class="module-link locked" data-module="final">
+                            <span class="module-icon"><i class="fas fa-code"></i></span>
+                            <span>Coding Session</span>
+                        </a></li>
+                    </ul>
+                </aside>
+
+                <div class="content-area">
+                    
+                    <!-- MODULE 1: Function Definition -->
+                    <section id="module1" class="module-section">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">01</span>
+                                <h2>Function Definition</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn what functions are in Python, how to define them, and why they are essential for writing reusable code.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> 1.1 What is a Function?</h4>
+                            <p>A function is a reusable block of code that performs a specific task. Think of it as a machine that takes input, processes it, and gives output.</p>
+                            <ul>
+                                <li>Functions help avoid repeating the same code multiple times</li>
+                                <li>They make programs modular and easier to maintain</li>
+                                <li>Functions can accept inputs (parameters) and return outputs</li>
+                                <li>Once defined, a function can be used anywhere in your program</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.2 Syntax of def</h4>
+                            <p>In Python, we use the <code>def</code> keyword to create a function. The basic syntax is:</p>
+                            <ul>
+                                <li><code>def function_name():</code> - Basic function definition</li>
+                                <li>The function name should describe what the function does</li>
+                                <li>Follow Python naming rules (lowercase with underscores for snake_case)</li>
+                                <li>The colon <code>:</code> marks the start of the function body</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.3 Function Name & Parameters</h4>
+                            <p>The function name identifies your function, while parameters are inputs it can accept:</p>
+                            <ul>
+                                <li>Function names: <code>greet()</code>, <code>calculate_sum()</code>, <code>find_max()</code></li>
+                                <li>Parameters go inside parentheses: <code>def greet(name):</code></li>
+                                <li>Multiple parameters are separated by commas: <code>def add(a, b):</code></li>
+                                <li>Parameters are optional - you can have functions with no parameters</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.4 Function Body & Indentation</h4>
+                            <p>The function body contains the code that runs when the function is called. Python uses indentation to define the function body:</p>
+                            <ul>
+                                <li>All lines inside a function must have the same indentation (usually 4 spaces)</li>
+                                <li>The first unindented line marks the end of the function</li>
+                                <li>Use <code>pass</code> as a placeholder for empty functions</li>
+                                <li>Always indent consistently throughout your code</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-python"></i> functions.py</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code># Creating Functions in Python
+
+# Simple function with no parameters
+def greet():
+    print("Hello, Welcome to KLEV!")
+
+# Call the function
+greet()
+
+# Function with parameter
+def greet_person(name):
+    print(f"Hello, {name}!")
+
+greet_person("Alice")
+
+# Function with multiple parameters
+def add_numbers(a, b):
+    result = a + b
+    print(f"The sum is: {result}")
+
+add_numbers(5, 3)
+
+# Using return in a function
+def multiply(x, y):
+    return x * y
+
+product = multiply(4, 6)
+print(f"Product: {product}")</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>Hello, Welcome to KLEV!
+Hello, Alice!
+The sum is: 8
+Product: 24</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Explanation</h3>
+                            <ul>
+                                <li><code>def</code> - Keyword used to define a function</li>
+                                <li><code>function_name()</code> - Name of the function (follows snake_case)</li>
+                                <li><code>parameter</code> - Input variable inside parentheses</li>
+                                <li><code>:</code> - Colon marks the start of function body</li>
+                                <li><code>indentation</code> - 4 spaces defining the function block</li>
+                                <li><code>return</code> - Sends a value back from the function</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will understand what functions are, how to define them using the <code>def</code> keyword, and how to use parameters and indentation correctly in Python.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(1)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module1" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 1 Quiz</h3>
+                                <form id="quiz-form-1">
+                                    <div class="question">
+                                        <p>1. What keyword is used to define a function in Python?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> function</label>
+                                        <label><input type="radio" name="q1" value="correct"> def</label>
+                                        <label><input type="radio" name="q1" value="wrong"> define</label>
+                                        <label><input type="radio" name="q1" value="wrong"> create</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What is the correct way to call a function named "greet"?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> call greet</label>
+                                        <label><input type="radio" name="q2" value="wrong"> greet</label>
+                                        <label><input type="radio" name="q2" value="correct"> greet()</label>
+                                        <label><input type="radio" name="q2" value="wrong"> def greet()</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What marks the start of a function body in Python?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> (</label>
+                                        <label><input type="radio" name="q3" value="wrong"> {</label>
+                                        <label><input type="radio" name="q3" value="correct"> :</label>
+                                        <label><input type="radio" name="q3" value="wrong"> indentation (4 spaces)</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What is the purpose of function parameters?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> To end the function</label>
+                                        <label><input type="radio" name="q4" value="correct"> To pass data into the function</label>
+                                        <label><input type="radio" name="q4" value="wrong"> To name the function</label>
+                                        <label><input type="radio" name="q4" value="wrong"> To return a value</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. How do you create an empty function in Python?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> empty function()</label>
+                                        <label><input type="radio" name="q5" value="wrong"> def function():</label>
+                                        <label><input type="radio" name="q5" value="correct"> def function(): pass</label>
+                                        <label><input type="radio" name="q5" value="wrong"> function blank:</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(1)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-1" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 2: Function Parameters & Arguments -->
+                    <section id="module2" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">02</span>
+                                <h2>Function Parameters & Arguments</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn how to pass data to functions using parameters and arguments. Understand positional, keyword, and default parameters.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> 2.1 Positional Arguments</h4>
+                            <p>Positional arguments are the most common way to pass values to a function. The order matters:</p>
+                            <ul>
+                                <li>Arguments are matched to parameters by their position</li>
+                                <li><code>def add(a, b):</code> - a gets first value, b gets second</li>
+                                <li>Must provide all required positional arguments</li>
+                                <li>Order must match the parameter order</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 2.2 Keyword Arguments</h4>
+                            <p>Keyword arguments allow you to specify which parameter receives which value:</p>
+                            <ul>
+                                <li>Use the parameter name followed by <code>=</code></li>
+                                <li><code>greet(name="Alice", age=25)</code></li>
+                                <li>Order doesn't matter when using keywords</li>
+                                <li>Improves code readability and prevents errors</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 2.3 Default Parameters</h4>
+                            <p>Default parameters provide default values when no argument is given:</p>
+                            <ul>
+                                <li><code>def greet(name="Guest"):</code></li>
+                                <li>Default parameters come after non-default parameters</li>
+                                <li>Only use immutable values (numbers, strings, tuples) as defaults</li>
+                                <li>Useful for making parameters optional</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 2.4 Multiple Parameters</h4>
+                            <p>Functions can accept any number of parameters:</p>
+                            <ul>
+                                <li>Multiple parameters: <code>def func(a, b, c):</code></li>
+                                <li><code>*args</code> for variable positional arguments</li>
+                                <li><code>**kwargs</code> for variable keyword arguments</li>
+                                <li>Common pattern: <code>def func(*args, **kwargs):</code></li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-python"></i> parameters.py</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code># Function Parameters and Arguments
+
+# Positional Arguments
+def introduce(name, age, city):
+    print(f"I am {name}, {age} years old from {city}")
+
+introduce("Alice", 25, "New York")
+introduce("Bob", 30, "London")
+
+# Keyword Arguments
+introduce(age=28, name="Charlie", city="Paris")
+introduce(name="Diana", city="Tokyo", age=22)
+
+# Default Parameters
+def greet(name="Guest", greeting="Hello"):
+    print(f"{greeting}, {name}!")
+
+greet()
+greet("Alice")
+greet("Bob", "Hi")
+greet(greeting="Welcome", name="Charlie")
+
+# Multiple Parameters
+def sum_all(*numbers):
+    total = sum(numbers)
+    print(f"Sum: {total}")
+
+sum_all(1, 2)
+sum_all(1, 2, 3, 4, 5)
+
+def print_info(**info):
+    for key, value in info.items():
+        print(f"{key}: {value}")
+
+print_info(name="Alice", age=25, city="NYC")</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>I am Alice, 25 years old from New York
+I am Bob, 30 years old from London
+I am Charlie, 28 years old from Paris
+I am Diana, 22 years old from Tokyo
+Hello, Guest!
+Hello, Alice!
+Hi, Bob!
+Welcome, Charlie!
+Sum: 3
+Sum: 15
+name: Alice
+age: 25
+city: NYC</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Explanation</h3>
+                            <ul>
+                                <li><code>parameter</code> - Variable in function definition</li>
+                                <li><code>argument</code> - Value passed when calling function</li>
+                                <li><code>*args</code> - Variable number of positional arguments</li>
+                                <li><code>**kwargs</code> - Variable number of keyword arguments</li>
+                                <li><code>default parameter</code> - Parameter with default value</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will be able to use positional and keyword arguments, create functions with default parameters, and handle variable numbers of arguments.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(2)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module2" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 2 Quiz</h3>
+                                <form id="quiz-form-2">
+                                    <div class="question">
+                                        <p>1. What is the difference between positional and keyword arguments?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> There is no difference</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Positional arguments use *args</label>
+                                        <label><input type="radio" name="q1" value="correct"> Positional matched by order, keyword by name</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Keyword arguments are faster</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What is the output of: def greet(name="User"): print(name)?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Error</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Nothing</label>
+                                        <label><input type="radio" name="q2" value="correct"> User</label>
+                                        <label><input type="radio" name="q2" value="wrong"> name</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. Which symbol is used for variable positional arguments?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> **</label>
+                                        <label><input type="radio" name="q3" value="wrong"> *</label>
+                                        <label><input type="radio" name="q3" value="correct"> *args</label>
+                                        <label><input type="radio" name="q3" value="wrong"> args*</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What does greet(name="Alice") use?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> Positional argument</label>
+                                        <label><input type="radio" name="q4" value="correct"> Keyword argument</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Default argument</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Variable argument</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Which parameter type provides a fallback value?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> Positional</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Keyword</label>
+                                        <label><input type="radio" name="q5" value="correct"> Default</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Variable</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(2)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-2" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 3: Return Statement -->
+                    <section id="module3" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">03</span>
+                                <h2>Return Statement</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn how to use the return statement to send values back from functions. Understand the difference between print() and return.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> 3.1 Using return</h4>
+                            <p>The return statement exits a function and sends a value back to the caller:</p>
+                            <ul>
+                                <li><code>return value</code> - sends value back</li>
+                                <li><code>return</code> - returns None by default</li>
+                                <li>Function ends when return is executed</li>
+                                <li>Only one return statement executes per call</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 3.2 Returning Multiple Values</h4>
+                            <p>Python functions can return multiple values as a tuple:</p>
+                            <ul>
+                                <li><code>return a, b</code> - returns tuple (a, b)</li>
+                                <li>Values can be unpacked: <code>x, y = func()</code></li>
+                                <li>Common for operations like division (quotient, remainder)</li>
+                                <li>More readable than global variables</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 3.3 Difference Between print() and return</h4>
+                            <p>Understanding when to use print() vs return is crucial:</p>
+                            <ul>
+                                <li><code>print()</code> - displays output to user (side effect)</li>
+                                <li><code>return</code> - sends value back to code (main purpose)</li>
+                                <li>print() doesn't affect program flow</li>
+                                <li>return values can be stored and used later</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 3.4 Storing Returned Values</h4>
+                            <p>Return values can be stored in variables for later use:</p>
+                            <ul>
+                                <li><code>result = add(5, 3)</code> - stores returned value</li>
+                                <li>Use in expressions: <code>total = add(a, b) * 2</code></li>
+                                <li>Pass to other functions: <code>print(add(5, 3))</code></li>
+                                <li>Chain function calls: <code>result = double(add(2, 3))</code></li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-python"></i> return_stmt.py</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code># Return Statement Examples
+
+# Basic return
+def add(a, b):
+    return a + b
+
+result = add(5, 3)
+print(f"Result: {result}")
+
+# Using return value in expressions
+total = add(10, 20) + add(30, 40)
+print(f"Total: {total}")
+
+# Returning multiple values
+def divide(a, b):
+    quotient = a // b
+    remainder = a % b
+    return quotient, remainder
+
+q, r = divide(17, 5)
+print(f"Quotient: {q}, Remainder: {r}")
+
+# Print vs Return
+def show_message():
+    print("This is print()")
+
+def get_message():
+    return "This is return"
+
+show_message()
+msg = get_message()
+print(f"Stored message: {msg}")
+
+# Chaining functions
+def square(x):
+    return x * x
+
+def double(x):
+    return x * 2
+
+result = double(square(3))
+print(f"Double of square(3): {result}")</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>Result: 8
+Total: 100
+Quotient: 3, Remainder: 2
+This is print()
+Stored message: This is return
+Double of square(3): 18</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Explanation</h3>
+                            <ul>
+                                <li><code>return</code> - Exits function and sends value back</li>
+                                <li><code>None</code> - Default return value (no return statement)</li>
+                                <li><code>tuple</code> - Multiple values returned as tuple</li>
+                                <li><code>unpacking</code> - Assigning tuple values to variables</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will understand how to use return statements, return multiple values, and the difference between print() and return.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(3)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module3" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 3 Quiz</h3>
+                                <form id="quiz-form-3">
+                                    <div class="question">
+                                        <p>1. What does the return statement do?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> Prints a value</label>
+                                        <label><input type="radio" name="q1" value="correct"> Sends value back to caller</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Ends the program</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Creates a variable</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What does a function return if no return statement is given?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> 0</label>
+                                        <label><input type="radio" name="q2" value="wrong"> ""</label>
+                                        <label><input type="radio" name="q2" value="wrong"> False</label>
+                                        <label><input type="radio" name="q2" value="correct"> None</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. How do you receive multiple return values?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> return a and b</label>
+                                        <label><input type="radio" name="q3" value="wrong"> return [a, b]</label>
+                                        <label><input type="radio" name="q3" value="correct"> return a, b</label>
+                                        <label><input type="radio" name="q3" value="wrong"> return {a, b}</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What is the key difference between print() and return?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> print is faster</label>
+                                        <label><input type="radio" name="q4" value="correct"> return sends value to code, print shows to user</label>
+                                        <label><input type="radio" name="q4" value="wrong"> return only works with numbers</label>
+                                        <label><input type="radio" name="q4" value="wrong"> They are the same</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. What is the output of: def f(): return; print(f())?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> Error</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Nothing</label>
+                                        <label><input type="radio" name="q5" value="correct"> None</label>
+                                        <label><input type="radio" name="q5" value="wrong"> 0</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(3)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-3" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 4: Scope & Lifetime of Variables -->
+                    <section id="module4" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">04</span>
+                                <h2>Scope & Lifetime of Variables</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn about variable scope (where variables can be accessed) and lifetime (how long variables exist).</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> 4.1 Local Variables</h4>
+                            <p>Local variables are defined inside a function and can only be used there:</p>
+                            <ul>
+                                <li>Created when function is called</li>
+                                <li>Deleted when function ends</li>
+                                <li>Only accessible within the function</li>
+                                <li>No conflict with variables outside</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 4.2 Global Variables</h4>
+                            <p>Global variables are defined outside functions and can be accessed anywhere:</p>
+                            <ul>
+                                <li>Defined at the top level of the program</li>
+                                <li>Accessible in all functions</li>
+                                <li>Use <code>global</code> keyword to modify inside function</li>
+                                <li>Use sparingly - too many globals makes code hard to debug</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 4.3 Scope Rules</h4>
+                            <p>Python follows the LEGB rule for variable lookup:</p>
+                            <ul>
+                                <li><strong>L</strong>ocal - Inside current function</li>
+                                <li><strong>E</strong>nclosing - In outer (nested) function</li>
+                                <li><strong>G</strong>lobal - At module level</li>
+                                <li><strong>B</strong>uilt-in - Python's built-in names</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 4.4 Variable Lifetime</h4>
+                            <p>Variable lifetime determines how long a variable exists in memory:</p>
+                            <ul>
+                                <li>Local variables: created on function call, destroyed on return</li>
+                                <li>Global variables: exist while program runs</li>
+                                <li>Parameters: same lifetime as local variables</li>
+                                <li>Use return values instead of global variables when possible</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-python"></i> scope.py</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code># Scope and Lifetime Examples
+
+# Global variable
+global_var = "I am global"
+
+def test_scope():
+    # Local variable
+    local_var = "I am local"
+    print(f"Inside function: {local_var}")
+    print(f"Inside function: {global_var}")
+
+test_scope()
+# print(local_var)  # This would cause an error!
+print(f"Outside function: {global_var}")
+
+# Using global keyword
+counter = 0
+
+def increment():
+    global counter
+    counter += 1
+    print(f"Counter: {counter}")
+
+increment()
+increment()
+increment()
+print(f"Final counter: {counter}")
+
+# Nested function scope
+def outer():
+    x = "outer"
+    
+    def inner():
+        nonlocal x
+        x = "inner"
+        print(f"Inner: {x}")
+    
+    inner()
+    print(f"Outer: {x}")
+
+outer()
+
+# Variable lifetime demonstration
+def create_variable():
+    temp = "I exist only during function call"
+    return temp
+
+result = create_variable()
+# temp is now gone from memory
+print(f"Returned value: {result}")</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>Inside function: I am local
+Inside function: I am global
+Outside function: I am global
+Counter: 1
+Counter: 2
+Counter: 3
+Final counter: 3
+Inner: inner
+Outer: inner
+Returned value: I exist only during function call</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Explanation</h3>
+                            <ul>
+                                <li><code>local variable</code> - Variable defined inside a function</li>
+                                <li><code>global variable</code> - Variable defined outside functions</li>
+                                <li><code>global</code> - Keyword to access/modify global variable</li>
+                                <li><code>nonlocal</code> - Keyword to access outer function's variable</li>
+                                <li><code>LEGB</code> - Local, Enclosing, Global, Built-in</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will understand variable scope, lifetime, and how to properly use local and global variables in Python.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(4)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module4" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 4 Quiz</h3>
+                                <form id="quiz-form-4">
+                                    <div class="question">
+                                        <p>1. What is a local variable?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> Variable defined at module level</label>
+                                        <label><input type="radio" name="q1" value="correct"> Variable defined inside a function</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Variable that never changes</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Built-in Python variable</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What keyword is used to modify a global variable inside a function?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> local</label>
+                                        <label><input type="radio" name="q2" value="wrong"> outer</label>
+                                        <label><input type="radio" name="q2" value="correct"> global</label>
+                                        <label><input type="radio" name="q2" value="wrong"> static</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What does LEGB stand for?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> Local, External, Global, Built-in</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Last, End, Go, Back</label>
+                                        <label><input type="radio" name="q3" value="correct"> Local, Enclosing, Global, Built-in</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Line, Enter, Go, Break</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. When is a local variable destroyed?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> When program ends</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Never</label>
+                                        <label><input type="radio" name="q4" value="wrong"> When variable is printed</label>
+                                        <label><input type="radio" name="q4" value="correct"> When function returns</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Where should you define a global variable?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> Inside a function</label>
+                                        <label><input type="radio" name="q5" value="wrong"> In a class</label>
+                                        <label><input type="radio" name="q5" value="correct"> At module level (outside functions)</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Inside a loop</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(4)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-4" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 5: Types of Functions -->
+                    <section id="module5" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">05</span>
+                                <h2>Types of Functions</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn about different types of functions in Python: built-in, user-defined, recursive, and lambda functions.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> 5.1 Built-in Functions</h4>
+                            <p>Python provides many built-in functions ready to use:</p>
+                            <ul>
+                                <li><code>print()</code> - Display output</li>
+                                <li><code>len()</code> - Get length</li>
+                                <li><code>type()</code> - Get data type</li>
+                                <li><code>range()</code> - Generate sequence</li>
+                                <li><code>sum()</code>, <code>max()</code>, <code>min()</code> - Math functions</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 5.2 User-defined Functions</h4>
+                            <p>Functions you create yourself using def keyword:</p>
+                            <li><code>def function_name():</code> - Basic user-defined function</li>
+                            <li>Can have any number of parameters</li>
+                            <li>Can return any type of value</li>
+                            <li>Reusable throughout your program</li>
+
+                            <h4><i class="fas fa-asterisk"></i> 5.3 Recursive Functions</h4>
+                            <p>A function that calls itself to solve a problem:</p>
+                            <ul>
+                                <li>Has a base case that stops recursion</li>
+                                <li>Moves towards the base case with each call</li>
+                                <li>Useful for problems like factorial, Fibonacci</li>
+                                <li>Must have termination condition to avoid infinite loop</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 5.4 Anonymous (Lambda) Functions</h4>
+                            <p>Lambda functions are small, nameless functions defined with lambda keyword:</p>
+                            <ul>
+                                <li><code>lambda x: x * 2</code> - Single parameter</li>
+                                <li><code>lambda x, y: x + y</code> - Multiple parameters</li>
+                                <li>Often used with <code>map()</code>, <code>filter()</code>, <code>sorted()</code></li>
+                                <li>Can only contain a single expression</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-python"></i> function_types.py</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code># Types of Functions in Python
+
+# 1. Built-in Functions
+numbers = [1, 2, 3, 4, 5]
+print(f"Length: {len(numbers)}")
+print(f"Sum: {sum(numbers)}")
+print(f"Max: {max(numbers)}")
+print(f"Type: {type(numbers)}")
+
+# 2. User-defined Functions
+def greet(name):
+    return f"Hello, {name}!"
+
+message = greet("KLEV")
+print(message)
+
+# 3. Recursive Functions
+def factorial(n):
+    # Base case
+    if n <= 1:
+        return 1
+    # Recursive case
+    return n * factorial(n - 1)
+
+print(f"Factorial of 5: {factorial(5)}")
+
+def fibonacci(n):
+    if n <= 1:
+        return n
+    return fibonacci(n - 1) + fibonacci(n - 2)
+
+print(f"Fibonacci sequence: ", end="")
+for i in range(6):
+    print(fibonacci(i), end=" ")
+print()
+
+# 4. Lambda Functions
+# Simple lambda
+double = lambda x: x * 2
+print(f"Double of 5: {double(5)}")
+
+# Lambda with multiple parameters
+add = lambda a, b: a + b
+print(f"Sum: {add(3, 7)}")
+
+# Using lambda with built-in functions
+numbers = [1, 2, 3, 4, 5]
+squared = list(map(lambda x: x ** 2, numbers))
+print(f"Squared: {squared}")
+
+even = list(filter(lambda x: x % 2 == 0, numbers))
+print(f"Even numbers: {even}")
+
+# Lambda with sorted
+pairs = [(1, 'one'), (3, 'three'), (2, 'two')]
+sorted_pairs = sorted(pairs, key=lambda x: x[0])
+print(f"Sorted by key: {sorted_pairs}")</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>Length: 5
+Sum: 15
+Max: 5
+Type: <class 'list'>
+Hello, KLEV!
+Factorial of 5: 120
+Fibonacci sequence: 0 1 1 2 3 5 
+Double of 5: 10
+Sum: 10
+Squared: [1, 4, 9, 16, 25]
+Even numbers: [2, 4]
+Sorted by key: [(1, 'one'), (2, 'two'), (3, 'three')]</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Explanation</h3>
+                            <ul>
+                                <li><code>built-in function</code> - Pre-defined Python functions</li>
+                                <li><code>user-defined function</code> - Custom functions you create</li>
+                                <li><code>recursion</code> - Function calling itself</li>
+                                <li><code>base case</code> - Condition that stops recursion</li>
+                                <li><code>lambda</code> - Anonymous function keyword</li>
+                                <li><code>map()</code> - Apply function to all items</li>
+                                <li><code>filter()</code> - Filter items based on condition</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will understand the different types of functions in Python and when to use each type, including built-in functions, user-defined functions, recursive functions, and lambda functions.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(5)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module5" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 5 Quiz</h3>
+                                <form id="quiz-form-5">
+                                    <div class="question">
+                                        <p>1. Which is an example of a built-in function?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> my_function()</label>
+                                        <label><input type="radio" name="q1" value="correct"> print()</label>
+                                        <label><input type="radio" name="q1" value="wrong"> def function():</label>
+                                        <label><input type="radio" name="q1" value="wrong"> lambda x: x</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What is the key feature of a recursive function?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> It uses lambda</label>
+                                        <label><input type="radio" name="q2" value="wrong"> It has no parameters</label>
+                                        <label><input type="radio" name="q2" value="correct"> It calls itself</label>
+                                        <label><input type="radio" name="q2" value="wrong"> It returns None</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What is a lambda function?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> A function that takes no arguments</label>
+                                        <label><input type="radio" name="q3" value="wrong"> A function with a long name</label>
+                                        <label><input type="radio" name="q3" value="correct"> An anonymous, single-expression function</label>
+                                        <label><input type="radio" name="q3" value="wrong"> A recursive function</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What is required to prevent infinite recursion?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> More parameters</label>
+                                        <label><input type="radio" name="q4" value="wrong"> A lambda function</label>
+                                        <label><input type="radio" name="q4" value="correct"> A base case</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Using print()</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Which function is used with lambda to filter items?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> map()</label>
+                                        <label><input type="radio" name="q5" value="wrong"> sorted()</label>
+                                        <label><input type="radio" name="q5" value="wrong"> len()</label>
+                                        <label><input type="radio" name="q5" value="correct"> filter()</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(5)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-5" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- FINAL CODING SESSION -->
+                    <section id="final-quiz" class="module-section locked">
+                        <div class="module-card coding-session-card">
+                            <div class="module-header">
+                                <span class="module-number"><i class="fas fa-code"></i></span>
+                                <h2>Coding Session</h2>
+                            </div>
+                            
+                            <div class="coding-intro">
+                                <div class="coding-badge">
+                                    <i class="fas fa-rocket"></i>
+                                    <span>Unlock Your Certificate!</span>
+                                </div>
+                                <p>Congratulations on completing all 5 modules! Write Python code that demonstrates your understanding of functions.</p>
+                            </div>
+
+                            <h3><i class="fas fa-clipboard-list"></i> Coding Requirements</h3>
+                            <p>Write Python code that includes all the required elements:</p>
+                            <ul class="requirements-list">
+                                <li><i class="fas fa-check"></i> Define a function using <code>def</code></li>
+                                <li><i class="fas fa-check"></i> Use at least one parameter in the function</li>
+                                <li><i class="fas fa-check"></i> Use the <code>return</code> statement</li>
+                                <li><i class="fas fa-check"></i> Call the function and store the result</li>
+                                <li><i class="fas fa-check"></i> Use either a lambda function or global keyword (optional)</li>
+                                <li><i class="fas fa-check"></i> Write a complete, working program</li>
+                            </ul>
+
+                            <div class="coding-quiz">
+                                <div class="editor-header">
+                                    <div class="editor-tabs">
+                                        <span class="editor-tab active"><i class="fab fa-python"></i> solution.py</span>
+                                    </div>
+                                    <div class="editor-status" id="code-status">
+                                        <i class="fas fa-circle"></i> Ready
+                                    </div>
+                                </div>
+                                <textarea id="codeInput" rows="18"
+placeholder="Write your Python code here...
+
+Example:
+# Functions in Python
+
+# Define a function with parameter
+def calculate_square(num):
+    return num * num
+
+# Call the function and store result
+result = calculate_square(5)
+print(f"Square: {result}")
+
+# Lambda function (optional)
+square_lambda = lambda x: x * x
+print(f"Lambda result: {square_lambda(3)}")
+
+# Using global keyword (optional)
+counter = 0
+def increment():
+    global counter
+    counter += 1
+    return counter
+
+print(f"Counter: {increment()}")">
+</textarea>
+                                <div class="coding-actions">
+                                    <button class="btn btn-primary submit-coding-quiz" onclick="validateCode()">
+                                        <i class="fas fa-play"></i> Validate Code
+                                    </button>
+                                </div>
+                                <div id="coding-result" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CERTIFICATE SECTION -->
+                    <section id="certificate" class="module-section locked">
+                        <div class="module-card">
+                            <div class="celebration-header">
+                                <div class="celebration-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <h2>Congratulations!</h2>
+                                <p>You have successfully completed the Functions in Python Course!</p>
+                            </div>
+                            
+                            <div class="certificate-section">
+                                <div class="certificate-preview">
+                                    <div class="certificate premium-certificate">
+                                        <div class="cert-watermark">KE</div>
+                                        <div class="cert-border-outer">
+                                            <div class="cert-border-middle">
+                                                <div class="cert-border-gold">
+                                                    <div class="cert-corner-top-left"></div>
+                                                    <div class="cert-corner-top-right"></div>
+                                                    <div class="cert-corner-bottom-left"></div>
+                                                    <div class="cert-corner-bottom-right"></div>
+                                                    <div class="cert-content">
+                                                        <div class="cert-logo">
+                                                            <div class="ke-logo">
+                                                                <span class="ke-text">KE</span>
+                                                            </div>
+                                                            <h2 class="company-name">KLEV</h2>
+                                                            <p class="cert-tagline">Smart Learning. No Noise.</p>
+                                                        </div>
+                                                        
+                                                        <div class="cert-title">
+                                                            <h3>Certificate of Completion</h3>
+                                                            <div class="title-line"></div>
+                                                        </div>
+                                                        
+                                                        <div class="cert-golden-badge">
+                                                            <div class="badge-outer">
+                                                                <div class="badge-inner">
+                                                                    <i class="fas fa-star"></i>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <div class="cert-body">
+                                                            <p class="cert-text">This is to certify that</p>
+                                                            <h4 id="student-name" class="student-name">Student Name</h4>
+                                                            <p class="cert-text">has successfully completed the course</p>
+                                                            <h5 class="course-name">Functions in Python</h5>
+                                                            <p class="completion-line">Demonstrated strong understanding of Python functions, parameters, and return values.</p>
+                                                            <p class="completion-line">Successfully created user-defined functions, recursive functions, and lambda expressions.</p>
+                                                        </div>
+                                                        
+                                                        <div class="cert-footer">
+                                                            <div class="cert-id">
+                                                                <span>Certificate ID: </span>
+                                                                <span id="cert-id">KLEV-XXXXXXXX</span>
+                                                            </div>
+                                                            
+                                                            <div class="cert-signature-date">
+                                                                <div class="signature-block">
+                                                                    <p class="signature-label">CEO Signature</p>
+                                                                    <p class="ceo-name">Kavana B Raj</p>
+                                                                    <p class="signature-title">Founder & CEO</p>
+                                                                </div>
+                                                                <div class="date-block">
+                                                                    <p class="date-label">Completion Date</p>
+                                                                    <p id="cert-date" class="completion-date">DD Month YYYY</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="certificate-actions">
+                                    <div class="name-input-container">
+                                        <i class="fas fa-user"></i>
+                                        <input type="text" id="name-input" placeholder="Enter your name for certificate" class="name-input">
+                                    </div>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary btn-download" id="download-cert-btn" onclick="generateCertificate()" disabled>
+                                            <i class="fas fa-download"></i> Download Certificate (PDF)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 KLEV. All rights reserved.</p>
+            <p>KLEV — Smart learning. No noise.</p>
+        </div>
+    </footer>
+
+    <script src="pythonfunctions.js"></script>
+</body>
+</html>

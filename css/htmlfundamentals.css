@@ -619,7 +619,7 @@ body {
 }
 
 /* ============================================
-   Final Coding Quiz
+   Final Coding Quiz / Coding Session
    ============================================ */
 .coding-quiz {
     background: linear-gradient(135deg, #1e1b4b, #312e81);
@@ -630,10 +630,75 @@ body {
     box-shadow: 0 12px 32px rgba(30, 27, 75, 0.3);
 }
 
+.coding-editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px 10px 0 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.editor-title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #ffffff;
+}
+
+.editor-status {
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-radius: 20px;
+    color: white;
+    font-weight: 500;
+}
+
 .coding-quiz h3 {
     color: #ffffff;
     margin-bottom: 16px;
     font-weight: 700;
+}
+
+.coding-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+}
+
+.code-editor {
+    width: 100%;
+    background: #0f0d1a;
+    color: #22c55e;
+    border: 2px solid #4c1d95;
+    border-radius: 0 0 12px 12px;
+    padding: 20px;
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    resize: vertical;
+    min-height: 350px;
+    transition: all 0.25s ease;
+}
+
+.code-editor::placeholder {
+    color: #64748b;
+}
+
+.code-editor:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.2);
+}
+
+.submit-coding-quiz {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+}
+
+.submit-coding-quiz:hover {
+    background: linear-gradient(135deg, #059669, #047857) !important;
 }
 
 .requirements-list {

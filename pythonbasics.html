@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Basics Course - KLEV</title>
+    <link rel="stylesheet" href="pbasic.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-flex">
+                <div class="logo">
+                    <a href="index.html"><span>KLEV</span> - Python Basics</a>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="#modules">Modules</a>
+                    <a href="#progress">Progress</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="btn-reset" onclick="clearProgress()" title="Reset Progress"><i class="fas fa-redo"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="course-main">
+        <div class="container">
+            <div class="course-header">
+                <h1>Python Basics Course</h1>
+                <p class="course-description">Master the fundamentals of Python programming with our comprehensive course.</p>
+                <div class="progress-container" id="progress">
+                    <div class="progress-label">
+                        <span>Course Progress</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-layout">
+                <aside class="sidebar">
+                    <h3><i class="fas fa-book-open"></i> Course Modules</h3>
+                    <ul class="module-list">
+                        <li><a href="#module1" class="module-link active" data-module="1">
+                            <span class="module-icon"><i class="fas fa-play"></i></span>
+                            <span>Module 1: Variables & Data Types</span>
+                        </a></li>
+                        <li><a href="#module2" class="module-link locked" data-module="2">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 2: Operators & Expressions</span>
+                        </a></li>
+                        <li><a href="#module3" class="module-link locked" data-module="3">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 3: Control Flow</span>
+                        </a></li>
+                        <li><a href="#module4" class="module-link locked" data-module="4">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 4: Data Structures</span>
+                        </a></li>
+                        <li><a href="#module5" class="module-link locked" data-module="5">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 5: Functions & Modules</span>
+                        </a></li>
+                        <li><a href="#final-quiz" class="module-link locked" data-module="final">
+                            <span class="module-icon"><i class="fas fa-code"></i></span>
+                            <span>Coding Session</span>
+                        </a></li>
+                    </ul>
+                </aside>
+
+                <div class="content-area">
+                    
+                    <!-- MODULE 1: Variables & Data Types -->
+                    <section id="module1" class="module-section">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">01</span>
+                                <h2>Variables & Data Types</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn the fundamentals of Python variables and data types. Understand how to store and manipulate different kinds of data in your Python programs.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> Variables and Naming Rules</h4>
+                            <p>Variables are containers for storing data values. In Python, variables are created when you assign a value to them. Variable names should be descriptive and follow these rules:</p>
+                            <ul>
+                                <li>Must start with a letter (a-z, A-Z) or underscore (_)</li>
+                                <li>Can contain letters, numbers (0-9), and underscores</li>
+                                <li>Cannot be a Python keyword (like <code>if</code>, <code>for</code>, <code>while</code>)</li>
+                                <li>Case-sensitive (<code>age</code> and <code>Age</code> are different)</li>
+                                <li>Use snake_case for multi-word variables (<code>my_variable</code>)</li>
+                            </ul>
+
+                            <h4><i class="fas fa-database"></i> Data Types: int, float, str, bool</h4>
+                            <p>Python has several built-in data types:</p>
+                            <ul>
+                                <li><strong>int</strong> (Integer): Whole numbers like 1, 42, -5</li>
+                                <li><strong>float</strong>: Decimal numbers like 3.14, -0.5, 2.0</li>
+                                <li><strong>str</strong> (String): Text enclosed in quotes like "Hello" or 'Python'</li>
+                                <li><strong>bool</strong> (Boolean): True or False values</li>
+                            </ul>
+
+                            <h4><i class="fas fa-exchange-alt"></i> Type Casting</h4>
+                            <p>Convert one data type to another using these functions:</p>
+                            <ul>
+                                <li><code>int()</code> - Converts to integer</li>
+                                <li><code>float()</code> - Converts to decimal</li>
+                                <li><code>str()</code> - Converts to string</li>
+                                <li><code>bool()</code> - Converts to boolean</li>
+                            </ul>
+
+                            <h4><i class="fas fa-desktop"></i> Basic Input/Output</h4>
+                            <p>Use input() to get user input and print() to display output:</p>
+                            <ul>
+                                <li><code>input()</code> - Gets user input as string</li>
+                                <li><code>print()</code> - Displays output to screen</li>
+                                <li><code>f-strings</code> - Format strings with variables: f"Hello {name}"</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-python"></i> variables.py</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code># Variables and Data Types
+
+# Integer
+age = 25
+print("Age:", age)
+
+# Float
+height = 5.9
+print("Height:", height)
+
+# String
+name = "KLEV Student"
+print("Name:", name)
+
+# Boolean
+is_student = True
+print("Is Student:", is_student)
+
+# Type casting
+num = 10
+print("As Integer:", int(num))
+print("As Float:", float(num))
+print("As String:", str(num))
+
+# Basic input
+user_name = input("Enter name: ")
+print(f"Welcome, {user_name}!")
+
+# Type conversion from input
+user_age = int(input("Enter age: "))
+print(f"You are {user_age} years old")</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>Age: 25
+Height: 5.9
+Name: KLEV Student
+Is Student: True
+As Integer: 10
+As Float: 10.0
+As String: 10
+Enter name: John
+Welcome, John!
+Enter age: 20
+You are 20 years old</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Used & Explanation</h3>
+                            <ul>
+                                <li><code>=</code> - Assignment operator</li>
+                                <li><code>print()</code> - Function to display output</li>
+                                <li><code>input()</code> - Function to get user input</li>
+                                <li><code>f"text {variable}"</code> - F-string formatting</li>
+                                <li><code>int(), float(), str(), bool()</code> - Type conversion</li>
+                                <li><code>#</code> - Comment symbol</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will be able to create variables with proper naming, understand the four basic data types (int, float, str, bool), convert between data types using type casting, and get user input using the input() function.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(1)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module1" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 1 Quiz</h3>
+                                <form id="quiz-form-1">
+                                    <div class="question">
+                                        <p>1. Which is a valid variable name in Python?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> 2name</label>
+                                        <label><input type="radio" name="q1" value="wrong"> my-variable</label>
+                                        <label><input type="radio" name="q1" value="correct"> student_name</label>
+                                        <label><input type="radio" name="q1" value="wrong"> class</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What data type is the value 3.14?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> int</label>
+                                        <label><input type="radio" name="q2" value="correct"> float</label>
+                                        <label><input type="radio" name="q2" value="wrong"> str</label>
+                                        <label><input type="radio" name="q2" value="wrong"> bool</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. How do you convert "10" to an integer?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> to_int("10")</label>
+                                        <label><input type="radio" name="q3" value="wrong"> integer("10")</label>
+                                        <label><input type="radio" name="q3" value="correct"> int("10")</label>
+                                        <label><input type="radio" name="q3" value="wrong"> convert("10")</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What function gets user input in Python?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> get()</label>
+                                        <label><input type="radio" name="q4" value="wrong"> read()</label>
+                                        <label><input type="radio" name="q4" value="correct"> input()</label>
+                                        <label><input type="radio" name="q4" value="wrong"> scan()</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. What is the type of True?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> str</label>
+                                        <label><input type="radio" name="q5" value="wrong"> int</label>
+                                        <label><input type="radio" name="q5" value="correct"> bool</label>
+                                        <label><input type="radio" name="q5" value="wrong"> float</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(1)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-1" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 2: Operators & Expressions -->
+                    <section id="module2" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">02</span>
+                                <h2>Operators & Expressions</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn how to use operators in Python to perform calculations, make comparisons, and combine conditions.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-calculator"></i> Arithmetic Operators</h4>
+                            <ul>
+                                <li><code>+</code> Addition: 5 + 3 = 8</li>
+                                <li><code>-</code> Subtraction: 10 - 4 = 6</li>
+                                <li><code>*</code> Multiplication: 4 * 3 = 12</li>
+                                <li><code>/</code> Division: 15 / 3 = 5.0</li>
+                                <li><code>//</code> Floor Division: 17 // 3 = 5</li>
+                                <li><code>%</code> Modulus: 17 % 3 = 2</li>
+                                <li><code>**</code> Exponent: 2 ** 3 = 8</li>
+                            </ul>
+
+                            <h4><i class="fas fa-balance-scale"></i> Comparison Operators</h4>
+                            <ul>
+                                <li><code>==</code> Equal to</li>
+                                <li><code>!=</code> Not equal</li>
+                                <li><code>></code> Greater than</li>
+                                <li><code><</code> Less than</li>
+                                <li><code>>=</code> Greater or equal</li>
+                                <li><code><=</code> Less or equal</li>
+                            </ul>
+
+                            <h4><i class="fas fa-link"></i> Logical Operators</h4>
+                            <ul>
+                                <li><code>and</code> - True if both are True</li>
+                                <li><code>or</code> - True if either is True</li>
+                                <li><code>not</code> - Inverts the result</li>
+                            </ul>
+
+                            <h4><i class="fas fa-assign"></i> Assignment Operators</h4>
+                            <ul>
+                                <li><code>=</code> Simple assignment</li>
+                                <li><code>+=</code> Add and assign</li>
+                                <li><code>-=</code> Subtract and assign</li>
+                                <li><code>*=</code> Multiply and assign</li>
+                                <li><code>/=</code> Divide and assign</li>
+                            </ul>
+
+                            <h4><i class="fas fa-sort-numeric-up"></i> Operator Precedence</h4>
+                            <ol>
+                                <li>Parentheses <code>()</code></li>
+                                <li>Exponentiation <code>**</code></li>
+                                <li>Multiplication/Division <code>* / // %</code></li>
+                                <li>Addition/Subtraction <code>+ -</code></li>
+                                <li>Comparisons <code>== != > < >= <=</code></li>
+                                <li>Logical <code>not and or</code></li>
+                            </ol>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-python"></i> operators.py</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code># Arithmetic Operators
+a, b = 10, 3
+print(f"10 + 3 = {a + b}")
+print(f"10 - 3 = {a - b}")
+print(f"10 * 3 = {a * b}")
+print(f"10 / 3 = {a / b}")
+print(f"10 // 3 = {a // b}")
+print(f"10 % 3 = {a % b}")
+print(f"10 ** 3 = {a ** b}")
+
+# Comparison Operators
+x, y = 5, 10
+print(f"\n5 == 10: {x == y}")
+print(f"5 != 10: {x != y}")
+print(f"5 > 10: {x > y}")
+print(f"5 < 10: {x < y}")
+
+# Logical Operators
+p, q = True, False
+print(f"\nTrue and False: {p and q}")
+print(f"True or False: {p or q}")
+print(f"not True: {not p}")
+
+# Operator Precedence
+print(f"\n2 + 3 * 4 = {2 + 3 * 4}")
+print(f"(2 + 3) * 4 = {(2 + 3) * 4}")</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>10 + 3 = 13
+10 - 3 = 7
+10 * 3 = 30
+10 / 3 = 3.3333333333333335
+10 // 3 = 3
+10 % 3 = 1
+10 ** 3 = 1000
+
+5 == 10: False
+5 != 10: True
+5 > 10: False
+5 < 10: True
+
+True and False: False
+True or False: True
+not True: False
+
+2 + 3 * 4 = 14
+(2 + 3) * 4 = 20</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Used & Explanation</h3>
+                            <ul>
+                                <li><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> - Math operations</li>
+                                <li><code>//</code> - Floor division</li>
+                                <li><code>%</code> - Modulus (remainder)</li>
+                                <li><code>**</code> - Exponent</li>
+                                <li><code>==</code> - Equality check</li>
+                                <li><code>and</code>, <code>or</code>, <code>not</code> - Logical</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will be able to perform arithmetic calculations, compare values, combine conditions with logical operators, and understand operator precedence.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(2)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module2" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 2 Quiz</h3>
+                                <form id="quiz-form-2">
+                                    <div class="question">
+                                        <p>1. What is 17 // 3?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> 5.67</label>
+                                        <label><input type="radio" name="q1" value="wrong"> 5.666...</label>
+                                        <label><input type="radio" name="q1" value="correct"> 5</label>
+                                        <label><input type="radio" name="q1" value="wrong"> 2</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What does % return?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Quotient</label>
+                                        <label><input type="radio" name="q2" value="correct"> Remainder</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Product</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Sum</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What is 5 == 5?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> False</label>
+                                        <label><input type="radio" name="q3" value="correct"> True</label>
+                                        <label><input type="radio" name="q3" value="wrong"> 5</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Error</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What is True or False?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> False</label>
+                                        <label><input type="radio" name="q4" value="correct"> True</label>
+                                        <label><input type="radio" name="q4" value="wrong"> None</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Error</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. What is 2 + 3 * 4?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> 20</label>
+                                        <label><input type="radio" name="q5" value="wrong"> 24</label>
+                                        <label><input type="radio" name="q5" value="correct"> 14</label>
+                                        <label><input type="radio" name="q5" value="wrong"> 9</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(2)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-2" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 3: Control Flow Statements -->
+                    <section id="module3" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">03</span>
+                                <h2>Control Flow Statements</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn how to control the flow of your Python programs using conditional statements and loops.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-code-branch"></i> if, elif, else</h4>
+                            <p>Conditional statements allow decisions in your code:</p>
+                            <ul>
+                                <li><code>if</code> - Executes if condition is True</li>
+                                <li><code>elif</code> - Checks another condition if previous was False</li>
+                                <li><code>else</code> - Executes if all conditions are False</li>
+                            </ul>
+
+                            <h4><i class="fas fa-sitemap"></i> Nested Conditions</h4>
+                            <p>You can nest conditions inside other conditions:</p>
+                            <ul>
+                                <li>Check multiple levels of conditions</li>
+                                <li>Use indentation to define the nesting level</li>
+                            </ul>
+
+                            <h4><i class="fas fa-redo"></i> for Loop</h4>
+                            <p>Used to iterate over a sequence:</p>
+                            <ul>
+                                <li><code>for item in sequence</code></li>
+                                <li><code>range(start, end)</code> generates numbers</li>
+                                <li>Useful for counting or processing lists</li>
+                            </ul>
+
+                            <h4><i class="fas fa-undo"></i> while Loop</h4>
+                            <p>Repeats while a condition is True:</p>
+                            <ul>
+                                <li><code>while condition:</code></li>
+                                <li>Must update the condition to avoid infinite loops</li>
+                            </ul>
+
+                            <h4><i class="fas fa-stop-circle"></i> break, continue, pass</h4>
+                            <ul>
+                                <li><code>break</code> - Exit the loop completely</li>
+                                <li><code>continue</code> - Skip to next iteration</li>
+                                <li><code>pass</code> - Do nothing (placeholder)</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-python"></i> controlflow.py</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code># if, elif, else
+age = 18
+if age >= 18:
+    print("Adult")
+elif age >= 13:
+    print("Teenager")
+else:
+    print("Child")
+
+# for loop
+print("\nFor loop (1 to 5):")
+for i in range(1, 6):
+    print(i)
+
+# while loop
+print("\nWhile loop:")
+count = 0
+while count < 3:
+    print(f"Count: {count}")
+    count += 1
+
+# break and continue
+print("\nBreak example:")
+for i in range(1, 6):
+    if i == 3:
+        break
+    print(i)
+
+print("\nContinue example:")
+for i in range(1, 6):
+    if i == 3:
+        continue
+    print(i)</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>Adult
+
+For loop (1 to 5):
+1
+2
+3
+4
+5
+
+While loop:
+Count: 0
+Count: 1
+Count: 2
+
+Break example:
+1
+2
+
+Continue example:
+1
+2
+4
+5</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Used & Explanation</h3>
+                            <ul>
+                                <li><code>if</code> - Main condition check</li>
+                                <li><code>elif</code> - Additional condition</li>
+                                <li><code>else</code> - Default action</li>
+                                <li><code>for</code> - Iterate over sequence</li>
+                                <li><code>while</code> - Loop while true</li>
+                                <li><code>break</code> - Exit loop</li>
+                                <li><code>continue</code> - Skip iteration</li>
+                                <li><code>pass</code> - Empty placeholder</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will be able to make decisions in code using if/elif/else, use for loops to iterate over sequences, use while loops for conditional repetition, and control loop execution with break and continue.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(3)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module3" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 3 Quiz</h3>
+                                <form id="quiz-form-3">
+                                    <div class="question">
+                                        <p>1. Which keyword starts a conditional?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> loop</label>
+                                        <label><input type="radio" name="q1" value="wrong"> repeat</label>
+                                        <label><input type="radio" name="q1" value="correct"> if</label>
+                                        <label><input type="radio" name="q1" value="wrong"> when</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What does elif mean?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> End of conditions</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Check all at once</label>
+                                        <label><input type="radio" name="q2" value="correct"> Else if - check another condition</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Create a loop</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. How many times does for i in range(3) run?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> 2</label>
+                                        <label><input type="radio" name="q3" value="wrong"> 4</label>
+                                        <label><input type="radio" name="q3" value="correct"> 3</label>
+                                        <label><input type="radio" name="q3" value="wrong"> 1</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What does break do?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> Pauses the loop</label>
+                                        <label><input type="radio" name="q4" value="correct"> Exits the loop</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Skips iteration</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Continues forever</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. What does continue do?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> Exits the loop</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Ends the program</label>
+                                        <label><input type="radio" name="q5" value="correct"> Skips to next iteration</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Does nothing</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(3)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-3" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 4: Data Structures -->
+                    <section id="module4" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">04</span>
+                                <h2>Data Structures</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn about Python's built-in data structures to store and organize multiple values efficiently.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-list"></i> Lists</h4>
+                            <p>Ordered, mutable collections:</p>
+                            <ul>
+                                <li>Created with square brackets: <code>[1, 2, 3]</code></li>
+                                <li>Can contain mixed types</li>
+                                <li>Index starts at 0</li>
+                                <li>Support append(), remove(), pop(), etc.</li>
+                            </ul>
+
+                            <h4><i class="fas fa-archive"></i> Tuples</h4>
+                            <p>Ordered, immutable collections:</p>
+                            <ul>
+                                <li>Created with parentheses: <code>(1, 2, 3)</code></li>
+                                <li>Cannot be changed after creation</li>
+                                <li>Useful for fixed data</li>
+                                <li>Can be used as dictionary keys</li>
+                            </ul>
+
+                            <h4><i class="fas fa-circle"></i> Sets</h4>
+                            <p>Unordered, unique collections:</p>
+                            <ul>
+                                <li>Created with curly braces: <code>{1, 2, 3}</code></li>
+                                <li>No duplicate values</li>
+                                <li>No indexing</li>
+                                <li>Useful for membership testing</li>
+                            </ul>
+
+                            <h4><i class="fas fa-book"></i> Dictionaries</h4>
+                            <p>Key-value pairs:</p>
+                            <ul>
+                                <li>Created with <code>{"key": "value"}</code></li>
+                                <li>Access values by key</li>
+                                <li>Keys must be unique</li>
+                                <li>Mutable (can add/modify)</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-python"></i> datastructures.py</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code># Lists
+fruits = ["apple", "banana", "cherry"]
+print("List:", fruits)
+print("First item:", fruits[0])
+fruits.append("date")
+print("After append:", fruits)
+
+# Tuples
+coordinates = (10, 20, 30)
+print("\nTuple:", coordinates)
+print("Second item:", coordinates[1])
+
+# Sets
+numbers = {1, 2, 3, 2, 1}
+print("\nSet (no duplicates):", numbers)
+numbers.add(4)
+print("After add:", numbers)
+
+# Dictionaries
+student = {"name": "John", "age": 20, "city": "NYC"}
+print("\nDictionary:", student)
+print("Name:", student["name"])
+student["grade"] = "A"
+print("After add:", student)</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>List: ['apple', 'banana', 'cherry']
+First item: apple
+After append: ['apple', 'banana', 'cherry', 'date']
+
+Tuple: (10, 20, 30)
+Second item: 20
+
+Set (no duplicates): {1, 2, 3}
+After add: {1, 2, 3, 4}
+
+Dictionary: {'name': 'John', 'age': 20, 'city': 'NYC'}
+Name: John
+After add: {'name': 'John', 'age': 20, 'city': 'NYC', 'grade': 'A'}</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Used & Explanation</h3>
+                            <ul>
+                                <li><code>[]</code> - List syntax</li>
+                                <li><code>()</code> - Tuple syntax</li>
+                                <li><code>{}</code> - Set or dictionary syntax</li>
+                                <li><code>append()</code> - Add to list</li>
+                                <li><code>add()</code> - Add to set</li>
+                                <li><code>pop()</code> - Remove and return item</li>
+                                <li><code>keys()</code>, <code>values()</code> - Dictionary methods</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will be able to create and use lists for ordered collections, use tuples for fixed data, use sets for unique values, and use dictionaries for key-value pairs.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(4)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module4" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 4 Quiz</h3>
+                                <form id="quiz-form-4">
+                                    <div class="question">
+                                        <p>1. How do you create a list?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> (1, 2, 3)</label>
+                                        <label><input type="radio" name="q1" value="correct"> [1, 2, 3]</label>
+                                        <label><input type="radio" name="q1" value="wrong"> {1, 2, 3}</label>
+                                        <label><input type="radio" name="q1" value="wrong"> {"key": "value"}</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What is unique about sets?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> They are ordered</label>
+                                        <label><input type="radio" name="q2" value="wrong"> They can have duplicates</label>
+                                        <label><input type="radio" name="q2" value="correct"> They don't allow duplicates</label>
+                                        <label><input type="radio" name="q2" value="wrong"> They are immutable</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. How do you access a dictionary value?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> dict.0</label>
+                                        <label><input type="radio" name="q3" value="wrong"> dict[0]</label>
+                                        <label><input type="radio" name="q3" value="correct"> dict["key"]</label>
+                                        <label><input type="radio" name="q3" value="wrong"> dict->key</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What is immutability?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> Can be changed</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Has no methods</label>
+                                        <label><input type="radio" name="q4" value="correct"> Cannot be changed after creation</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Cannot have methods</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. What is the first index in a list?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> 1</label>
+                                        <label><input type="radio" name="q5" value="wrong"> -1</label>
+                                        <label><input type="radio" name="q5" value="correct"> 0</label>
+                                        <label><input type="radio" name="q5" value="wrong"> First</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(4)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-4" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 5: Functions & Modules -->
+                    <section id="module5" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">05</span>
+                                <h2>Functions & Modules</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn how to create reusable code blocks with functions and organize code using modules.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-function"></i> Defining Functions</h4>
+                            <p>Functions are reusable blocks of code:</p>
+                            <ul>
+                                <li>Use <code>def</code> keyword</li>
+                                <li>Followed by function name and parentheses</li>
+                                <li>Code inside must be indented</li>
+                                <li>Call function by name with parentheses</li>
+                            </ul>
+
+                            <h4><i class="fas fa-arguments"></i> Parameters & Return Values</h4>
+                            <ul>
+                                <li><strong>Parameters</strong>: Variables in function definition</li>
+                                <li><strong>Arguments</strong>: Values passed when calling</li>
+                                <li><strong>Return</strong>: Send back a value</li>
+                                <li><strong>Default</strong>: Default parameter values</li>
+                            </ul>
+
+                            <h4><i class="fas fa-bolt"></i> Lambda Functions</h4>
+                            <p>Anonymous functions (one-liners):</p>
+                            <ul>
+                                <li><code>lambda x: x * 2</code></li>
+                                <li>Used for simple operations</li>
+                                <li>Can take multiple parameters</li>
+                            </ul>
+
+                            <h4><i class="fas fa-download"></i> Importing Modules</h4>
+                            <p>Import external code:</p>
+                            <ul>
+                                <li><code>import module_name</code></li>
+                                <li><code>from module import function</code></li>
+                                <li><code>import module as alias</code></li>
+                            </ul>
+
+                            <h4><i class="fas fa-cubes"></i> Built-in Modules</h4>
+                            <ul>
+                                <li><strong>math</strong>: Mathematical functions (pi, sqrt, sin, cos)</li>
+                                <li><strong>random</strong>: Random numbers (random, randint, choice)</li>
+                                <li><strong>datetime</strong>: Date and time operations</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-python"></i> functions.py</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code># Defining a function
+def greet():
+    print("Hello!")
+
+greet()
+
+# Function with parameters
+def greet_user(name):
+    print(f"Hello, {name}!")
+
+greet_user("KLEV")
+
+# Function with return value
+def add(a, b):
+    return a + b
+
+result = add(5, 3)
+print(f"5 + 3 = {result}")
+
+# Default parameter
+def greet_default(name="Guest"):
+    return f"Welcome, {name}!"
+
+print(greet_default())
+print(greet_default("John"))
+
+# Lambda function
+double = lambda x: x * 2
+print(f"Double of 5: {double(5)}")
+
+# Using math module
+import math
+print(f"\nPi: {math.pi}")
+print(f"Square root of 16: {math.sqrt(16)}")
+
+# Using random module
+import random
+print(f"Random number: {random.randint(1, 10)}")
+print(f"Random choice: {random.choice(['A', 'B', 'C'])}")</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>Hello!
+Hello, KLEV!
+5 + 3 = 8
+Welcome, Guest!
+Welcome, John!
+Double of 5: 10
+
+Pi: 3.141592653589793
+Square root of 16: 4.0
+Random number: 7
+Random choice: B</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Used & Explanation</h3>
+                            <ul>
+                                <li><code>def</code> - Define a function</li>
+                                <li><code>return</code> - Return a value</li>
+                                <li><code>lambda</code> - Create anonymous function</li>
+                                <li><code>import</code> - Import module</li>
+                                <li><code>from...import</code> - Import specific items</li>
+                                <li><code>math</code> - Math module</li>
+                                <li><code>random</code> - Random number module</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will be able to create and call functions with parameters, return values from functions, use lambda functions for simple operations, import and use built-in modules like math and random.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(5)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module5" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 5 Quiz</h3>
+                                <form id="quiz-form-5">
+                                    <div class="question">
+                                        <p>1. Which keyword defines a function?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> function</label>
+                                        <label><input type="radio" name="q1" value="wrong"> func</label>
+                                        <label><input type="radio" name="q1" value="correct"> def</label>
+                                        <label><input type="radio" name="q1" value="wrong"> create</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What does return do?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Prints output</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Creates a variable</label>
+                                        <label><input type="radio" name="q2" value="correct"> Sends back a value</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Ends the program</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What is a lambda?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> A loop</label>
+                                        <label><input type="radio" name="q3" value="wrong"> A class</label>
+                                        <label><input type="radio" name="q3" value="correct"> Anonymous function</label>
+                                        <label><input type="radio" name="q3" value="wrong"> A module</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. How do you import the math module?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> include math</label>
+                                        <label><input type="radio" name="q4" value="wrong"> require math</label>
+                                        <label><input type="radio" name="q4" value="correct"> import math</label>
+                                        <label><input type="radio" name="q4" value="wrong"> using math</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Which gives a random number between 1 and 10?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> random.number(1, 10)</label>
+                                        <label><input type="radio" name="q5" value="wrong"> math.random(10)</label>
+                                        <label><input type="radio" name="q5" value="correct"> random.randint(1, 10)</label>
+                                        <label><input type="radio" name="q5" value="wrong"> rand(1, 10)</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(5)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-5" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- FINAL CODING SESSION -->
+                    <section id="final-quiz" class="module-section locked">
+                        <div class="module-card coding-session-card">
+                            <div class="module-header">
+                                <span class="module-number"><i class="fas fa-code"></i></span>
+                                <h2>Coding Session</h2>
+                            </div>
+                            
+                            <div class="coding-intro">
+                                <div class="coding-badge">
+                                    <i class="fas fa-rocket"></i>
+                                    <span>Unlock Your Certificate!</span>
+                                </div>
+                                <p>Congratulations on completing all 5 modules! Write Python code that demonstrates your understanding of Python basics.</p>
+                            </div>
+
+                            <h3><i class="fas fa-clipboard-list"></i> Coding Requirements</h3>
+                            <p>Write Python code that includes all the required elements:</p>
+                            <ul class="requirements-list">
+                                <li><i class="fas fa-check"></i> Define a function using <code>def</code></li>
+                                <li><i class="fas fa-check"></i> Use at least one variable</li>
+                                <li><i class="fas fa-check"></i> Use an <code>if</code> statement</li>
+                                <li><i class="fas fa-check"></i> Use a <code>for</code> or <code>while</code> loop</li>
+                                <li><i class="fas fa-check"></i> Use <code>print()</code> to display output</li>
+                                <li><i class="fas fa-check"></i> Import and use a module (math or random)</li>
+                            </ul>
+
+                            <div class="coding-quiz">
+                                <div class="editor-header">
+                                    <div class="editor-tabs">
+                                        <span class="editor-tab active"><i class="fab fa-python"></i> solution.py</span>
+                                    </div>
+                                    <div class="editor-status" id="code-status">
+                                        <i class="fas fa-circle"></i> Ready
+                                    </div>
+                                </div>
+                                <textarea id="codeInput"  rows="18"
+placeholder="Write your Python code here...
+
+Example:
+import random
+
+def check_number(num):
+    if num > 0:
+        print(f'{num} is positive')
+    else:
+        print(f'{num} is not positive')
+
+for i in range(3):
+    check_number(random.randint(-5, 5))">
+</textarea>
+                                <div class="coding-actions">
+                                    <button class="btn btn-primary submit-coding-quiz" onclick="validateCode()">
+                                        <i class="fas fa-play"></i> Validate Code
+                                    </button>
+                                </div>
+                                <div id="coding-result" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CERTIFICATE SECTION -->
+                    <section id="certificate" class="module-section locked">
+                        <div class="module-card">
+                            <div class="celebration-header">
+                                <div class="celebration-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <h2>Congratulations!</h2>
+                                <p>You have successfully completed the Python Basics Program!</p>
+                            </div>
+                            
+                            <div class="certificate-section">
+                                <div class="certificate-preview">
+                                    <div class="certificate premium-certificate">
+                                        <div class="cert-watermark">KE</div>
+                                        <div class="cert-border-outer">
+                                            <div class="cert-border-middle">
+                                                <div class="cert-border-gold">
+                                                    <div class="cert-corner-top-left"></div>
+                                                    <div class="cert-corner-top-right"></div>
+                                                    <div class="cert-corner-bottom-left"></div>
+                                                    <div class="cert-corner-bottom-right"></div>
+                                                    <div class="cert-content">
+                                                        <div class="cert-logo">
+                                                            <div class="ke-logo">
+                                                                <span class="ke-text">KE</span>
+                                                            </div>
+                                                            <h2 class="company-name">KLEV</h2>
+                                                            <p class="cert-tagline">Smart Learning. No Noise.</p>
+                                                        </div>
+                                                        
+                                                        <div class="cert-title">
+                                                            <h3>Certificate of Completion</h3>
+                                                            <div class="title-line"></div>
+                                                        </div>
+                                                        
+                                                        <div class="cert-golden-badge">
+                                                            <div class="badge-outer">
+                                                                <div class="badge-inner">
+                                                                    <i class="fas fa-star"></i>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <div class="cert-body">
+                                                            <p class="cert-text">This is to certify that</p>
+                                                            <h4 id="student-name" class="student-name">Student Name</h4>
+                                                            <p class="cert-text">has successfully completed the course</p>
+                                                            <h5 class="course-name">Python Basics Program</h5>
+                                                            <p class="completion-line">Demonstrated strong foundational knowledge in Python programming.</p>
+                                                            <p class="completion-line">Successfully completed all required modules and coding assessments.</p>
+                                                        </div>
+                                                        
+                                                        <div class="cert-footer">
+                                                            <div class="cert-id">
+                                                                <span>Certificate ID: </span>
+                                                                <span id="cert-id">KLEV-XXXXXXXX</span>
+                                                            </div>
+                                                            
+                                                            <div class="cert-signature-date">
+                                                                <div class="signature-block">
+                                                                    <p class="signature-label">CEO Signature</p>
+                                                                    <p class="ceo-name">Kavana B Raj</p>
+                                                                    <p class="signature-title">Founder & CEO</p>
+                                                                </div>
+                                                                <div class="date-block">
+                                                                    <p class="date-label">Completion Date</p>
+                                                                    <p id="cert-date" class="completion-date">DD Month YYYY</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="certificate-actions">
+                                    <div class="name-input-container">
+                                        <i class="fas fa-user"></i>
+                                        <input type="text" id="name-input" placeholder="Enter your name for certificate" class="name-input">
+                                    </div>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary btn-download" id="download-cert-btn" onclick="generateCertificate()" disabled>
+                                            <i class="fas fa-download"></i> Download Certificate (PDF)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 KLEV. All rights reserved.</p>
+            <p>KLEV — Smart learning. No noise.</p>
+        </div>
+    </footer>
+
+    <script src="pbasic.js"></script>
+</body>
+</html>

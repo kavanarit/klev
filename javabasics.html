@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Basics Course - KLEV</title>
+    <link rel="stylesheet" href="javabasics.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-flex">
+                <div class="logo">
+                    <a href="index.html"><span>KLEV</span> - Java Basics</a>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="#modules">Modules</a>
+                    <a href="#progress">Progress</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="btn-reset" onclick="clearProgress()" title="Reset Progress"><i class="fas fa-redo"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="course-main">
+        <div class="container">
+            <div class="course-header">
+                <h1>Java Basics Course</h1>
+                <p class="course-description">Master the fundamentals of Java programming with our comprehensive course.</p>
+                <div class="progress-container" id="progress">
+                    <div class="progress-label">
+                        <span>Course Progress</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-layout">
+                <aside class="sidebar">
+                    <h3><i class="fas fa-book-open"></i> Course Modules</h3>
+                    <ul class="module-list">
+                        <li><a href="#module1" class="module-link active" data-module="1">
+                            <span class="module-icon"><i class="fas fa-play"></i></span>
+                            <span>Module 1: Java Syntax & Structure</span>
+                        </a></li>
+                        <li><a href="#module2" class="module-link locked" data-module="2">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 2: Data Types & Variables</span>
+                        </a></li>
+                        <li><a href="#module3" class="module-link locked" data-module="3">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 3: Operators</span>
+                        </a></li>
+                        <li><a href="#module4" class="module-link locked" data-module="4">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 4: Control Statements</span>
+                        </a></li>
+                        <li><a href="#module5" class="module-link locked" data-module="5">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 5: Methods & Basic OOP</span>
+                        </a></li>
+                        <li><a href="#final-quiz" class="module-link locked" data-module="final">
+                            <span class="module-icon"><i class="fas fa-code"></i></span>
+                            <span>Coding Session</span>
+                        </a></li>
+                    </ul>
+                </aside>
+
+                <div class="content-area">
+                    
+                    <!-- MODULE 1: Java Syntax & Structure -->
+                    <section id="module1" class="module-section">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">01</span>
+                                <h2>Java Syntax & Structure</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn the fundamentals of Java syntax and program structure. Understand how Java programs are organized and learn the basic building blocks of Java code.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> 1.1 Structure of a Java Program</h4>
+                            <p>Every Java program follows a specific structure. A basic Java program consists of classes, methods, and statements. Java is a strictly case-sensitive language.</p>
+                            <ul>
+                                <li>All Java code must be inside a class</li>
+                                <li>The program execution starts from the main() method</li>
+                                <li>Every statement ends with a semicolon (;)</li>
+                                <li>Code blocks are defined using curly braces { }</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.2 The class Keyword</h4>
+                            <p>In Java, everything revolves around classes. A class is a blueprint for creating objects. The class keyword is used to declare a class.</p>
+                            <ul>
+                                <li>Class names should start with a capital letter</li>
+                                <li>File name must match the public class name</li>
+                                <li>A class can contain fields, methods, and constructors</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.3 The main() Method</h4>
+                            <p>The main() method is the entry point of any Java application. When you run a Java program, the JVM looks for the main() method to start execution.</p>
+                            <ul>
+                                <li>Must be declared as public static void main(String[] args)</li>
+                                <li>The String[] args parameter allows command-line arguments</li>
+                                <li>Can be written as main(String args[]) or main(String... args)</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.4 Statements & Semicolons</h4>
+                            <p>In Java, a statement is a complete instruction that the Java compiler can understand. Every statement must end with a semicolon.</p>
+                            <ul>
+                                <li>Assignment statements: <code>int x = 5;</code></li>
+                                <li>Method calls: <code>System.out.println("Hello");</code></li>
+                                <li>Control flow statements: <code>if (x > 0) { }</code></li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.5 Case Sensitivity</h4>
+                            <p>Java is case-sensitive, meaning that uppercase and lowercase letters are treated differently.</p>
+                            <ul>
+                                <li><code>Hello</code> and <code>hello</code> are different</li>
+                                <li>Class names should be capitalized: <code>MyClass</code></li>
+                                <li>Variables should start with lowercase: <code>myVariable</code></li>
+                                <li>Constants should be all uppercase: <code>MAX_VALUE</code></li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-java"></i> HelloWorld.java</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code>// This is my first Java program
+public class HelloWorld {
+    public static void main(String[] args) {
+        // Print Hello World to the console
+        System.out.println("Hello, World!");
+        System.out.println("Welcome to Java Programming");
+    }
+}</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>Hello, World!
+Welcome to Java Programming</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Used & Explanation</h3>
+                            <ul>
+                                <li><code>public</code> - Access modifier meaning the class/method is accessible everywhere</li>
+                                <li><code>class</code> - Keyword used to declare a class</li>
+                                <li><code>static</code> - Means the method belongs to the class, not an object</li>
+                                <li><code>void</code> - Means the method doesn't return any value</li>
+                                <li><code>main</code> - The entry point of the program</li>
+                                <li><code>System.out.println()</code> - Prints text to console with newline</li>
+                                <li><code>//</code> - Single-line comment</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will be able to understand the basic structure of a Java program, recognize the purpose of the class and main() methods, write simple Java statements, and understand Java's case sensitivity rules.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(1)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module1" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 1 Quiz</h3>
+                                <form id="quiz-form-1">
+                                    <div class="question">
+                                        <p>1. What is the entry point of any Java application?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> start() method</label>
+                                        <label><input type="radio" name="q1" value="wrong"> run() method</label>
+                                        <label><input type="radio" name="q1" value="correct"> main() method</label>
+                                        <label><input type="radio" name="q1" value="wrong"> init() method</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What keyword is used to declare a class in Java?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> object</label>
+                                        <label><input type="radio" name="q2" value="correct"> class</label>
+                                        <label><input type="radio" name="q2" value="wrong"> struct</label>
+                                        <label><input type="radio" name="q2" value="wrong"> type</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What does every Java statement end with?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> Period (.)</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Comma (,)</label>
+                                        <label><input type="radio" name="q3" value="correct"> Semicolon (;)</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Colon (:)</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Is Java case-sensitive?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> No, it's not case-sensitive</label>
+                                        <label><input type="radio" name="q4" value="correct"> Yes, it is case-sensitive</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Only for class names</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Only for variables</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. What is the correct signature of the main method?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> public void main()</label>
+                                        <label><input type="radio" name="q5" value="wrong"> public static main(String[] args)</label>
+                                        <label><input type="radio" name="q5" value="correct"> public static void main(String[] args)</label>
+                                        <label><input type="radio" name="q5" value="wrong"> static void main(String[] args)</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(1)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-1" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 2: Data Types & Variables -->
+                    <section id="module2" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">02</span>
+                                <h2>Data Types & Variables</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn about Java's data types and how to use variables to store data in your programs.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> 2.1 Primitive Data Types</h4>
+                            <p>Java has 8 primitive data types that are built into the language:</p>
+                            <ul>
+                                <li><code>byte</code> - 8-bit integer (-128 to 127)</li>
+                                <li><code>short</code> - 16-bit integer (-32,768 to 32,767)</li>
+                                <li><code>int</code> - 32-bit integer (-2 billion to 2 billion)</li>
+                                <li><code>long</code> - 64-bit integer (very large numbers)</li>
+                                <li><code>float</code> - 32-bit floating point</li>
+                                <li><code>double</code> - 64-bit floating point</li>
+                                <li><code>char</code> - 16-bit Unicode character</li>
+                                <li><code>boolean</code> - true or false</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 2.2 Non-Primitive Types</h4>
+                            <p>Non-primitive types (also called reference types) are created by programmers:</p>
+                            <ul>
+                                <li><code>String</code> - Represents a sequence of characters</li>
+                                <li><code>Arrays</code> - Collections of similar elements</li>
+                                <li><code>Classes</code> - User-defined types</li>
+                                <li><code>Interfaces</code> - Abstract types</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 2.3 Variable Declaration</h4>
+                            <p>A variable is a container for storing data values. To declare a variable:</p>
+                            <ul>
+                                <li>Specify the data type</li>
+                                <li>Give the variable a name</li>
+                                <li>Optionally, initialize it with a value</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 2.4 Initialization</h4>
+                            <p>Variables can be initialized when declared or later in the code:</p>
+                            <ul>
+                                <li>At declaration: <code>int age = 25;</code></li>
+                                <li>After declaration: <code>int age; age = 25;</code></li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 2.5 Type Casting</h4>
+                            <p>Type casting is converting one data type to another:</p>
+                            <ul>
+                                <li><strong>Widening (Implicit)</strong>: byte → short → int → long → float → double</li>
+                                <li><strong>Narrowing (Explicit)</strong>: Requires casting operator: <code>(int) 3.14</code></li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-java"></i> DataTypes.java</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code>public class DataTypes {
+    public static void main(String[] args) {
+        // Primitive data types
+        int age = 25;
+        double height = 5.9;
+        char grade = 'A';
+        boolean isStudent = true;
+        
+        // Non-primitive data type
+        String name = "John";
+        
+        // Print variables
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("Height: " + height);
+        System.out.println("Grade: " + grade);
+        System.out.println("Is Student: " + isStudent);
+        
+        // Type casting example
+        double pi = 3.14159;
+        int piInt = (int) pi;  // Narrowing cast
+        System.out.println("Pi as double: " + pi);
+        System.out.println("Pi as int: " + piInt);
+    }
+}</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>Name: John
+Age: 25
+Height: 5.9
+Grade: A
+Is Student: true
+Pi as double: 3.14159
+Pi as int: 3</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Used & Explanation</h3>
+                            <ul>
+                                <li><code>int</code> - Integer data type</li>
+                                <li><code>double</code> - Decimal numbers</li>
+                                <li><code>char</code> - Single character</li>
+                                <li><code>boolean</code> - True or false</li>
+                                <li><code>String</code> - Text (with capital S)</li>
+                                <li><code>(int)</code> - Type cast operator</li>
+                                <li><code>+</code> - String concatenation</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will be able to declare and initialize variables of different data types, understand the difference between primitive and non-primitive types, and perform type casting.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(2)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module2" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 2 Quiz</h3>
+                                <form id="quiz-form-2">
+                                    <div class="question">
+                                        <p>1. Which data type is used for whole numbers in Java?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> double</label>
+                                        <label><input type="radio" name="q1" value="wrong"> char</label>
+                                        <label><input type="radio" name="q1" value="correct"> int</label>
+                                        <label><input type="radio" name="q1" value="wrong"> boolean</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Which data type stores true or false?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> int</label>
+                                        <label><input type="radio" name="q2" value="wrong"> String</label>
+                                        <label><input type="radio" name="q2" value="wrong"> char</label>
+                                        <label><input type="radio" name="q2" value="correct"> boolean</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What is the correct way to declare a String variable?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> string name = "John";</label>
+                                        <label><input type="radio" name="q3" value="wrong"> String name = john;</label>
+                                        <label><input type="radio" name="q3" value="correct"> String name = "John";</label>
+                                        <label><input type="radio" name="q3" value="wrong"> str name = "John";</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What is type casting?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> Creating a new data type</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Deleting a variable</label>
+                                        <label><input type="radio" name="q4" value="correct"> Converting one data type to another</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Printing a variable</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. What is the output of (int) 7.9?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> 7.9</label>
+                                        <label><input type="radio" name="q5" value="wrong"> 8</label>
+                                        <label><input type="radio" name="q5" value="correct"> 7</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Error</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(2)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-2" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 3: Operators -->
+                    <section id="module3" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">03</span>
+                                <h2>Operators</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn about Java operators and how to perform operations on variables and values.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> 3.1 Arithmetic Operators</h4>
+                            <p>Arithmetic operators are used to perform mathematical operations:</p>
+                            <ul>
+                                <li><code>+</code> Addition: 5 + 3 = 8</li>
+                                <li><code>-</code> Subtraction: 10 - 4 = 6</li>
+                                <li><code>*</code> Multiplication: 4 * 3 = 12</li>
+                                <li><code>/</code> Division: 15 / 3 = 5</li>
+                                <li><code>%</code> Modulus (remainder): 17 % 3 = 2</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 3.2 Relational Operators</h4>
+                            <p>Relational operators compare two values and return true or false:</p>
+                            <ul>
+                                <li><code>==</code> Equal to</li>
+                                <li><code>!=</code> Not equal to</li>
+                                <li><code>></code> Greater than</li>
+                                <li><code><</code> Less than</li>
+                                <li><code>>=</code> Greater than or equal</li>
+                                <li><code><=</code> Less than or equal</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 3.3 Logical Operators</h4>
+                            <p>Logical operators combine multiple boolean values:</p>
+                            <ul>
+                                <li><code>&&</code> Logical AND - true if both are true</li>
+                                <li><code>||</code> Logical OR - true if either is true</li>
+                                <li><code>!</code> Logical NOT - inverts the value</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 3.4 Assignment Operators</h4>
+                            <p>Assignment operators assign values to variables:</p>
+                            <ul>
+                                <li><code>=</code> Simple assignment: x = 5</li>
+                                <li><code>+=</code> Add and assign: x += 3 (x = x + 3)</li>
+                                <li><code>-=</code> Subtract and assign: x -= 3</li>
+                                <li><code>*=</code> Multiply and assign: x *= 3</li>
+                                <li><code>/=</code> Divide and assign: x /= 3</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 3.5 Operator Precedence</h4>
+                            <p>Operator precedence determines the order of operations:</p>
+                            <ol>
+                                <li>Parentheses <code>()</code></li>
+                                <li>Unary <code>++</code> <code>--</code> <code>!</code></li>
+                                <li>Multiplicative <code>*</code> <code>/</code> <code>%</code></li>
+                                <li>Additive <code>+</code> <code>-</code></li>
+                                <li>Relational <code>></code> <code><</code> <code>>=</code> <code><=</code></li>
+                                <li>Equality <code>==</code> <code>!=</code></li>
+                                <li>Logical AND <code>&&</code></li>
+                                <li>Logical OR <code>||</code></li>
+                                <li>Assignment <code>=</code> <code>+=</code> <code>-=</code></li>
+                            </ol>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-java"></i> Operators.java</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code>public class Operators {
+    public static void main(String[] args) {
+        int a = 10, b = 3;
+        
+        // Arithmetic operators
+        System.out.println("Arithmetic Operators:");
+        System.out.println("a + b = " + (a + b));
+        System.out.println("a - b = " + (a - b));
+        System.out.println("a * b = " + (a * b));
+        System.out.println("a / b = " + (a / b));
+        System.out.println("a % b = " + (a % b));
+        
+        // Relational operators
+        System.out.println("\nRelational Operators:");
+        System.out.println("a == b: " + (a == b));
+        System.out.println("a != b: " + (a != b));
+        System.out.println("a > b: " + (a > b));
+        
+        // Logical operators
+        boolean x = true, y = false;
+        System.out.println("\nLogical Operators:");
+        System.out.println("x && y: " + (x && y));
+        System.out.println("x || y: " + (x || y));
+        System.out.println("!x: " + (!x));
+        
+        // Assignment operators
+        int c = 5;
+        c += 3;
+        System.out.println("\nAssignment Operators:");
+        System.out.println("c after c += 3: " + c);
+    }
+}</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>Arithmetic Operators:
+a + b = 13
+a - b = 7
+a * b = 30
+a / b = 3
+a % b = 1
+
+Relational Operators:
+a == b: false
+a != b: true
+a > b: true
+
+Logical Operators:
+x && y: false
+x || y: true
+!x: false
+
+Assignment Operators:
+c after c += 3: 8</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Used & Explanation</h3>
+                            <ul>
+                                <li><code>+</code> - Addition / String concatenation</li>
+                                <li><code>-</code> - Subtraction</li>
+                                <li><code>*</code> - Multiplication</li>
+                                <li><code>/</code> - Division</li>
+                                <li><code>%</code> - Modulus (remainder)</li>
+                                <li><code>==</code> - Equality check</li>
+                                <li><code>&&</code> - Logical AND</li>
+                                <li><code>||</code> - Logical OR</li>
+                                <li><code>!</code> - Logical NOT</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will be able to perform arithmetic calculations, compare values using relational operators, combine conditions with logical operators, and use assignment operators efficiently.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(3)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module3" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 3 Quiz</h3>
+                                <form id="quiz-form-3">
+                                    <div class="question">
+                                        <p>1. What is 17 / 3 in Java?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> 5.67</label>
+                                        <label><input type="radio" name="q1" value="wrong"> 5.666...</label>
+                                        <label><input type="radio" name="q1" value="correct"> 5</label>
+                                        <label><input type="radio" name="q1" value="wrong"> 2</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What does % (modulus) return?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Quotient</label>
+                                        <label><input type="radio" name="q2" value="correct"> Remainder</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Product</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Sum</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What is 5 == 5?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> False</label>
+                                        <label><input type="radio" name="q3" value="correct"> True</label>
+                                        <label><input type="radio" name="q3" value="wrong"> 5</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Error</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What is true || false?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> False</label>
+                                        <label><input type="radio" name="q4" value="correct"> True</label>
+                                        <label><input type="radio" name="q4" value="wrong"> null</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Error</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. What is 2 + 3 * 4?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> 20</label>
+                                        <label><input type="radio" name="q5" value="wrong"> 24</label>
+                                        <label><input type="radio" name="q5" value="correct"> 14</label>
+                                        <label><input type="radio" name="q5" value="wrong"> 9</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(3)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-3" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 4: Control Statements -->
+                    <section id="module4" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">04</span>
+                                <h2>Control Statements</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn how to control the flow of your Java programs using conditional statements and loops.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> 4.1 if and if-else</h4>
+                            <p>Conditional statements allow decisions in your code:</p>
+                            <ul>
+                                <li><code>if</code> - Executes if condition is true</li>
+                                <li><code>else</code> - Executes if condition is false</li>
+                                <li><code>else if</code> - Checks another condition</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 4.2 switch Statement</h4>
+                            <p>The switch statement selects one of many code blocks to execute:</p>
+                            <ul>
+                                <li>Works with byte, short, int, char, String, enum</li>
+                                <li>Use <code>break</code> to exit each case</li>
+                                <li><code>default</code> executes if no case matches</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 4.3 for Loop</h4>
+                            <p>The for loop executes a block of code a specific number of times:</p>
+                            <ul>
+                                <li><code>for(initialization; condition; increment)</code></li>
+                                <li>Use <code>for-each</code> for arrays/collections</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 4.4 while and do-while</h4>
+                            <p>While loops repeat while a condition is true:</p>
+                            <ul>
+                                <li><code>while</code> - Checks condition first</li>
+                                <li><code>do-while</code> - Executes at least once</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 4.5 break and continue</h4>
+                            <p>Control loop execution:</p>
+                            <ul>
+                                <li><code>break</code> - Exit the loop completely</li>
+                                <li><code>continue</code> - Skip to next iteration</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-java"></i> ControlStatements.java</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code>public class ControlStatements {
+    public static void main(String[] args) {
+        // if-else example
+        int age = 18;
+        System.out.println("if-else:");
+        if (age >= 18) {
+            System.out.println("Adult");
+        } else {
+            System.out.println("Minor");
+        }
+        
+        // for loop example
+        System.out.println("\nFor loop (1 to 5):");
+        for (int i = 1; i <= 5; i++) {
+            System.out.print(i + " ");
+        }
+        
+        // while loop example
+        System.out.println("\n\nWhile loop:");
+        int count = 0;
+        while (count < 3) {
+            System.out.println("Count: " + count);
+            count++;
+        }
+        
+        // break and continue example
+        System.out.println("\nBreak example:");
+        for (int i = 1; i <= 5; i++) {
+            if (i == 3) break;
+            System.out.println(i);
+        }
+        
+        System.out.println("Continue example:");
+        for (int i = 1; i <= 5; i++) {
+            if (i == 3) continue;
+            System.out.println(i);
+        }
+    }
+}</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>if-else:
+Adult
+
+For loop (1 to 5):
+1 2 3 4 5 
+
+While loop:
+Count: 0
+Count: 1
+Count: 2
+
+Break example:
+1
+2
+
+Continue example:
+1
+2
+4
+5</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Used & Explanation</h3>
+                            <ul>
+                                <li><code>if</code> - Main condition check</li>
+                                <li><code>else</code> - Default action</li>
+                                <li><code>else if</code> - Additional condition</li>
+                                <li><code>switch</code> - Multiple case selection</li>
+                                <li><code>case</code> - Individual option in switch</li>
+                                <li><code>break</code> - Exit loop/switch</li>
+                                <li><code>continue</code> - Skip iteration</li>
+                                <li><code>for</code> - Counted loop</li>
+                                <li><code>while</code> - Conditional loop</li>
+                                <li><code>do-while</code> - Loop at least once</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will be able to make decisions in code using if/else, use switch statements for multiple cases, use for and while loops for repetition, and control loop execution with break and continue.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(4)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module4" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 4 Quiz</h3>
+                                <form id="quiz-form-4">
+                                    <div class="question">
+                                        <p>1. Which keyword starts a conditional statement?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> loop</label>
+                                        <label><input type="radio" name="q1" value="wrong"> repeat</label>
+                                        <label><input type="radio" name="q1" value="correct"> if</label>
+                                        <label><input type="radio" name="q1" value="wrong"> when</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. How many times does for(int i=0; i<3; i++) run?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> 2</label>
+                                        <label><input type="radio" name="q2" value="wrong"> 4</label>
+                                        <label><input type="radio" name="q2" value="correct"> 3</label>
+                                        <label><input type="radio" name="q2" value="wrong"> 1</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What does break do in a loop?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> Pauses the loop</label>
+                                        <label><input type="radio" name="q3" value="correct"> Exits the loop</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Skips iteration</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Continues forever</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What does continue do?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> Exits the loop</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Ends the program</label>
+                                        <label><input type="radio" name="q4" value="correct"> Skips to next iteration</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Does nothing</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Which loop executes at least once?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> for loop</label>
+                                        <label><input type="radio" name="q5" value="wrong"> while loop</label>
+                                        <label><input type="radio" name="q5" value="wrong"> enhanced for</label>
+                                        <label><input type="radio" name="q5" value="correct"> do-while loop</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(4)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-4" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 5: Methods & Basic OOP Concepts -->
+                    <section id="module5" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">05</span>
+                                <h2>Methods & Basic OOP Concepts</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn how to create methods and understand the basics of Object-Oriented Programming in Java.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> 5.1 Defining Methods</h4>
+                            <p>A method is a block of code that performs a specific task:</p>
+                            <ul>
+                                <li>Methods are defined inside classes</li>
+                                <li>Use the method name to call it</li>
+                                <li>Methods can accept parameters and return values</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 5.2 Parameters & Return Types</h4>
+                            <p>Methods can take input and produce output:</p>
+                            <ul>
+                                <li><strong>Parameters</strong>: Values passed to the method</li>
+                                <li><strong>Return type</strong>: The type of value returned (use void for no return)</li>
+                                <li>Use <code>return</code> keyword to return a value</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 5.3 Classes and Objects</h4>
+                            <p>Classes and objects are the core of OOP:</p>
+                            <ul>
+                                <li><strong>Class</strong>: A blueprint for creating objects</li>
+                                <li><strong>Object</strong>: An instance of a class</li>
+                                <li>Classes contain fields (variables) and methods (functions)</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 5.4 Constructors</h4>
+                            <p>Constructors are special methods used to initialize objects:</p>
+                            <ul>
+                                <li>Same name as the class</li>
+                                <li>No return type</li>
+                                <li>Called when creating a new object</li>
+                                <li>Can have multiple constructors (overloading)</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 5.5 Creating Objects</h4>
+                            <p>Objects are created using the <code>new</code> keyword:</p>
+                            <ul>
+                                <li><code>ClassName objectName = new ClassName();</code></li>
+                                <li>Access fields and methods using dot notation</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-java"></i> MethodsOOP.java</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code>// Class definition
+class Student {
+    // Fields (instance variables)
+    String name;
+    int age;
+    
+    // Constructor
+    Student(String n, int a) {
+        name = n;
+        age = a;
+    }
+    
+    // Method to display info
+    void displayInfo() {
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+    }
+    
+    // Method with return type
+    int getAge() {
+        return age;
+    }
+    
+    // Method with parameters
+    void setAge(int newAge) {
+        age = newAge;
+    }
+}
+
+public class MethodsOOP {
+    public static void main(String[] args) {
+        // Create an object
+        Student s1 = new Student("John", 20);
+        
+        // Call methods
+        System.out.println("Student Info:");
+        s1.displayInfo();
+        
+        // Use getter and setter
+        System.out.println("\nAge from getter: " + s1.getAge());
+        
+        s1.setAge(21);
+        System.out.println("Age after setter: " + s1.getAge());
+    }
+}</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>Student Info:
+Name: John
+Age: 20
+
+Age from getter: 20
+Age after setter: 21</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Used & Explanation</h3>
+                            <ul>
+                                <li><code>class</code> - Define a class</li>
+                                <li><code>new</code> - Create new object</li>
+                                <li><code>return</code> - Return a value from method</li>
+                                <li><code>void</code> - No return value</li>
+                                <li><code>public</code> - Access modifier</li>
+                                <li><code>private</code> - Access modifier</li>
+                                <li><code>static</code> - Class-level method/field</li>
+                                <li><code>.</code> - Access class members</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will be able to create and call methods with parameters and return types, understand the concept of classes and objects, create constructors for object initialization, and use objects to access fields and methods.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(5)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module5" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 5 Quiz</h3>
+                                <form id="quiz-form-5">
+                                    <div class="question">
+                                        <p>1. What is a method?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> A type of variable</label>
+                                        <label><input type="radio" name="q1" value="wrong"> A data type</label>
+                                        <label><input type="radio" name="q1" value="correct"> A block of code that performs a task</label>
+                                        <label><input type="radio" name="q1" value="wrong"> A class</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What keyword is used to return a value from a method?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> output</label>
+                                        <label><input type="radio" name="q2" value="wrong"> give</label>
+                                        <label><input type="radio" name="q2" value="correct"> return</label>
+                                        <label><input type="radio" name="q2" value="wrong"> send</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What is an object?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> A blueprint</label>
+                                        <label><input type="radio" name="q3" value="wrong"> A keyword</label>
+                                        <label><input type="radio" name="q3" value="correct"> An instance of a class</label>
+                                        <label><input type="radio" name="q3" value="wrong"> A data type</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What is a constructor?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> A method to delete objects</label>
+                                        <label><input type="radio" name="q4" value="correct"> A special method to initialize objects</label>
+                                        <label><input type="radio" name="q4" value="wrong"> A loop</label>
+                                        <label><input type="radio" name="q4" value="wrong"> A variable</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. How do you create an object in Java?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> ClassName obj;</label>
+                                        <label><input type="radio" name="q5" value="wrong"> create ClassName();</label>
+                                        <label><input type="radio" name="q5" value="correct"> new ClassName();</label>
+                                        <label><input type="radio" name="q5" value="wrong"> object ClassName();</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(5)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-5" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- FINAL CODING SESSION -->
+                    <section id="final-quiz" class="module-section locked">
+                        <div class="module-card coding-session-card">
+                            <div class="module-header">
+                                <span class="module-number"><i class="fas fa-code"></i></span>
+                                <h2>Coding Session</h2>
+                            </div>
+                            
+                            <div class="coding-intro">
+                                <div class="coding-badge">
+                                    <i class="fas fa-rocket"></i>
+                                    <span>Unlock Your Certificate!</span>
+                                </div>
+                                <p>Congratulations on completing all 5 modules! Write Java code that demonstrates your understanding of Java basics.</p>
+                            </div>
+
+                            <h3><i class="fas fa-clipboard-list"></i> Coding Requirements</h3>
+                            <p>Write Java code that includes all the required elements:</p>
+                            <ul class="requirements-list">
+                                <li><i class="fas fa-check"></i> Define a class using <code>class</code></li>
+                                <li><i class="fas fa-check"></i> Include <code>public static void main</code> method</li>
+                                <li><i class="fas fa-check"></i> Declare at least one variable</li>
+                                <li><i class="fas fa-check"></i> Use an <code>if</code> statement or a loop (for/while)</li>
+                                <li><i class="fas fa-check"></i> Use <code>System.out.println()</code> for output</li>
+                                <li><i class="fas fa-check"></i> Define a method (besides main)</li>
+                            </ul>
+
+                            <div class="coding-quiz">
+                                <div class="editor-header">
+                                    <div class="editor-tabs">
+                                        <span class="editor-tab active"><i class="fab fa-java"></i> Solution.java</span>
+                                    </div>
+                                    <div class="editor-status" id="code-status">
+                                        <i class="fas fa-circle"></i> Ready
+                                    </div>
+                                </div>
+                                <textarea id="codeInput" rows="18"
+placeholder="Write your Java code here...
+
+Example:
+public class MyProgram {
+    public static void main(String[] args) {
+        int number = 10;
+        
+        if (number > 0) {
+            System.out.println(number + " is positive");
+        } else {
+            System.out.println(number + " is not positive");
+        }
+        
+        // Call a method
+        printMessage();
+    }
+    
+    // Define a method
+    public static void printMessage() {
+        System.out.println("Hello from method!");
+    }
+}">
+</textarea>
+                                <div class="coding-actions">
+                                    <button class="btn btn-primary submit-coding-quiz" onclick="validateCode()">
+                                        <i class="fas fa-play"></i> Validate Code
+                                    </button>
+                                </div>
+                                <div id="coding-result" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CERTIFICATE SECTION -->
+                    <section id="certificate" class="module-section locked">
+                        <div class="module-card">
+                            <div class="celebration-header">
+                                <div class="celebration-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <h2>Congratulations!</h2>
+                                <p>You have successfully completed the Java Basics Program!</p>
+                            </div>
+                            
+                            <div class="certificate-section">
+                                <div class="certificate-preview">
+                                    <div class="certificate premium-certificate">
+                                        <div class="cert-watermark">KE</div>
+                                        <div class="cert-border-outer">
+                                            <div class="cert-border-middle">
+                                                <div class="cert-border-gold">
+                                                    <div class="cert-corner-top-left"></div>
+                                                    <div class="cert-corner-top-right"></div>
+                                                    <div class="cert-corner-bottom-left"></div>
+                                                    <div class="cert-corner-bottom-right"></div>
+                                                    <div class="cert-content">
+                                                        <div class="cert-logo">
+                                                            <div class="ke-logo">
+                                                                <span class="ke-text">KE</span>
+                                                            </div>
+                                                            <h2 class="company-name">KLEV</h2>
+                                                            <p class="cert-tagline">Smart Learning. No Noise.</p>
+                                                        </div>
+                                                        
+                                                        <div class="cert-title">
+                                                            <h3>Certificate of Completion</h3>
+                                                            <div class="title-line"></div>
+                                                        </div>
+                                                        
+                                                        <div class="cert-golden-badge">
+                                                            <div class="badge-outer">
+                                                                <div class="badge-inner">
+                                                                    <i class="fas fa-star"></i>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <div class="cert-body">
+                                                            <p class="cert-text">This is to certify that</p>
+                                                            <h4 id="student-name" class="student-name">Student Name</h4>
+                                                            <p class="cert-text">has successfully completed the course</p>
+                                                            <h5 class="course-name">Java Basics Program</h5>
+                                                            <p class="completion-line">Demonstrated strong foundational knowledge in Java programming fundamentals.</p>
+                                                            <p class="completion-line">Successfully completed all required modules and coding assessments.</p>
+                                                        </div>
+                                                        
+                                                        <div class="cert-footer">
+                                                            <div class="cert-id">
+                                                                <span>Certificate ID: </span>
+                                                                <span id="cert-id">KLEV-XXXXXXXX</span>
+                                                            </div>
+                                                            
+                                                            <div class="cert-signature-date">
+                                                                <div class="signature-block">
+                                                                    <p class="signature-label">CEO Signature</p>
+                                                                    <p class="ceo-name">Kavana B Raj</p>
+                                                                    <p class="signature-title">Founder & CEO</p>
+                                                                </div>
+                                                                <div class="date-block">
+                                                                    <p class="date-label">Completion Date</p>
+                                                                    <p id="cert-date" class="completion-date">DD Month YYYY</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="certificate-actions">
+                                    <div class="name-input-container">
+                                        <i class="fas fa-user"></i>
+                                        <input type="text" id="name-input" placeholder="Enter your name for certificate" class="name-input">
+                                    </div>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary btn-download" id="download-cert-btn" onclick="generateCertificate()" disabled>
+                                            <i class="fas fa-download"></i> Download Certificate (PDF)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 KLEV. All rights reserved.</p>
+            <p>KLEV — Smart learning. No noise.</p>
+        </div>
+    </footer>
+
+    <script src="javabasics.js"></script>
+</body>
+</html>

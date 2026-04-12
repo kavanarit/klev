@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditions & Loops - KLEV</title>
+    <link rel="stylesheet" href="pythonconditions.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-flex">
+                <div class="logo">
+                    <a href="index.html"><span>KLEV</span> - Conditions & Loops</a>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="pythoncourse.html">Courses</a>
+                    <a href="#modules">Modules</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="btn-reset" onclick="clearProgress()" title="Reset Progress"><i class="fas fa-redo"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="course-main">
+        <div class="container">
+            <div class="course-header">
+                <h1>Conditions & Loops</h1>
+                <p class="course-description">Master Python conditional statements and loops to control program flow.</p>
+                <div class="progress-container" id="progress">
+                    <div class="progress-label">
+                        <span>Course Progress</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-layout">
+                <aside class="sidebar">
+                    <h3><i class="fas fa-book-open"></i> Course Modules</h3>
+                    <ul class="module-list">
+                        <li><a href="#module1" class="module-link active" data-module="1">
+                            <span class="module-icon"><i class="fas fa-play"></i></span>
+                            <span>Module 1: Conditional Statements</span>
+                        </a></li>
+                        <li><a href="#module2" class="module-link locked" data-module="2">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 2: Comparison & Logical</span>
+                        </a></li>
+                        <li><a href="#module3" class="module-link locked" data-module="3">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 3: For Loops</span>
+                        </a></li>
+                        <li><a href="#module4" class="module-link locked" data-module="4">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 4: While Loops</span>
+                        </a></li>
+                        <li><a href="#module5" class="module-link locked" data-module="5">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 5: Loop Control</span>
+                        </a></li>
+                        <li><a href="#final-quiz" class="module-link locked" data-module="final">
+                            <span class="module-icon"><i class="fas fa-code"></i></span>
+                            <span>Coding Session</span>
+                        </a></li>
+                    </ul>
+                </aside>
+
+                <div class="content-area">
+                    
+                    <!-- MODULE 1: Conditional Statements -->
+                    <section id="module1" class="module-section">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">01</span>
+                                <h2>Conditional Statements</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn how to make decisions in your Python programs using conditional statements. These allow your code to execute different actions based on certain conditions.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> 1.1 The if Statement</h4>
+                            <p>The if statement is the simplest form of decision making. It checks a condition and executes code only if the condition is True.</p>
+                            <ul>
+                                <li>The condition must evaluate to True or False</li>
+                                <li>Code inside the if block runs only when condition is True</li>
+                                <li>Remember to use a colon (:) after the condition</li>
+                                <li>Indentation is required for the code block</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.2 The if-else Statement</h4>
+                            <p>The if-else statement provides two paths: one when the condition is True, another when it's False.</p>
+                            <ul>
+                                <li>The else block executes when the if condition is False</li>
+                                <li>Only one block will execute, never both</li>
+                                <li>The else clause is optional</li>
+                                <li>Use else to handle all other cases</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.3 The if-elif-else Statement</h4>
+                            <p>The elif (short for "else if") allows you to check multiple conditions in sequence.</p>
+                            <ul>
+                                <li>Check conditions from top to bottom</li>
+                                <li>Only the first True condition's block executes</li>
+                                <li>You can use multiple elif statements</li>
+                                <li>else is optional at the end</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.4 Nested Conditions</h4>
+                            <p>You can place one if statement inside another to check more specific conditions.</p>
+                            <ul>
+                                <li>Each level needs proper indentation</li>
+                                <li>Be careful not to create overly complex nested code</li>
+                                <li>Consider using elif for cleaner code</li>
+                                <li>Test all possible paths through nested conditions</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-python"></i> conditionals.py</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code># Conditional Statements in Python
+
+# 1.1 if Statement
+age = 18
+if age >= 18:
+    print("You are an adult")
+
+# 1.2 if-else Statement
+number = 5
+if number % 2 == 0:
+    print("Even number")
+else:
+    print("Odd number")
+
+# 1.3 if-elif-else Statement
+score = 85
+if score >= 90:
+    print("Grade: A")
+elif score >= 80:
+    print("Grade: B")
+elif score >= 70:
+    print("Grade: C")
+elif score >= 60:
+    print("Grade: D")
+else:
+    print("Grade: F")
+
+# 1.4 Nested Conditions
+age = 25
+has_license = True
+
+if age >= 18:
+    if has_license:
+        print("You can drive!")
+    else:
+        print("Get a license first")
+else:
+    print("You are too young to drive")</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>You are an adult
+Odd number
+Grade: B
+You can drive!</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Explanation</h3>
+                            <ul>
+                                <li><code>if</code> - Starts a conditional block</li>
+                                <li><code>else</code> - Executes when if condition is False</li>
+                                <li><code>elif</code> - Short for "else if", checks another condition</li>
+                                <li><code>:</code> - Colon marks the start of a code block</li>
+                                <li><code>indentation</code> - Required whitespace to define code blocks</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will understand how to use if, if-else, and if-elif-else statements to make decisions in your Python programs.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(1)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module1" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 1 Quiz</h3>
+                                <form id="quiz-form-1">
+                                    <div class="question">
+                                        <p>1. What keyword is used to start a conditional statement in Python?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> check</label>
+                                        <label><input type="radio" name="q1" value="correct"> if</label>
+                                        <label><input type="radio" name="q1" value="wrong"> when</label>
+                                        <label><input type="radio" name="q1" value="wrong"> condition</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What does the else keyword do?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Checks another condition</label>
+                                        <label><input type="radio" name="q2" value="correct"> Executes when if condition is False</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Ends the program</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Repeats the code</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What is the correct order for if-elif-else?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> if → else → elif</label>
+                                        <label><input type="radio" name="q3" value="correct"> if → elif → else</label>
+                                        <label><input type="radio" name="q3" value="wrong"> elif → if → else</label>
+                                        <label><input type="radio" name="q3" value="wrong"> else → elif → if</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What is required after an if condition?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> ; (semicolon)</label>
+                                        <label><input type="radio" name="q4" value="wrong"> { (curly brace)</label>
+                                        <label><input type="radio" name="q4" value="correct"> : (colon)</label>
+                                        <label><input type="radio" name="q4" value="wrong"> } (closing brace)</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. What is nested condition?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> Using multiple elif statements</label>
+                                        <label><input type="radio" name="q5" value="correct"> Putting one if inside another if</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Using else with if</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Checking two conditions at once</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(1)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-1" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 2: Comparison & Logical Operators -->
+                    <section id="module2" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">02</span>
+                                <h2>Comparison & Logical Operators</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn how to compare values and combine multiple conditions using comparison and logical operators. These are essential for writing effective conditional statements.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> 2.1 Comparison Operators</h4>
+                            <p>Comparison operators compare two values and return True or False.</p>
+                            <ul>
+                                <li><code>==</code> Equal to</li>
+                                <li><code>!=</code> Not equal to</li>
+                                <li><code>></code> Greater than</li>
+                                <li><code><</code> Less than</li>
+                                <li><code>>=</code> Greater than or equal to</li>
+                                <li><code><=</code> Less than or equal to</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 2.2 Logical Operators</h4>
+                            <p>Logical operators combine multiple conditions.</p>
+                            <ul>
+                                <li><code>and</code> - True if both conditions are True</li>
+                                <li><code>or</code> - True if at least one condition is True</li>
+                                <li><code>not</code> - Reverses the boolean value</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 2.3 Combining Multiple Conditions</h4>
+                            <p>You can combine conditions using and, or to create complex logic.</p>
+                            <ul>
+                                <li>Use parentheses to group conditions</li>
+                                <li>and has higher priority than or</li>
+                                <li>Test each condition separately first</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 2.4 Boolean Expressions</h4>
+                            <p>A boolean expression evaluates to either True or False. These are the foundation of all decisions in programming.</p>
+                            <ul>
+                                <li>Variables can hold boolean values</li>
+                                <li>Comparison operators create boolean values</li>
+                                <li>Boolean values are case-sensitive (True, not true)</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-python"></i> operators.py</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code># Comparison & Logical Operators
+
+# 2.1 Comparison Operators
+a = 10
+b = 20
+print("a =", a, "b =", b)
+print("a == b:", a == b)   # False
+print("a != b:", a != b)   # True
+print("a > b:", a > b)     # False
+print("a < b:", a < b)     # True
+print("a >= b:", a >= b)   # False
+print("a <= b:", a <= b)   # True
+
+# 2.2 Logical Operators
+x = True
+y = False
+print("\nx =", x, "y =", y)
+print("x and y:", x and y)  # False
+print("x or y:", x or y)    # True
+print("not x:", not x)      # False
+
+# 2.3 Combining Conditions
+age = 25
+income = 30000
+
+if age >= 18 and income >= 25000:
+    print("\nEligible for loan")
+
+# 2.4 Boolean Expressions
+is_student = True
+is_working = False
+
+if is_student or is_working:
+    print("\nActive status")
+    
+print("\nAll conditions checked!")</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>a = 10 b = 20
+a == b: False
+a != b: True
+a > b: False
+a < b: True
+a >= b: False
+a <= b: True
+
+x = True y = False
+x and y: False
+x or y: True
+not x: False
+
+Eligible for loan
+
+Active status
+
+All conditions checked!</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Explanation</h3>
+                            <ul>
+                                <li><code>==</code> - Equality comparison</li>
+                                <li><code>!=</code> - Not equal comparison</li>
+                                <li><code>and</code> - Logical AND (both must be True)</li>
+                                <li><code>or</code> - Logical OR (at least one True)</li>
+                                <li><code>not</code> - Logical NOT (reverses boolean)</li>
+                                <li><code>True/False</code> - Boolean literals (capitalized)</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will be able to use comparison operators to compare values and logical operators to combine conditions effectively.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(2)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module2" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 2 Quiz</h3>
+                                <form id="quiz-form-2">
+                                    <div class="question">
+                                        <p>1. What does == operator do?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> Assigns a value</label>
+                                        <label><input type="radio" name="q1" value="correct"> Checks if two values are equal</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Makes two values the same</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Compares data types</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What is the result of True and False?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> True</label>
+                                        <label><input type="radio" name="q2" value="correct"> False</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Error</label>
+                                        <label><input type="radio" name="q2" value="wrong"> None</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What does not True return?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> True</label>
+                                        <label><input type="radio" name="q3" value="correct"> False</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Error</label>
+                                        <label><input type="radio" name="q3" value="wrong"> None</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What is the result of True or False?</p>
+                                        <label><input type="radio" name="q4" value="correct"> True</label>
+                                        <label><input type="radio" name="q4" value="wrong"> False</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Error</label>
+                                        <label><input type="radio" name="q4" value="wrong"> None</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Which operator means "not equal to"?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> ==</label>
+                                        <label><input type="radio" name="q5" value="wrong"> =!</label>
+                                        <label><input type="radio" name="q5" value="correct"> !=</label>
+                                        <label><input type="radio" name="q5" value="wrong"> <></label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(2)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-2" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 3: For Loops -->
+                    <section id="module3" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">03</span>
+                                <h2>For Loops</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn how to use for loops to iterate over sequences. For loops allow you to repeat a block of code a specific number of times or iterate over items in a collection.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> 3.1 Introduction to for Loop</h4>
+                            <p>A for loop iterates over a sequence (like a list, tuple, or string) one item at a time.</p>
+                            <ul>
+                                <li>The loop variable takes each value in the sequence</li>
+                                <li>The loop runs once for each item in the sequence</li>
+                                <li>Use indentation to define the loop body</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 3.2 The range() Function</h4>
+                            <p>The range() function generates a sequence of numbers, commonly used with for loops.</p>
+                            <ul>
+                                <li><code>range(5)</code> - Numbers 0 to 4</li>
+                                <li><code>range(1, 6)</code> - Numbers 1 to 5</li>
+                                <li><code>range(0, 10, 2)</code> - Even numbers 0 to 8</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 3.3 Iterating Over Lists</h4>
+                            <p>Lists are one of the most common sequences to iterate over with for loops.</p>
+                            <ul>
+                                <li>Access each element by its index or directly</li>
+                                <li>Use enumerate() to get index and value</li>
+                                <li>Lists can contain any data type</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 3.4 Iterating Over Strings</h4>
+                            <p>Strings are sequences of characters, so you can iterate over each character.</p>
+                            <ul>
+                                <li>Each iteration gets one character</li>
+                                <li>Includes spaces and punctuation</li>
+                                <li>Useful for character counting and processing</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 3.5 Nested for Loops</h4>
+                            <p>You can place one for loop inside another to create nested iterations.</p>
+                            <ul>
+                                <li>The outer loop runs once for each iteration of inner loop</li>
+                                <li>Commonly used for multi-dimensional data</li>
+                                <li>Be careful with performance on large datasets</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-python"></i> forloops.py</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code># For Loops in Python
+
+# 3.1 Basic for loop
+print("=== Basic for loop ===")
+fruits = ["apple", "banana", "cherry"]
+for fruit in fruits:
+    print(fruit)
+
+# 3.2 Using range()
+print("\n=== Using range() ===")
+for i in range(5):
+    print("Number:", i)
+
+print("\n=== Range with start and end ===")
+for i in range(1, 6):
+    print("Number:", i)
+
+print("\n=== Range with step ===")
+for i in range(0, 10, 2):
+    print("Even number:", i)
+
+# 3.3 Iterating over list
+print("\n=== List iteration ===")
+numbers = [10, 20, 30, 40]
+total = 0
+for num in numbers:
+    total += num
+print("Sum:", total)
+
+# 3.4 Iterating over string
+print("\n=== String iteration ===")
+for char in "KLEV":
+    print("Letter:", char)
+
+# 3.5 Nested for loops
+print("\n=== Nested for loops ===")
+for i in range(1, 4):
+    for j in range(1, 4):
+        print(f"{i} x {j} = {i*j}")</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>=== Basic for loop ===
+apple
+banana
+cherry
+
+=== Using range() ===
+Number: 0
+Number: 1
+Number: 2
+Number: 3
+Number: 4
+
+=== Range with start and end ===
+Number: 1
+Number: 2
+Number: 3
+Number: 4
+Number: 5
+
+=== Range with step ===
+Even number: 0
+Even number: 2
+Even number: 4
+Even number: 6
+Even number: 8
+
+=== List iteration ===
+Sum: 100
+
+=== String iteration ===
+Letter: K
+Letter: L
+Letter: E
+Letter: V
+
+=== Nested for loops ===
+1 x 1 = 1
+1 x 2 = 2
+1 x 3 = 3
+2 x 1 = 2
+2 x 2 = 4
+2 x 3 = 6
+3 x 1 = 3
+3 x 2 = 6
+3 x 3 = 9</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Explanation</h3>
+                            <ul>
+                                <li><code>for</code> - Keyword to start a for loop</li>
+                                <li><code>in</code> - Used to iterate over a sequence</li>
+                                <li><code>range()</code> - Generates a sequence of numbers</li>
+                                <li><code>enumerate()</code> - Gets index and value together</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will be able to use for loops to iterate over lists, strings, and use range() for controlled iterations.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(3)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module3" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 3 Quiz</h3>
+                                <form id="quiz-form-3">
+                                    <div class="question">
+                                        <p>1. What does range(5) generate?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> 1, 2, 3, 4, 5</label>
+                                        <label><input type="radio" name="q1" value="correct"> 0, 1, 2, 3, 4</label>
+                                        <label><input type="radio" name="q1" value="wrong"> 0, 1, 2, 3, 4, 5</label>
+                                        <label><input type="radio" name="q1" value="wrong"> 5, 4, 3, 2, 1</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What keyword is used to iterate over a sequence?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> to</label>
+                                        <label><input type="radio" name="q2" value="wrong"> iterate</label>
+                                        <label><input type="radio" name="q2" value="correct"> in</label>
+                                        <label><input type="radio" name="q2" value="wrong"> each</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. How many times does this loop run? for i in range(3):</p>
+                                        <label><input type="radio" name="q3" value="wrong"> 2 times</label>
+                                        <label><input type="radio" name="q3" value="wrong"> 4 times</label>
+                                        <label><input type="radio" name="q3" value="correct"> 3 times</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Infinite</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What does range(1, 5) generate?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> 1, 2, 3, 4, 5</label>
+                                        <label><input type="radio" name="q4" value="correct"> 1, 2, 3, 4</label>
+                                        <label><input type="radio" name="q4" value="wrong"> 0, 1, 2, 3, 4</label>
+                                        <label><input type="radio" name="q4" value="wrong"> 0, 1, 2, 3</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. What is a nested for loop?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> A loop inside a function</label>
+                                        <label><input type="radio" name="q5" value="correct"> A loop inside another loop</label>
+                                        <label><input type="radio" name="q5" value="wrong"> A loop with two variables</label>
+                                        <label><input type="radio" name="q5" value="wrong"> A loop that runs twice</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(3)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-3" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 4: While Loops -->
+                    <section id="module4" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">04</span>
+                                <h2>While Loops</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn how to use while loops that repeat as long as a condition is True. While loops are useful when you don't know in advance how many iterations you need.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> 4.1 Introduction to while Loop</h4>
+                            <p>A while loop continues executing as long as the condition remains True.</p>
+                            <ul>
+                                <li>Check condition before each iteration</li>
+                                <li>Must have a way to make condition False</li>
+                                <li>Can run zero times if condition starts as False</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 4.2 Condition-Controlled Loop</h4>
+                            <p>The loop continues based on a condition that changes during execution.</p>
+                            <ul>
+                                <li>Commonly used for user input validation</li>
+                                <li>Runs until a specific state is reached</li>
+                                <li>Useful for menu-driven programs</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 4.3 Counter-Controlled Loop</h4>
+                            <p>A counter-controlled while loop runs a specific number of times.</p>
+                            <ul>
+                                <li>Initialize counter before the loop</li>
+                                <li>Increment or decrement counter inside loop</li>
+                                <li>Check counter value in condition</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 4.4 Infinite Loops</h4>
+                            <p>An infinite loop never ends because the condition never becomes False.</p>
+                            <ul>
+                                <li>Usually a bug in programs</li>
+                                <li>Can be intentional in some applications</li>
+                                <li>Press Ctrl+C to stop in most environments</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 4.5 Using break with while</h4>
+                            <p>The break statement exits the loop immediately, even if the condition is still True.</p>
+                            <ul>
+                                <li>Commonly used with user input</li>
+                                <li>Helps avoid infinite loops</li>
+                                <li>Useful for finding items in a list</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-python"></i> whileloops.py</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code># While Loops in Python
+
+# 4.1 Basic while loop
+print("=== Basic while loop ===")
+count = 1
+while count <= 5:
+    print("Count:", count)
+    count += 1
+
+# 4.2 Condition-controlled loop
+print("\n=== Condition-controlled ===")
+password = ""
+while password != "python":
+    password = input("Enter password (hint: python): ")
+    if password != "python":
+        print("Wrong! Try again.")
+print("Correct!")
+
+# 4.3 Counter-controlled loop
+print("\n=== Counter-controlled ===")
+counter = 10
+while counter > 0:
+    print("Countdown:", counter)
+    counter -= 2
+print("Blast off!")
+
+# 4.5 Using break in while
+print("\n=== Using break ===")
+while True:
+    user_input = input("Type 'quit' to exit: ")
+    if user_input == "quit":
+        print("Goodbye!")
+        break
+    print("You typed:", user_input)</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>=== Basic while loop ===
+Count: 1
+Count: 2
+Count: 3
+Count: 4
+Count: 5
+
+=== Condition-controlled ===
+Enter password (hint: python): hello
+Wrong! Try again.
+Enter password (hint: python): python
+Correct!
+
+=== Counter-controlled ===
+Countdown: 10
+Countdown: 8
+Countdown: 6
+Countdown: 4
+Countdown: 2
+Blast off!
+
+=== Using break ===
+Type 'quit' to exit: hi
+You typed: hi
+Type 'quit' to exit: quit
+Goodbye!</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Explanation</h3>
+                            <ul>
+                                <li><code>while</code> - Keyword to start a while loop</li>
+                                <li><code>break</code> - Exits the loop immediately</li>
+                                <li><code>continue</code> - Skips to next iteration</li>
+                                <li><code>infinite loop</code> - Loop that never ends</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will understand how to use while loops, differentiate between condition-controlled and counter-controlled loops, and avoid infinite loops.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(4)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module4" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 4 Quiz</h3>
+                                <form id="quiz-form-4">
+                                    <div class="question">
+                                        <p>1. What is a while loop?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> A loop that runs forever</label>
+                                        <label><input type="radio" name="q1" value="correct"> A loop that runs while condition is True</label>
+                                        <label><input type="radio" name="q1" value="wrong"> A loop that runs a fixed number of times</label>
+                                        <label><input type="radio" name="q1" value="wrong"> A loop that checks conditions at the end</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What happens if the while condition never becomes False?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> The program ends</label>
+                                        <label><input type="radio" name="q2" value="wrong"> An error occurs</label>
+                                        <label><input type="radio" name="q2" value="correct"> It becomes an infinite loop</label>
+                                        <label><input type="radio" name="q2" value="wrong"> It skips to the next line</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What does break do in a while loop?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> Pauses the loop</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Goes to next iteration</label>
+                                        <label><input type="radio" name="q3" value="correct"> Exits the loop immediately</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Restarts the loop</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. When does a while loop check its condition?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> Only at the start</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Only at the end</label>
+                                        <label><input type="radio" name="q4" value="correct"> Before each iteration</label>
+                                        <label><input type="radio" name="q4" value="wrong"> After each iteration</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. What is counter-controlled loop?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> Loop that uses break</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Loop that counts characters</label>
+                                        <label><input type="radio" name="q5" value="correct"> Loop that runs specific number of times</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Loop with multiple counters</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(4)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-4" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 5: Loop Control Statements -->
+                    <section id="module5" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">05</span>
+                                <h2>Loop Control Statements</h2>
+                            </div>
+                            
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn how to control loop execution using break, continue, and pass statements. These statements give you fine-grained control over how loops behave.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            
+                            <h4><i class="fas fa-asterisk"></i> 5.1 The break Statement</h4>
+                            <p>The break statement immediately exits the loop, skipping all remaining iterations.</p>
+                            <ul>
+                                <li>Exits the innermost loop only</li>
+                                <li>Commonly used with conditions</li>
+                                <li>Useful for searching operations</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 5.2 The continue Statement</h4>
+                            <p>The continue statement skips the current iteration and moves to the next one.</p>
+                            <ul>
+                                <li>Does not exit the loop entirely</li>
+                                <li>Skips only the current iteration</li>
+                                <li>Useful for filtering values</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 5.3 The pass Statement</h4>
+                            <p>The pass statement does nothing - it's a placeholder for future code.</p>
+                            <ul>
+                                <li>Used when a statement is required syntactically</li>
+                                <li>Common in empty functions or loops</li>
+                                <li>Does not affect program execution</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 5.4 Using break in Nested Loops</h4>
+                            <p>When using break in nested loops, it only exits the innermost loop.</p>
+                            <ul>
+                                <li>Each break only affects its own loop</li>
+                                <li>Use flags to control outer loops</li>
+                                <li>Careful planning needed for nested breaks</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 5.5 Using continue Correctly</h4>
+                            <p>Use continue to skip specific iterations without breaking the entire loop.</p>
+                            <ul>
+                                <li>Great for avoiding certain values</li>
+                                <li>Keep the loop condition in mind</li>
+                                <li>Test all code paths</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-python"></i> control.py</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code># Loop Control Statements
+
+# 5.1 Using break
+print("=== Using break ===")
+for num in range(1, 10):
+    if num == 5:
+        break
+    print("Number:", num)
+print("Loop stopped at 5")
+
+# 5.2 Using continue
+print("\n=== Using continue ===")
+for num in range(1, 6):
+    if num == 3:
+        continue
+    print("Number:", num)
+print("Skipped 3")
+
+# 5.3 Using pass
+print("\n=== Using pass ===")
+for i in range(3):
+    pass  # Placeholder - do nothing
+print("Pass used as placeholder")
+
+# 5.4 break in nested loops
+print("\n=== Nested loop with break ===")
+for i in range(1, 4):
+    for j in range(1, 4):
+        if j == 2:
+            break
+        print(f"i={i}, j={j}")
+
+# 5.5 continue correctly
+print("\n=== Continue to skip even numbers ===")
+for num in range(1, 8):
+    if num % 2 == 0:
+        continue
+    print("Odd number:", num)</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>=== Using break ===
+Number: 1
+Number: 2
+Number: 3
+Number: 4
+Loop stopped at 5
+
+=== Using continue ===
+Number: 1
+Number: 2
+Number: 4
+Number: 5
+Skipped 3
+
+=== Using pass ===
+Pass used as placeholder
+
+=== Nested loop with break ===
+i=1, j=1
+i=2, j=1
+i=3, j=1
+
+=== Continue to skip even numbers ===
+Odd number: 1
+Odd number: 3
+Odd number: 5
+Odd number: 7</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Explanation</h3>
+                            <ul>
+                                <li><code>break</code> - Exits the loop immediately</li>
+                                <li><code>continue</code> - Skips to next iteration</li>
+                                <li><code>pass</code> - Does nothing, placeholder</li>
+                                <li><code>nested loop</code> - Loop inside another loop</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After completing this module, you will be able to use break, continue, and pass statements to control loop execution effectively.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(5)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+                            
+                            <div id="quiz-module5" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 5 Quiz</h3>
+                                <form id="quiz-form-5">
+                                    <div class="question">
+                                        <p>1. What does the break statement do?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> Skips one iteration</label>
+                                        <label><input type="radio" name="q1" value="correct"> Exits the loop immediately</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Pauses the loop</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Restarts the loop</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What does continue do?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Exits the loop</label>
+                                        <label><input type="radio" name="q2" value="correct"> Skips to next iteration</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Does nothing</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Ends the program</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What is the pass statement used for?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> To skip iterations</label>
+                                        <label><input type="radio" name="q3" value="wrong"> To exit loops</label>
+                                        <label><input type="radio" name="q3" value="correct"> As a placeholder (does nothing)</label>
+                                        <label><input type="radio" name="q3" value="wrong"> To continue forever</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. In nested loops, where does break affect?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> All loops</label>
+                                        <label><input type="radio" name="q4" value="correct"> Only the innermost loop</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Only the outer loop</label>
+                                        <label><input type="radio" name="q4" value="wrong"> No effect</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. When should you use continue?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> When you want to exit the loop</label>
+                                        <label><input type="radio" name="q5" value="wrong"> When the loop should do nothing</label>
+                                        <label><input type="radio" name="q5" value="correct"> When you want to skip specific iterations</label>
+                                        <label><input type="radio" name="q5" value="wrong"> When you want to repeat code</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(5)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-5" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- FINAL CODING SESSION -->
+                    <section id="final-quiz" class="module-section locked">
+                        <div class="module-card coding-session-card">
+                            <div class="module-header">
+                                <span class="module-number"><i class="fas fa-code"></i></span>
+                                <h2>Coding Session</h2>
+                            </div>
+                            
+                            <div class="coding-intro">
+                                <div class="coding-badge">
+                                    <i class="fas fa-rocket"></i>
+                                    <span>Unlock Your Certificate!</span>
+                                </div>
+                                <p>Congratulations on completing all 5 modules! Write Python code that demonstrates your understanding of conditions and loops.</p>
+                            </div>
+
+                            <h3><i class="fas fa-clipboard-list"></i> Coding Requirements</h3>
+                            <p>Write Python code that includes all the required elements:</p>
+                            <ul class="requirements-list">
+                                <li><i class="fas fa-check"></i> Use an <code>if</code> statement for a decision</li>
+                                <li><i class="fas fa-check"></i> Use a <code>for</code> loop</li>
+                                <li><i class="fas fa-check"></i> Use a <code>while</code> loop</li>
+                                <li><i class="fas fa-check"></i> Use <code>break</code> statement</li>
+                                <li><i class="fas fa-check"></i> Use <code>continue</code> statement</li>
+                                <li><i class="fas fa-check"></i> Use logical operators (and, or, not)</li>
+                                <li><i class="fas fa-check"></i> Write a complete, working program</li>
+                            </ul>
+
+                            <div class="coding-quiz">
+                                <div class="editor-header">
+                                    <div class="editor-tabs">
+                                        <span class="editor-tab active"><i class="fab fa-python"></i> solution.py</span>
+                                    </div>
+                                    <div class="editor-status" id="code-status">
+                                        <i class="fas fa-circle"></i> Ready
+                                    </div>
+                                </div>
+                                <textarea id="codeInput" rows="18"
+placeholder="Write your Python code here...
+
+Example:
+# Conditions & Loops Practice
+
+# Using if statement
+num = 7
+if num > 0 and num <= 10:
+    print(f"Number {num} is between 1 and 10")
+elif num > 10:
+    print(f"Number {num} is greater than 10")
+else:
+    print("Number is zero or negative")
+
+# Using for loop with continue
+for i in range(1, 8):
+    if i % 2 == 0:
+        continue  # Skip even numbers
+    print("Odd number:", i)
+
+# Using while loop with break
+count = 1
+while True:
+    if count > 5:
+        break  # Exit when count exceeds 5
+    print("Count:", count)
+    count += 1</textarea>
+                                <div class="coding-actions">
+                                    <button class="btn btn-primary submit-coding-quiz" onclick="validateCode()">
+                                        <i class="fas fa-play"></i> Validate Code
+                                    </button>
+                                </div>
+                                <div id="coding-result" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CERTIFICATE SECTION -->
+                    <section id="certificate" class="module-section locked">
+                        <div class="module-card">
+                            <div class="celebration-header">
+                                <div class="celebration-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <h2>Congratulations!</h2>
+                                <p>You have successfully completed the Conditions & Loops Course!</p>
+                            </div>
+                            
+                            <div class="certificate-section">
+                                <div class="certificate-preview">
+                                    <div class="certificate premium-certificate">
+                                        <div class="cert-watermark">KE</div>
+                                        <div class="cert-border-outer">
+                                            <div class="cert-border-middle">
+                                                <div class="cert-border-gold">
+                                                    <div class="cert-corner-top-left"></div>
+                                                    <div class="cert-corner-top-right"></div>
+                                                    <div class="cert-corner-bottom-left"></div>
+                                                    <div class="cert-corner-bottom-right"></div>
+                                                    <div class="cert-content">
+                                                        <div class="cert-logo">
+                                                            <div class="ke-logo">
+                                                                <span class="ke-text">KE</span>
+                                                            </div>
+                                                            <h2 class="company-name">KLEV</h2>
+                                                            <p class="cert-tagline">Smart Learning. No Noise.</p>
+                                                        </div>
+                                                        
+                                                        <div class="cert-title">
+                                                            <h3>Certificate of Completion</h3>
+                                                            <div class="title-line"></div>
+                                                        </div>
+                                                        
+                                                        <div class="cert-golden-badge">
+                                                            <div class="badge-outer">
+                                                                <div class="badge-inner">
+                                                                    <i class="fas fa-star"></i>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <div class="cert-body">
+                                                            <p class="cert-text">This is to certify that</p>
+                                                            <h4 id="student-name" class="student-name">Student Name</h4>
+                                                            <p class="cert-text">has successfully completed the course</p>
+                                                            <h5 class="course-name">Conditions & Loops</h5>
+                                                            <p class="completion-line">Demonstrated strong understanding of Python conditional statements.</p>
+                                                            <p class="completion-line">Successfully completed all required modules and coding assessments.</p>
+                                                        </div>
+                                                        
+                                                        <div class="cert-footer">
+                                                            <div class="cert-id">
+                                                                <span>Certificate ID: </span>
+                                                                <span id="cert-id">KLEV-XXXXXXXX</span>
+                                                            </div>
+                                                            
+                                                            <div class="cert-signature-date">
+                                                                <div class="signature-block">
+                                                                    <p class="signature-label">CEO Signature</p>
+                                                                    <p class="ceo-name">Kavana B Raj</p>
+                                                                    <p class="signature-title">Founder & CEO</p>
+                                                                </div>
+                                                                <div class="date-block">
+                                                                    <p class="date-label">Completion Date</p>
+                                                                    <p id="cert-date" class="completion-date">DD Month YYYY</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="certificate-actions">
+                                    <div class="name-input-container">
+                                        <i class="fas fa-user"></i>
+                                        <input type="text" id="name-input" placeholder="Enter your name for certificate" class="name-input">
+                                    </div>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary btn-download" id="download-cert-btn" onclick="generateCertificate()" disabled>
+                                            <i class="fas fa-download"></i> Download Certificate (PDF)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 KLEV. All rights reserved.</p>
+            <p>KLEV — Smart learning. No noise.</p>
+        </div>
+    </footer>
+
+    <script src="pythonconditions.js"></script>
+</body>
+</html>
