@@ -1,0 +1,458 @@
+/* ============================================
+   MINI PROJECTS STYLES - Consistent with KLEV theme
+   Purple primary (#7c3aed), modern cards, responsive
+   ============================================ */
+
+/* Projects Grid */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin: 40px 0;
+}
+
+@media (max-width: 768px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.project-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e5e7eb;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+}
+
+.project-card:hover {
+    box-shadow: 0 20px 40px rgba(124, 58, 237, 0.15);
+    transform: translateY(-8px);
+    border-color: rgba(124, 58, 237, 0.2);
+}
+
+.project-image {
+    height: 200px;
+    margin: -24px -24px 20px -24px;
+    overflow: hidden;
+    border-radius: 16px 16px 0 0;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.05);
+}
+
+.project-content h3 {
+    font-size: 1.4rem;
+    color: #020617;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.project-content p {
+    color: #64748b;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.project-meta {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.project-meta span {
+    background: rgba(124, 58, 237, 0.1);
+    color: #7c3aed;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+/* Project Modal */
+.project-modal {
+    display: none;
+}
+
+.project-modal.active {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2000;
+    animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #ffffff;
+    border-radius: 24px;
+    max-width: 900px;
+    max-height: 90vh;
+    width: 100%;
+    overflow-y: auto;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+    border: 1px solid #e5e7eb;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 32px 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-header h3 {
+    font-size: 1.6rem;
+    color: #020617;
+    margin: 0;
+    font-weight: 700;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #64748b;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.modal-body {
+    padding: 32px;
+}
+
+.project-overview h4 {
+    color: #7c3aed;
+    margin: 28px 0 16px 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.project-overview ul {
+    list-style: none;
+    padding: 0;
+}
+
+.project-overview li {
+    padding: 12px 0;
+    padding-left: 32px;
+    position: relative;
+    color: #4b5563;
+}
+
+.project-overview li:before {
+    content: "✨";
+    position: absolute;
+    left: 0;
+    font-size: 1.1rem;
+}
+
+.steps-container {
+    margin: 32px 0;
+}
+
+.step-item {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.step-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.step-number {
+    background: linear-gradient(135deg, #7c3aed, #a78bfa);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.step-content h5 {
+    color: #020617;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.code-snippet {
+    background: #1e1b4b;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px 0;
+    color: #e2e8f0;
+    font-family: 'Monaco', monospace;
+    font-size: 0.9rem;
+    overflow-x: auto;
+    position: relative;
+}
+
+.code-snippet small {
+    position: absolute;
+    top: 8px;
+    right: 16px;
+    color: #a5b4fc;
+    font-size: 0.8rem;
+}
+
+/* Submission Form */
+.submission-section {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 20px;
+    padding: 32px;
+    margin: 40px 0;
+    border: 1px solid rgba(124, 58, 237, 0.1);
+}
+
+.submission-section h4 {
+    color: #7c3aed;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #020617;
+}
+
+.form-group input[type="url"],
+.form-group input[type="file"] {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.25s ease;
+    background: white;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.form-group small {
+    color: #64748b;
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 4px;
+}
+
+.project-submit-btn {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.project-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3);
+}
+
+.project-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.submit-result {
+    margin-top: 20px;
+    padding: 16px 24px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.submit-success {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.submit-error {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.completed-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Project Certificate Lock */
+.project-locked {
+    opacity: 0.7;
+    pointer-events: none;
+    position: relative;
+}
+
+.project-locked .module-card::after {
+    content: "🔒 Complete a Mini Project First";
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #ef4444;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    z-index: 10;
+}
+
+.project-unlocked .module-card::after {
+    display: none;
+}
+
+/* Enhanced Certificate Preview */
+.certificate {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 8px solid transparent;
+    border-image: linear-gradient(45deg, #1e40af, #065f46, #d97706, #1e40af) 20;
+    border-radius: 24px;
+    padding: 60px 40px;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    position: relative;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+.certificate::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 2px,
+        rgba(124, 58, 237, 0.02) 2px,
+        rgba(124, 58, 237, 0.02) 4px
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+.certificate > * {
+    position: relative;
+    z-index: 1;
+}
+
+.student-name {
+    font-family: 'Dancing Script', cursive !important;
+    font-size: clamp(24px, 5vw, 36px) !important;
+    color: #1e40af !important;
+    font-weight: 700 !important;
+    margin: 20px 0 !important;
+    letter-spacing: 0.02em;
+}
+
+.signature-name {
+    font-family: 'Great Vibes', cursive !important;
+    color: #1e40af !important;
+    font-size: 28px !important;
+}
+
+/* Responsive Modal */
+@media (max-width: 768px) {
+    .modal-content {
+        margin: 20px;
+        max-height: 95vh;
+        border-radius: 16px;
+    }
+    
+    .modal-body {
+        padding: 24px 20px;
+    }
+    
+    .submission-section {
+        padding: 24px;
+    }
+    
+    .certificate {
+        padding: 40px 24px;
+        border-width: 4px;
+    }
+}
+
+/* Smooth scroll for hash links */
+html {
+    scroll-behavior: smooth;
+}
+

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Mini Project - KLEV</title>
+<style>
+/* Complete UI - Self-contained, matches Learnify */
+:root {
+    --primary-color: #7c3aed;
+    --primary-dark: #6d28d9;
+    --secondary-color: #64748b;
+    --background-color: #f8fafc;
+    --card-background: #ffffff;
+    --border-color: #e5e7eb;
+    --text-color: #0f172a;
+    --heading-color: #020617;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background: var(--background-color);
+}
+
+/* Header */
+.main-header {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--heading-color);
+    text-decoration: none;
+}
+
+.logo span { color: var(--primary-color); }
+
+.nav-links { display: flex; gap: 2rem; }
+
+.nav-links a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: 0.25s;
+}
+
+.nav-links a:hover {
+    background: rgba(124,58,237,0.1);
+    color: var(--primary-color);
+}
+
+/* Main */
+.course-main { padding: 100px 0 60px; }
+
+.course-header {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, #f3e8ff, #e0e7ff);
+    border-radius: 24px;
+    margin-bottom: 4rem;
+}
+
+.course-header h1 {
+    font-size: 3rem;
+    color: var(--heading-color);
+    margin-bottom: 1rem;
+}
+
+.course-header p { color: var(--secondary-color); font-size: 1.2rem; }
+
+/* Projects */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    background: var(--card-background);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.project-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 60px rgba(124,58,237,0.2);
+}
+
+.project-image {
+    height: 220px;
+    overflow: hidden;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-image img { transform: scale(1.08); }
+
+.project-content {
+    padding: 2rem;
+}
+
+.project-content h3 {
+    font-size: 1.5rem;
+    color: var(--heading-color);
+    margin-bottom: 0.8rem;
+}
+
+.project-content p {
+    color: var(--secondary-color);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+}
+
+.project-meta {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.project-meta span {
+    background: rgba(124,58,237,0.1);
+    color: var(--primary-color);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.project-start-btn {
+    width: 100%;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.project-start-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(124,58,237,0.4);
+}
+
+/* Modal */
+.project-modal { display: none; position: fixed; inset: 0; z-index: 10000; }
+
+.project-modal.active { display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); animation: fadeIn 0.3s; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal-content {
+    background: white;
+    border-radius: 24px;
+    max-width: 95vw;
+    max-height: 90vh;
+    width: 900px;
+    overflow-y: auto;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-header h3 { font-size: 1.8rem; color: var(--heading-color); }
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--secondary-color);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover { background: rgba(239,68,68,0.1); color: #ef4444; }
+
+.modal-body { padding: 2rem; }
+
+.project-overview h4 {
+    color: var(--primary-color);
+    margin: 2rem 0 1rem;
+    font-size: 1.3rem;
+}
+
+.project-overview ul {
+    list-style: none;
+    padding: 0;
+}
+
+.project-overview li {
+    padding: 1rem 0 1rem 2.5rem;
+    position: relative;
+    color: #4b5563;
+}
+
+.project-overview li::before {
+    content: '✨';
+    position: absolute;
+    left: 0;
+    top: 1rem;
+}
+
+.steps-container .step-item {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.step-header {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.step-number {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.step-content h5 { color: var(--heading-color); margin-bottom: 0.5rem; }
+
+.code-snippet {
+    background: #1e1b4b;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    color: #e2e8f0;
+    font-family: monospace;
+    font-size: 0.9rem;
+    overflow-x: auto;
+    position: relative;
+}
+
+.code-snippet::before {
+    content: 'Code';
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    color: #a5b4fc;
+    font-size: 0.8rem;
+}
+
+.submission-section {
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    border: 1px solid rgba(124,58,237,0.1);
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin: 3rem 0;
+}
+
+.form-group { margin-bottom: 2rem; }
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+    color: var(--heading-color);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
+    outline: none;
+}
+
+.form-group small { color: var(--secondary-color); font-size: 0.9rem; display: block; margin-top: 0.5rem; }
+
+.submit-result {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.submit-success {
+    background: rgba(16,185,129,0.1);
+    border: 1px solid rgba(16,185,129,0.3);
+    color: #10b981;
+}
+
+.submit-error {
+    background: rgba(239,68,68,0.1);
+    border: 1px solid rgba(239,68,68,0.3);
+    color: #ef4444;
+}
+
+.certificate-section {
+    margin-top: 4rem;
+    padding: 3rem 0;
+}
+
+.certificate-preview {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.certificate {
+    background: linear-gradient(135deg, white, #f8fafc);
+    border: 10px solid transparent;
+    border-image: linear-gradient(45deg, #1e40af, #065f46, gold, #1e40af) 20;
+    border-radius: 24px;
+    padding: 4rem 3rem;
+    max-width: 700px;
+    margin: 0 auto;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.certificate::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 3px, rgba(124,58,237,0.02) 3px, rgba(124,58,237,0.02) 6px);
+}
+
+.certificate > * { position: relative; z-index: 1; }
+
+.logo-ke { 
+    font-size: 3.5rem; 
+    font-weight: 900; 
+    background: linear-gradient(135deg, #1e40af, #065f46); 
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+}
+
+.student-name {
+    font-family: 'Dancing Script', cursive !important;
+    font-size: 3rem;
+    color: #1e40af !important;
+    margin: 2rem 0;
+}
+
+.signature-name {
+    font-family: 'Great Vibes', cursive !important;
+    font-size: 2rem;
+    color: #1e40af;
+}
+
+.certificate-actions {
+    text-align: center;
+}
+
+.certificate-actions input {
+    width: 100%;
+    max-width: 400px;
+    padding: 1rem 1.5rem;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.project-locked {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.project-locked::before {
+    content: '🔒 Submit project to unlock';
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    background: #ef4444;
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .projects-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .modal-content { margin: 1rem; width: calc(100vw - 2rem); }
+    .certificate { padding: 2rem 1.5rem; border-width: 6px; }
+    .course-header h1 { font-size: 2rem; }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.project-card { animation: fadeInUp 0.6s ease forwards; }
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+.loading { animation: spin 1s linear infinite; }
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-flex">
+            <div class="logo">
+                <a href="../index.html">KLEV<span>.</span></a>
+            </div>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../webdevcourse.html">← Back to Course</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="course-main">
+        <div class="container">
+            <div class="course-header">
+                <h1>🚀 Frontend Mini Projects</h1>
+                <p>Build real-world projects and earn certificates. Choose one project to complete!</p>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card" data-project="ecommerce">
+                    <div class="project-image">
+                        <img src="../images/webmini.png" alt="E-commerce">
+                    </div>
+                    <div class="project-content">
+                        <h3>E-commerce Product Page</h3>
+                        <p>Modern product page with gallery, pricing variants, cart.</p>
+                        <div class="project-meta">
+                            <span>⏱ 4 Hours</span>
+                            <span>📦 Intermediate</span>
+                        </div>
+                        <button class="btn btn-primary project-start-btn">Start E-commerce</button>
+                    </div>
+                </div>
+
+                <div class="project-card" data-project="todo">
+                    <div class="project-image">
+                        <img src="../images/webmini.png" alt="To-Do">
+                    </div>
+                    <div class="project-content">
+                        <h3>To-Do List Manager</h3>
+                        <p>Full CRUD task manager with filters and persistence.</p>
+                        <div class="project-meta">
+                            <span>⏱ 3 Hours</span>
+                            <span>⚡ Intermediate</span>
+                        </div>
+                        <button class="btn btn-primary project-start-btn">Start To-Do</button>
+                    </div>
+                </div>
+
+                <div class="project-card" data-project="weather">
+                    <div class="project-image">
+                        <img src="../images/webmini.png" alt="Weather">
+                    </div>
+                    <div class="project-content">
+                        <h3>Weather Dashboard</h3>
+                        <p>Real-time weather with search, forecast, favorites.</p>
+                        <div class="project-meta">
+                            <span>⏱ 5 Hours</span>
+                            <span>🌤️ Advanced</span>
+                        </div>
+                        <button class="btn btn-primary project-start-btn">Start Weather App</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Modal -->
+            <div id="project-modal" class="project-modal">
+                <div class="modal-overlay" onclick="closeProjectModal()">
+                    <div class="modal-content" onclick="event.stopPropagation()">
+                        <div class="modal-header">
+                            <h3 id="modal-title"></h3>
+                            <button class="modal-close" onclick="closeProjectModal()">&times;</button>
+                        </div>
+                        
+                        <div class="modal-body">
+                            <div class="project-overview">
+                                <h4>📋 Overview</h4>
+                                <p id="modal-overview"></p>
+                                <h4>✨ Features</h4>
+                                <ul id="modal-features"></ul>
+                                <h4>🎯 Skills</h4>
+                                <ul id="modal-skills"></ul>
+                            </div>
+
+                            <h4>📖 Step-by-Step Guide</h4>
+                            <div class="steps-container" id="modal-steps"></div>
+
+                            <!-- Submission -->
+                            <div class="submission-section">
+                                <h4>📤 Submit Project</h4>
+                                <form id="project-submit-form">
+                                    <div class="form-group">
+                                        <label>GitHub Link (optional)</label>
+                                        <input type="url" id="github-link" placeholder="https://github.com/...">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>File Upload (optional)</label>
+                                        <input type="file" id="project-file" accept=".zip,.html,.css,.js" multiple>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary project-submit-btn">Submit & Get Certificate</button>
+                                </form>
+                                <div id="submit-result"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificate Section -->
+            <section id="certificate" class="certificate-section project-locked">
+                <div class="module-card">
+                    <h2>🎓 Your Certificate</h2>
+                    <div class="certificate-preview">
+                        <div class="certificate">
+                            <div class="logo-ke">KLEV</div>
+                            <h3>CERTIFICATE</h3>
+                            <p>This certifies that the learner has successfully completed the project-based assessment in Responsive Web Design.</p>
+                            <h4 class="student-name" id="student-name">Your Name</h4>
+                            <p>They have demonstrated practical skills in building responsive and interactive web interfaces.</p>
+                            <p>ID: <span id="cert-id">MINI-XXXX</span> | Date: <span id="cert-date"></span></p>
+                            <div class="signature">
+                                <p class="signature-name">Kavana B Raj</p>
+                                <p>CEO, KLEV</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="certificate-actions">
+                        <input type="text" id="name-input" placeholder="Enter your full name">
+                        <button class="btn btn-primary" onclick="generateProjectCertificate()">Download PDF Certificate</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="../js/responsiveweb.js"></script>
+    <script>
+        // Mini project specific logic (loads from parent JS)
+        document.addEventListener('DOMContentLoaded', () => {
+            checkProjectSubmission();
+        });
+    </script>
+</body>
+</html>

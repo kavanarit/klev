@@ -1,0 +1,30 @@
+/* Arrays & Strings course styles (KLEV) */
+.course-page{display:flex;gap:24px;padding:32px 0}
+.sidebar{width:280px;background:#fff;border-radius:8px;padding:20px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+.sidebar h2{margin:0 0 12px}
+.progress-bar{height:12px;background:#eee;border-radius:999px;overflow:hidden;margin:8px 0}
+.progress-bar > div{height:100%;background:linear-gradient(90deg,#f6c244,#f09a3e)}
+.module-list{list-style:none;padding:0;margin:12px 0}
+.module-list li{padding:8px 6px;border-radius:6px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.module-list li.locked{opacity:0.6}
+.content-area{flex:1}
+.card{background:#fff;padding:18px;border-radius:8px;margin-bottom:18px;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+.hidden{display:none}
+.course-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.module-card{border:1px solid #eee;padding:14px;border-radius:8px;margin-bottom:12px}
+.module-content{display:grid;grid-template-columns:1fr 220px;gap:12px}
+.code-sample{background:#0e1117;color:#c9d1d9;padding:12px;border-radius:6px;font-family:monospace}
+.output{background:#f8f9fb;padding:8px;border-radius:6px;margin-top:8px}
+.editor-wrapper{height:320px;border-radius:6px;overflow:hidden}
+.CodeMirror{height:100%}
+.editor-actions{display:flex;gap:10px;align-items:center;margin-top:8px}
+.btn{background:#eee;padding:8px 12px;border-radius:6px;border:none;cursor:pointer}
+.btn-primary{background:#2b6cb0;color:#fff;padding:8px 12px;border-radius:6px;border:none}
+.certificate{width:820px;height:580px;background:#fff;padding:36px;display:flex;align-items:center;justify-content:center}
+.cert-border{border:12px solid linear-gradient(45deg,#f6c244,#f09a3e);padding:10px}
+.cert-inner{text-align:center}
+.cert-name{font-size:28px;margin:22px 0;font-weight:700}
+.cert-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:36px}
+.signature{font-family:'Sacramento', cursive;font-size:20px}
+
+@media (max-width:900px){.course-page{flex-direction:column}.sidebar{width:100%}}

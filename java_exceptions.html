@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Exception Handling Course - KLEV</title>
+    <link rel="stylesheet" href="javabasics.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-flex">
+                <div class="logo">
+                    <a href="index.html"><span>KLEV</span> - Java Exception Handling</a>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="#modules">Modules</a>
+                    <a href="#progress">Progress</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="btn-reset" onclick="clearProgress()" title="Reset Progress"><i class="fas fa-redo"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="course-main">
+        <div class="container">
+            <div class="course-header">
+                <h1>Java Exception Handling Course</h1>
+                <p class="course-description">Master exception handling with try-catch, throw/throws, custom exceptions, and best practices.</p>
+                <div class="progress-container" id="progress">
+                    <div class="progress-label">
+                        <span>Course Progress</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-layout">
+                <aside class="sidebar">
+                    <h3><i class="fas fa-book-open"></i> Course Modules</h3>
+                    <ul class="module-list">
+                        <li><a href="#module1" class="module-link" data-module="1">
+                            <span class="module-icon"><i class="fas fa-play"></i></span>
+                            <span>Module 1: Introduction to Exceptions</span>
+                        </a></li>
+                        <li><a href="#module2" class="module-link locked" data-module="2">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 2: Using Try-Catch Blocks</span>
+                        </a></li>
+                        <li><a href="#module3" class="module-link locked" data-module="3">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 3: Throw, Throws & Finally</span>
+                        </a></li>
+                        <li><a href="#module4" class="module-link locked" data-module="4">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 4: Custom Exceptions</span>
+                        </a></li>
+                        <li><a href="#module5" class="module-link locked" data-module="5">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 5: Exception Handling Best Practices</span>
+                        </a></li>
+                        <li><a href="#final-quiz" class="module-link locked" data-module="final">
+                            <span class="module-icon"><i class="fas fa-code"></i></span>
+                            <span>Coding Session</span>
+                        </a></li>
+                    </ul>
+                </aside>
+
+                <div class="content-area" id="modules">
+                    <!-- MODULE 1 -->
+                    <section id="module1" class="module-section">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">01</span>
+                                <h2>Introduction to Exceptions</h2>
+                            </div>
+
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Understand exceptions, checked vs unchecked exceptions, and how Java enforces handling/declaring checked exceptions.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(1)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module1" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 1 Quiz</h3>
+                                <form id="quiz-form-1">
+                                    <div class="question">
+                                        <p>1. Which is a checked exception?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> NullPointerException</label>
+                                        <label><input type="radio" name="q1" value="correct"> IOException</label>
+                                        <label><input type="radio" name="q1" value="wrong"> ArithmeticException</label>
+                                        <label><input type="radio" name="q1" value="wrong"> ArrayIndexOutOfBoundsException</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Checked exceptions must be</p>
+                                        <label><input type="radio" name="q2" value="correct"> Handled or declared</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Ignored</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Runtime only</label>
+                                        <label><input type="radio" name="q2" value="wrong"> None</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What does finally block do?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> Handles errors</label>
+                                        <label><input type="radio" name="q3" value="correct"> Executes always</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Only on success</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Only on exceptions</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Which keyword throws an exception?</p>
+                                        <label><input type="radio" name="q4" value="correct"> throw</label>
+                                        <label><input type="radio" name="q4" value="wrong"> throws</label>
+                                        <label><input type="radio" name="q4" value="wrong"> try</label>
+                                        <label><input type="radio" name="q4" value="wrong"> catch</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Which is unchecked?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> IOException</label>
+                                        <label><input type="radio" name="q5" value="wrong"> FileNotFoundException</label>
+                                        <label><input type="radio" name="q5" value="correct"> NullPointerException</label>
+                                        <label><input type="radio" name="q5" value="wrong"> SQLException</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(1)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-1" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 2 -->
+                    <section id="module2" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">02</span>
+                                <h2>Using Try-Catch Blocks</h2>
+                            </div>
+
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn how try blocks pair with catch blocks, how multiple catches are ordered, and how try-with-resources auto-closes resources.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(2)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module2" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 2 Quiz</h3>
+                                <form id="quiz-form-2">
+                                    <div class="question">
+                                        <p>1. Can multiple catch blocks be used?</p>
+                                        <label><input type="radio" name="q1" value="correct"> Yes</label>
+                                        <label><input type="radio" name="q1" value="wrong"> No</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Only one</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Depends</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Catch handles which?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Only errors</label>
+                                        <label><input type="radio" name="q2" value="correct"> Exceptions</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Both errors and exceptions</label>
+                                        <label><input type="radio" name="q2" value="wrong"> None</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. Order of catches?</p>
+                                        <label><input type="radio" name="q3" value="correct"> Specific to general</label>
+                                        <label><input type="radio" name="q3" value="wrong"> General to specific</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Any order</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Alphabetical</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Which catches all exceptions?</p>
+                                        <label><input type="radio" name="q4" value="correct"> catch(Exception e)</label>
+                                        <label><input type="radio" name="q4" value="wrong"> catch(Throwable t)</label>
+                                        <label><input type="radio" name="q4" value="wrong"> catch(Object o)</label>
+                                        <label><input type="radio" name="q4" value="wrong"> catchAll()</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. try-with-resources used for?</p>
+                                        <label><input type="radio" name="q5" value="correct"> Auto-close resources</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Manual close</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Logging</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Sorting</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(2)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-2" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 3 -->
+                    <section id="module3" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">03</span>
+                                <h2>Throw, Throws & Finally</h2>
+                            </div>
+
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Distinguish throw vs throws, and how finally always runs for cleanup.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(3)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module3" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 3 Quiz</h3>
+                                <form id="quiz-form-3">
+                                    <div class="question">
+                                        <p>1. Keyword to declare exception on method?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> throw</label>
+                                        <label><input type="radio" name="q1" value="correct"> throws</label>
+                                        <label><input type="radio" name="q1" value="wrong"> throwsClause</label>
+                                        <label><input type="radio" name="q1" value="wrong"> thrown</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. throw vs throws?</p>
+                                        <label><input type="radio" name="q2" value="correct"> throw raises, throws declares</label>
+                                        <label><input type="radio" name="q2" value="wrong"> throws raises</label>
+                                        <label><input type="radio" name="q2" value="wrong"> throw declares</label>
+                                        <label><input type="radio" name="q2" value="wrong"> same</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. finally executes when?</p>
+                                        <label><input type="radio" name="q3" value="correct"> Always</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Only on exception</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Only on return</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Never</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Can finally suppress exception?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> Yes</label>
+                                        <label><input type="radio" name="q4" value="wrong"> No</label>
+                                        <label><input type="radio" name="q4" value="correct"> Sometimes</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Only in Java 8</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Use of throws in main?</p>
+                                        <label><input type="radio" name="q5" value="correct"> Yes possible</label>
+                                        <label><input type="radio" name="q5" value="wrong"> No never</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Only for runtime</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Only for checked</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(3)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-3" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 4 -->
+                    <section id="module4" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">04</span>
+                                <h2>Custom Exceptions</h2>
+                            </div>
+
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Create custom exceptions that clearly represent domain errors, and use good message conventions.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(4)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module4" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 4 Quiz</h3>
+                                <form id="quiz-form-4">
+                                    <div class="question">
+                                        <p>1. Custom exception extends which?</p>
+                                        <label><input type="radio" name="q1" value="correct"> Exception or RuntimeException</label>
+                                        <label><input type="radio" name="q1" value="wrong"> String</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Object</label>
+                                        <label><input type="radio" name="q1" value="wrong"> List</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Custom checked exception extends?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> RuntimeException</label>
+                                        <label><input type="radio" name="q2" value="correct"> Exception</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Error</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Throwable</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. When use custom exceptions?</p>
+                                        <label><input type="radio" name="q3" value="correct"> For domain errors</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Never</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Only for logging</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Only for IO</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Custom exception should include?</p>
+                                        <label><input type="radio" name="q4" value="correct"> Constructors and messages</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Only class name</label>
+                                        <label><input type="radio" name="q4" value="wrong"> No methods</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Main method</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Best practice for messages?</p>
+                                        <label><input type="radio" name="q5" value="correct"> Clear descriptive messages</label>
+                                        <label><input type="radio" name="q5" value="wrong"> No messages</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Obfuscated</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Only codes</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(4)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-4" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 5 -->
+                    <section id="module5" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">05</span>
+                                <h2>Exception Handling Best Practices</h2>
+                            </div>
+
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Handle exceptions thoughtfully, log context, and avoid using exceptions for control flow.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(5)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module5" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 5 Quiz</h3>
+                                <form id="quiz-form-5">
+                                    <div class="question">
+                                        <p>1. Best practice for exception handling?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> Catch all and ignore</label>
+                                        <label><input type="radio" name="q1" value="correct"> Handle and log appropriately</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Never catch</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Only print stacktrace</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Logging is important to?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Hide errors</label>
+                                        <label><input type="radio" name="q2" value="correct"> Record context</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Remove exceptions</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Avoid coding</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. Avoid using exceptions for?</p>
+                                        <label><input type="radio" name="q3" value="correct"> Control flow</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Errors only</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Logging</label>
+                                        <label><input type="radio" name="q3" value="wrong"> IO</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Which improves maintainability?</p>
+                                        <label><input type="radio" name="q4" value="correct"> Specific exceptions</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Catching Throwable</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Empty catches</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Swallowing exceptions</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Always cleanup resources using?</p>
+                                        <label><input type="radio" name="q5" value="correct"> finally or try-with-resources</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Only finally</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Only try</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Only catch</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(5)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-5" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- FINAL CODING SESSION -->
+                    <section id="final-quiz" class="module-section locked">
+                        <div class="module-card coding-session-card">
+                            <div class="module-header">
+                                <span class="module-number"><i class="fas fa-code"></i></span>
+                                <h2>Coding Session</h2>
+                            </div>
+
+                            <div class="coding-intro">
+                                <div class="coding-badge">
+                                    <i class="fas fa-rocket"></i>
+                                    <span>Unlock Your Certificate!</span>
+                                </div>
+                                <p>Write Java code that demonstrates exception handling: try-catch and throw (or custom exception).</p>
+                            </div>
+
+                            <h3><i class="fas fa-clipboard-list"></i> Coding Requirements</h3>
+                            <p>Write Java code that includes all the required elements:</p>
+                            <ul class="requirements-list">
+                                <li><i class="fas fa-check"></i> Define a class using <code>class</code></li>
+                                <li><i class="fas fa-check"></i> Include <code>public static void main</code> method</li>
+                                <li><i class="fas fa-check"></i> Declare at least one variable</li>
+                                <li><i class="fas fa-check"></i> Use a <code>try</code> + <code>catch</code> block</li>
+                                <li><i class="fas fa-check"></i> Use <code>throw</code> (or a custom exception type)</li>
+                                <li><i class="fas fa-check"></i> Use <code>System.out.println()</code> for output</li>
+                                <li><i class="fas fa-check"></i> Define a method besides main</li>
+                            </ul>
+
+                            <div class="coding-quiz">
+                                <div class="editor-header">
+                                    <div class="editor-tabs">
+                                        <span class="editor-tab active"><i class="fab fa-java"></i> Solution.java</span>
+                                    </div>
+                                    <div class="editor-status" id="code-status">
+                                        <i class="fas fa-circle"></i> Ready
+                                    </div>
+                                </div>
+
+                                <textarea id="codeInput" rows="18" placeholder="Write your Java code here...">public class MyProgram {
+    public static void main(String[] args) {
+        System.out.println("Exception Handling");
+        helper();
+    }
+
+    static void helper() {
+        try {
+            int x = Integer.parseInt("abc");
+        } catch (Exception e) {
+            System.out.println("Handled: " + e.getMessage());
+            throw new RuntimeException("Custom throw");
+        }
+    }
+}</textarea>
+
+                                <div class="coding-actions">
+                                    <button class="btn btn-primary submit-coding-quiz" onclick="validateCode()">
+                                        <i class="fas fa-play"></i> Validate Code
+                                    </button>
+                                </div>
+
+                                <div id="coding-result" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CERTIFICATE SECTION -->
+                    <section id="certificate" class="module-section locked">
+                        <div class="module-card">
+                            <div class="celebration-header">
+                                <div class="celebration-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <h2>Congratulations!</h2>
+                                <p>You have successfully completed the Java Exception Handling Program!</p>
+                            </div>
+
+                            <div class="certificate-section">
+                                <div class="certificate-preview">
+                                    <div class="certificate premium-certificate">
+                                        <div class="cert-watermark">KE</div>
+                                        <div class="cert-border-outer">
+                                            <div class="cert-border-middle">
+                                                <div class="cert-border-gold">
+                                                    <div class="cert-corner-top-left"></div>
+                                                    <div class="cert-corner-top-right"></div>
+                                                    <div class="cert-corner-bottom-left"></div>
+                                                    <div class="cert-corner-bottom-right"></div>
+                                                    <div class="cert-content">
+                                                        <div class="cert-logo">
+                                                            <div class="ke-logo">
+                                                                <span class="ke-text">KE</span>
+                                                            </div>
+                                                            <h2 class="company-name">KLEV</h2>
+                                                            <p class="cert-tagline">Smart Learning. No Noise.</p>
+                                                        </div>
+
+                                                        <div class="cert-title">
+                                                            <h3>Certificate of Completion</h3>
+                                                            <div class="title-line"></div>
+                                                        </div>
+
+                                                        <div class="cert-golden-badge">
+                                                            <div class="badge-outer">
+                                                                <div class="badge-inner">
+                                                                    <i class="fas fa-star"></i>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="cert-body">
+                                                            <p class="cert-text">This is to certify that</p>
+                                                            <h4 id="student-name" class="student-name">Student Name</h4>
+                                                            <p class="cert-text">has successfully completed the course</p>
+                                                            <h5 class="course-name">Java Exception Handling Program</h5>
+                                                            <p class="completion-line">Demonstrated strong knowledge of Java exception handling and best practices.</p>
+                                                        </div>
+
+                                                        <div class="cert-footer">
+                                                            <div class="cert-id">
+                                                                <span>Certificate ID: </span>
+                                                                <span id="cert-id">KLEV-XXXXXXXX</span>
+                                                            </div>
+
+                                                            <div class="cert-signature-date">
+                                                                <div class="signature-block">
+                                                                    <p class="signature-label">CEO Signature</p>
+                                                                    <p class="ceo-name">Kavana B Raj</p>
+                                                                    <p class="signature-title">Founder & CEO</p>
+                                                                </div>
+                                                                <div class="date-block">
+                                                                    <p class="date-label">Completion Date</p>
+                                                                    <p id="cert-date" class="completion-date">DD Month YYYY</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="certificate-actions">
+                                    <div class="name-input-container">
+                                        <i class="fas fa-user"></i>
+                                        <input type="text" id="name-input" placeholder="Enter your name for certificate" class="name-input">
+                                    </div>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary btn-download" id="download-cert-btn" onclick="generateCertificate()" disabled>
+                                            <i class="fas fa-download"></i> Download Certificate (PDF)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 KLEV. All rights reserved.</p>
+            <p>KLEV — Smart learning. No noise.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="js/exceptions.js"></script>
+</body>
+</html>
+

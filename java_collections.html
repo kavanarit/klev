@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Collections Course - KLEV</title>
+    <link rel="stylesheet" href="javabasics.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-flex">
+                <div class="logo">
+                    <a href="index.html"><span>KLEV</span> - Java Collections</a>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="#modules">Modules</a>
+                    <a href="#progress">Progress</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="btn-reset" onclick="clearProgress()" title="Reset Progress"><i class="fas fa-redo"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="course-main">
+        <div class="container">
+            <div class="course-header">
+                <h1>Java Collections Course</h1>
+                <p class="course-description">Master core Java Collections Framework concepts with quizzes and a final coding session.</p>
+                <div class="progress-container" id="progress">
+                    <div class="progress-label">
+                        <span>Course Progress</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-layout">
+                <aside class="sidebar">
+                    <h3><i class="fas fa-book-open"></i> Course Modules</h3>
+                    <ul class="module-list">
+                        <li><a href="#module1" class="module-link active" data-module="1">
+                            <span class="module-icon"><i class="fas fa-play"></i></span>
+                            <span>Module 1: Collections Overview</span>
+                        </a></li>
+                        <li><a href="#module2" class="module-link locked" data-module="2">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 2: List & ArrayList</span>
+                        </a></li>
+                        <li><a href="#module3" class="module-link locked" data-module="3">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 3: Set & HashSet</span>
+                        </a></li>
+                        <li><a href="#module4" class="module-link locked" data-module="4">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 4: Map & HashMap</span>
+                        </a></li>
+                        <li><a href="#module5" class="module-link locked" data-module="5">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 5: Iteration & Best Practices</span>
+                        </a></li>
+                        <li><a href="#final-quiz" class="module-link locked" data-module="final">
+                            <span class="module-icon"><i class="fas fa-code"></i></span>
+                            <span>Coding Session</span>
+                        </a></li>
+                    </ul>
+                </aside>
+
+                <div class="content-area" id="modules">
+                    <section id="module1" class="module-section">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">01</span>
+                                <h2>Collections Overview</h2>
+                            </div>
+
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Understand what collections are, common interfaces (List/Set/Map), and basic usage patterns.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(1)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module1" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 1 Quiz</h3>
+                                <form id="quiz-form-1">
+                                    <div class="question">
+                                        <p>1. Which interface is at the root of the collection hierarchy?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> List</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Map</label>
+                                        <label><input type="radio" name="q1" value="correct"> Collection</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Iterator</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Which collection allows duplicate elements?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Set</label>
+                                        <label><input type="radio" name="q2" value="correct"> List</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Map</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Queue</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. Which interface represents key-value pairs?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> List</label>
+                                        <label><input type="radio" name="q3" value="correct"> Map</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Set</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Deque</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Iterator is primarily used for?</p>
+                                        <label><input type="radio" name="q4" value="correct"> Iteration through elements</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Threading</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Sorting</label>
+                                        <label><input type="radio" name="q4" value="wrong"> I/O</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Which is not a collection type?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> ArrayList</label>
+                                        <label><input type="radio" name="q5" value="wrong"> HashMap</label>
+                                        <label><input type="radio" name="q5" value="wrong"> HashSet</label>
+                                        <label><input type="radio" name="q5" value="correct"> int[]</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(1)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-1" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="module2" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">02</span>
+                                <h2>List & ArrayList</h2>
+                            </div>
+
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn how ArrayList stores dynamic arrays, supports indexing, and how to add/remove elements.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(2)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module2" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 2 Quiz</h3>
+                                <form id="quiz-form-2">
+                                    <div class="question">
+                                        <p>1. Which class implements List with a dynamic array?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> LinkedList</label>
+                                        <label><input type="radio" name="q1" value="correct"> ArrayList</label>
+                                        <label><input type="radio" name="q1" value="wrong"> HashSet</label>
+                                        <label><input type="radio" name="q1" value="wrong"> TreeMap</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Which method adds an element at an index?</p>
+                                        <label><input type="radio" name="q2" value="correct"> add(index, elem)</label>
+                                        <label><input type="radio" name="q2" value="wrong"> put(index, elem)</label>
+                                        <label><input type="radio" name="q2" value="wrong"> insert(index, elem)</label>
+                                        <label><input type="radio" name="q2" value="wrong"> set(index, elem)</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. Best way to iterate ArrayList?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> for loop only</label>
+                                        <label><input type="radio" name="q3" value="correct"> for-each</label>
+                                        <label><input type="radio" name="q3" value="wrong"> recursion</label>
+                                        <label><input type="radio" name="q3" value="wrong"> while(true)</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. ArrayList supports sorting with?</p>
+                                        <label><input type="radio" name="q4" value="correct"> Collections.sort(list)</label>
+                                        <label><input type="radio" name="q4" value="wrong"> list.sort()</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Hash.sort(list)</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Map.sort(list)</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. When capacity is exceeded, ArrayList typically?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> shrinks</label>
+                                        <label><input type="radio" name="q5" value="wrong"> throws an error</label>
+                                        <label><input type="radio" name="q5" value="correct"> grows</label>
+                                        <label><input type="radio" name="q5" value="wrong"> stays fixed</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(2)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-2" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="module3" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">03</span>
+                                <h2>Set & HashSet</h2>
+                            </div>
+
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn how sets enforce uniqueness and how HashSet provides fast membership checks.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(3)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module3" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 3 Quiz</h3>
+                                <form id="quiz-form-3">
+                                    <div class="question">
+                                        <p>1. HashSet is mainly used to prevent?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> Nulls</label>
+                                        <label><input type="radio" name="q1" value="correct"> Duplicates</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Ordering</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Sorting</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. HashSet offers predictable order?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Always yes</label>
+                                        <label><input type="radio" name="q2" value="correct"> No (unless specific set)</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Only when size is small</label>
+                                        <label><input type="radio" name="q2" value="wrong"> It depends on JVM</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. Best for membership checks?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> List</label>
+                                        <label><input type="radio" name="q3" value="correct"> Set</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Map</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Queue</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. HashSet is backed by?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> Tree</label>
+                                        <label><input type="radio" name="q4" value="correct"> Hashing</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Linked structure</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Sorting array</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. HashSet allows null elements?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> Never</label>
+                                        <label><input type="radio" name="q5" value="correct"> Yes (at most one)</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Exactly two</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Depends on size</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(3)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-3" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="module4" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">04</span>
+                                <h2>Map & HashMap</h2>
+                            </div>
+
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn key-value storage with HashMap, retrieving values, and iterating entries.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(4)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module4" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 4 Quiz</h3>
+                                <form id="quiz-form-4">
+                                    <div class="question">
+                                        <p>1. HashMap stores data as?</p>
+                                        <label><input type="radio" name="q1" value="correct"> Key-Value pairs</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Values only</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Keys only</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Indexed list</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Method to check key exists?</p>
+                                        <label><input type="radio" name="q2" value="correct"> containsKey(key)</label>
+                                        <label><input type="radio" name="q2" value="wrong"> contains(value)</label>
+                                        <label><input type="radio" name="q2" value="wrong"> hasValue(key)</label>
+                                        <label><input type="radio" name="q2" value="wrong"> exists(key)</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. Which method returns entries?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> values()</label>
+                                        <label><input type="radio" name="q3" value="correct"> entrySet()</label>
+                                        <label><input type="radio" name="q3" value="wrong"> keySet()</label>
+                                        <label><input type="radio" name="q3" value="wrong"> all()</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Expected complexity of get(key) in HashMap?</p>
+                                        <label><input type="radio" name="q4" value="correct"> O(1)</label>
+                                        <label><input type="radio" name="q4" value="wrong"> O(log n)</label>
+                                        <label><input type="radio" name="q4" value="wrong"> O(n)</label>
+                                        <label><input type="radio" name="q4" value="wrong"> O(n^2)</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Which is not a Map implementation?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> HashMap</label>
+                                        <label><input type="radio" name="q5" value="wrong"> TreeMap</label>
+                                        <label><input type="radio" name="q5" value="wrong"> LinkedHashMap</label>
+                                        <label><input type="radio" name="q5" value="correct"> ArrayList</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(4)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-4" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="module5" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">05</span>
+                                <h2>Iteration & Best Practices</h2>
+                            </div>
+
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Practice choosing right collections and combining operations efficiently.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(5)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module5" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 5 Quiz</h3>
+                                <form id="quiz-form-5">
+                                    <div class="question">
+                                        <p>1. Best way to remove duplicates from a list?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> ArrayList only</label>
+                                        <label><input type="radio" name="q1" value="correct"> HashSet</label>
+                                        <label><input type="radio" name="q1" value="wrong"> HashMap only</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Queue only</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Frequency counting typically uses?</p>
+                                        <label><input type="radio" name="q2" value="correct"> HashMap</label>
+                                        <label><input type="radio" name="q2" value="wrong"> ArrayList</label>
+                                        <label><input type="radio" name="q2" value="wrong"> HashSet</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Stack</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. Anagram check can be done efficiently with?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> ArrayList only</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Queue only</label>
+                                        <label><input type="radio" name="q3" value="correct"> HashMap or counts</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Random</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Which improves performance?</p>
+                                        <label><input type="radio" name="q4" value="correct"> Choosing the right collection</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Using arrays only</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Avoiding collections</label>
+                                        <label><input type="radio" name="q4" value="wrong"> None</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Combining List + Map is commonly used for?</p>
+                                        <label><input type="radio" name="q5" value="correct"> Records / entities storage</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Threading</label>
+                                        <label><input type="radio" name="q5" value="wrong"> File I/O</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Networking</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(5)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-5" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="final-quiz" class="module-section locked">
+                        <div class="module-card coding-session-card">
+                            <div class="module-header">
+                                <span class="module-number"><i class="fas fa-code"></i></span>
+                                <h2>Coding Session</h2>
+                            </div>
+
+                            <div class="coding-intro">
+                                <div class="coding-badge">
+                                    <i class="fas fa-rocket"></i>
+                                    <span>Unlock Your Certificate!</span>
+                                </div>
+                                <p>Write Java code demonstrating Collections usage (class + main + prints + at least one method).</p>
+                            </div>
+
+                            <h3><i class="fas fa-clipboard-list"></i> Coding Requirements</h3>
+                            <ul class="requirements-list">
+                                <li><i class="fas fa-check"></i> Define a class using <code>class</code></li>
+                                <li><i class="fas fa-check"></i> Include <code>public static void main</code></li>
+                                <li><i class="fas fa-check"></i> Use a variable</li>
+                                <li><i class="fas fa-check"></i> Use an <code>if</code> or loop</li>
+                                <li><i class="fas fa-check"></i> Print using <code>System.out.println()</code></li>
+                                <li><i class="fas fa-check"></i> Define another method besides main</li>
+                            </ul>
+
+                            <div class="coding-quiz">
+                                <div class="editor-header">
+                                    <div class="editor-tabs">
+                                        <span class="editor-tab active"><i class="fab fa-java"></i> Solution.java</span>
+                                    </div>
+                                    <div class="editor-status" id="code-status">
+                                        <i class="fas fa-circle"></i> Ready
+                                    </div>
+                                </div>
+
+                                <textarea id="codeInput" rows="18"
+placeholder="Write your Java code here...\n\nExample:\npublic class MyProgram {\n    public static void main(String[] args) {\n        int number = 10;\n        if (number > 0) {\n            System.out.println(number + \" is positive\");\n        }\n        printMessage();\n    }\n\n    public static void printMessage() {\n        System.out.println(\"Hello from method!\");\n    }\n}" ></textarea>
+
+                                <div class="coding-actions">
+                                    <button class="btn btn-primary submit-coding-quiz" onclick="validateCode()">
+                                        <i class="fas fa-play"></i> Validate Code
+                                    </button>
+                                </div>
+                                <div id="coding-result" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="certificate" class="module-section locked">
+                        <div class="module-card">
+                            <div class="celebration-header">
+                                <div class="celebration-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <h2>Congratulations!</h2>
+                                <p>You have successfully completed the Java Collections Program!</p>
+                            </div>
+
+                            <div class="certificate-section">
+                                <div class="certificate-preview">
+                                    <div class="certificate premium-certificate">
+                                        <div class="cert-watermark">KE</div>
+                                        <div class="cert-border-outer">
+                                            <div class="cert-border-middle">
+                                                <div class="cert-border-gold">
+                                                    <div class="cert-corner-top-left"></div>
+                                                    <div class="cert-corner-top-right"></div>
+                                                    <div class="cert-corner-bottom-left"></div>
+                                                    <div class="cert-corner-bottom-right"></div>
+                                                    <div class="cert-content">
+                                                        <div class="cert-logo">
+                                                            <div class="ke-logo"><span class="ke-text">KE</span></div>
+                                                            <h2 class="company-name">KLEV</h2>
+                                                            <p class="cert-tagline">Smart Learning. No Noise.</p>
+                                                        </div>
+
+                                                        <div class="cert-title">
+                                                            <h3>Certificate of Completion</h3>
+                                                            <div class="title-line"></div>
+                                                        </div>
+
+                                                        <div class="cert-golden-badge">
+                                                            <div class="badge-outer"><div class="badge-inner"><i class="fas fa-star"></i></div></div>
+                                                        </div>
+
+                                                        <div class="cert-body">
+                                                            <p class="cert-text">This is to certify that</p>
+                                                            <h4 id="student-name" class="student-name">Student Name</h4>
+                                                            <p class="cert-text">has successfully completed the course</p>
+                                                            <h5 class="course-name">Java Collections Program</h5>
+                                                            <p class="completion-line">Demonstrated strong foundational knowledge in Java collections and data handling.</p>
+                                                            <p class="completion-line">Successfully completed all required modules and coding assessments.</p>
+                                                        </div>
+
+                                                        <div class="cert-footer">
+                                                            <div class="cert-id">
+                                                                <span>Certificate ID: </span>
+                                                                <span id="cert-id">KLEV-XXXXXXXX</span>
+                                                            </div>
+                                                            <div class="cert-signature-date">
+                                                                <div class="signature-block">
+                                                                    <p class="signature-label">CEO Signature</p>
+                                                                    <p class="ceo-name">Kavana B Raj</p>
+                                                                    <p class="signature-title">Founder & CEO</p>
+                                                                </div>
+                                                                <div class="date-block">
+                                                                    <p class="date-label">Completion Date</p>
+                                                                    <p id="cert-date" class="completion-date">DD Month YYYY</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="certificate-actions">
+                                    <div class="name-input-container">
+                                        <i class="fas fa-user"></i>
+                                        <input type="text" id="name-input" placeholder="Enter your name for certificate" class="name-input">
+                                    </div>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary btn-download" id="download-cert-btn" onclick="generateCertificate()" disabled>
+                                            <i class="fas fa-download"></i> Download Certificate (PDF)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 KLEV. All rights reserved.</p>
+            <p>KLEV — Smart learning. No noise.</p>
+        </div>
+    </footer>
+
+    <script src="js/collections.js"></script>
+</body>
+</html>
+

@@ -386,7 +386,7 @@ function submitQuiz(moduleNum) {
         
         // Update module icons
         updateModuleIcons();
- further quiz attempts
+ //further quiz attempts
         
         // Disable        const submitBtn = form.querySelector('button[type="button"]');
         if (submitBtn) {

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KLEV — Arrays & Strings</title>
+
+    <link rel="stylesheet" href="javaconditionsloops.css">
+    <link rel="stylesheet" href="css/arrays.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
+
+    <style>
+        /* Minimal compatibility: keep editor textarea from collapsing */
+        #codeInput { width: 100%; min-height: 240px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    </style>
+</head>
+<body>
+<header class="main-header">
+    <div class="container">
+        <div class="header-flex">
+            <div class="logo">
+                <a href="index.html"><span>KLEV</span> - Arrays & Strings</a>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="javacourse.html">Courses</a>
+                <a href="#modules">Modules</a>
+                <a href="#progress">Progress</a>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-reset" onclick="clearProgress()" title="Reset Progress"><i class="fas fa-redo"></i></button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="course-main">
+    <div class="container">
+        <div class="course-header">
+            <h1>Arrays & Strings</h1>
+            <p class="course-description">Master programming fundamentals: arrays, strings, traversal, and built-in methods.</p>
+
+            <div class="progress-container" id="progress">
+                <div class="progress-label">
+                    <span>Course Progress</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="course-layout">
+            <aside class="sidebar">
+                <h3><i class="fas fa-book-open"></i> Course Modules</h3>
+                <ul class="module-list">
+                    <li><a href="#module1" class="module-link active" data-module="1">
+                        <span class="module-icon"><i class="fas fa-play"></i></span>
+                        <span>Module 1: Array Fundamentals & Traversal</span>
+                    </a></li>
+                    <li><a href="#module2" class="module-link locked" data-module="2">
+                        <span class="module-icon"><i class="fas fa-lock"></i></span>
+                        <span>Module 2: String Basics & Built-in Methods</span>
+                    </a></li>
+                    <li><a href="#module3" class="module-link locked" data-module="3">
+                        <span class="module-icon"><i class="fas fa-lock"></i></span>
+                        <span>Module 3: Two-Pointer & Sliding Window</span>
+                    </a></li>
+                    <li><a href="#module4" class="module-link locked" data-module="4">
+                        <span class="module-icon"><i class="fas fa-lock"></i></span>
+                        <span>Module 4: Searching, Sorting & Pattern Matching</span>
+                    </a></li>
+                    <li><a href="#module5" class="module-link locked" data-module="5">
+                        <span class="module-icon"><i class="fas fa-lock"></i></span>
+                        <span>Module 5: Intermediate Problem Solving</span>
+                    </a></li>
+                    <li><a href="#final-quiz" class="module-link locked" data-module="final">
+                        <span class="module-icon"><i class="fas fa-code"></i></span>
+                        <span>Coding Session</span>
+                    </a></li>
+                </ul>
+            </aside>
+
+            <div class="content-area" id="modules">
+                <!-- MODULE 1 -->
+                <section id="module1" class="module-section">
+                    <div class="module-card">
+                        <div class="module-header">
+                            <span class="module-number">01</span>
+                            <h2>Array Fundamentals & Traversal</h2>
+                        </div>
+
+                        <h3><i class="fas fa-star"></i> Module Overview</h3>
+                        <p>Learn arrays, indexing, traversal, and basic operations like sum and search.</p>
+
+                        <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                        <ul>
+                            <li>What is an Array?</li>
+                            <li>Indexing & bounds</li>
+                            <li>Traversal patterns</li>
+                            <li>Common tasks: sum, max, contains</li>
+                            <li>Built-in helpers (conceptually)</li>
+                        </ul>
+
+                        <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(1)">
+                            <i class="fas fa-question-circle"></i> Start Quiz
+                        </button>
+
+                        <div id="quiz-module1" class="quiz-section">
+                            <h3><i class="fas fa-clipboard-check"></i> Module 1 Quiz</h3>
+                            <form id="quiz-form-1">
+                                <div class="question">
+                                    <p>1. Arrays store values in what structure?</p>
+                                    <label><input type="radio" name="q1" value="wrong"> random containers</label>
+                                    <label><input type="radio" name="q1" value="correct"> contiguous indices</label>
+                                    <label><input type="radio" name="q1" value="wrong"> only strings</label>
+                                    <label><input type="radio" name="q1" value="wrong"> none</label>
+                                </div>
+                                <div class="question">
+                                    <p>2. Indexing in JavaScript arrays starts at…</p>
+                                    <label><input type="radio" name="q2" value="wrong"> 1</label>
+                                    <label><input type="radio" name="q2" value="correct"> 0</label>
+                                    <label><input type="radio" name="q2" value="wrong"> -1</label>
+                                    <label><input type="radio" name="q2" value="wrong"> depends</label>
+                                </div>
+                                <div class="question">
+                                    <p>3. Traversal means…</p>
+                                    <label><input type="radio" name="q3" value="wrong"> deleting elements</label>
+                                    <label><input type="radio" name="q3" value="correct"> visiting elements one by one</label>
+                                    <label><input type="radio" name="q3" value="wrong"> sorting only</label>
+                                    <label><input type="radio" name="q3" value="wrong"> converting types</label>
+                                </div>
+                                <div class="question">
+                                    <p>4. To get total sum, you typically use…</p>
+                                    <label><input type="radio" name="q4" value="wrong"> recursion only</label>
+                                    <label><input type="radio" name="q4" value="correct"> a loop + accumulator</label>
+                                    <label><input type="radio" name="q4" value="wrong"> a single statement</label>
+                                    <label><input type="radio" name="q4" value="wrong"> nothing</label>
+                                </div>
+                                <div class="question">
+                                    <p>5. The length of an array in JS is…</p>
+                                    <label><input type="radio" name="q5" value="wrong"> size()</label>
+                                    <label><input type="radio" name="q5" value="correct"> arr.length</label>
+                                    <label><input type="radio" name="q5" value="wrong"> count</label>
+                                    <label><input type="radio" name="q5" value="wrong"> len()</label>
+                                </div>
+
+                                <button type="button" class="btn btn-primary" onclick="submitQuiz(1)">
+                                    <i class="fas fa-check"></i> Submit Quiz
+                                </button>
+                            </form>
+                            <div id="quiz-result-1" class="quiz-result"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 2 -->
+                <section id="module2" class="module-section locked">
+                    <div class="module-card">
+                        <div class="module-header">
+                            <span class="module-number">02</span>
+                            <h2>String Basics & Built-in Methods</h2>
+                        </div>
+
+                        <h3><i class="fas fa-star"></i> Module Overview</h3>
+                        <p>Learn string properties, indexing, and key built-in methods like split, join, includes, and slice conceptually.</p>
+
+                        <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(2)">
+                            <i class="fas fa-question-circle"></i> Start Quiz
+                        </button>
+
+                        <div id="quiz-module2" class="quiz-section">
+                            <h3><i class="fas fa-clipboard-check"></i> Module 2 Quiz</h3>
+                            <form id="quiz-form-2">
+                                <div class="question">
+                                    <p>1. A string is primarily…</p>
+                                    <label><input type="radio" name="q1" value="wrong"> an array of numbers only</label>
+                                    <label><input type="radio" name="q1" value="correct"> a sequence of characters</label>
+                                    <label><input type="radio" name="q1" value="wrong"> a loop</label>
+                                    <label><input type="radio" name="q1" value="wrong"> a variable</label>
+                                </div>
+                                <div class="question">
+                                    <p>2. Which is used to split a string into parts?</p>
+                                    <label><input type="radio" name="q2" value="correct"> str.split('separator')</label>
+                                    <label><input type="radio" name="q2" value="wrong"> str.join('separator')</label>
+                                    <label><input type="radio" name="q2" value="wrong"> str.sum()</label>
+                                    <label><input type="radio" name="q2" value="wrong"> str.concat()</label>
+                                </div>
+                                <div class="question">
+                                    <p>3. includes() is typically used to…</p>
+                                    <label><input type="radio" name="q3" value="wrong"> sort characters</label>
+                                    <label><input type="radio" name="q3" value="correct"> check presence of a substring</label>
+                                    <label><input type="radio" name="q3" value="wrong"> reverse strings</label>
+                                    <label><input type="radio" name="q3" value="wrong"> add numbers</label>
+                                </div>
+                                <div class="question">
+                                    <p>4. slice() is used to…</p>
+                                    <label><input type="radio" name="q4" value="wrong"> sum elements</label>
+                                    <label><input type="radio" name="q4" value="correct"> take a section of a string</label>
+                                    <label><input type="radio" name="q4" value="wrong"> change type</label>
+                                    <label><input type="radio" name="q4" value="wrong"> delete all content</label>
+                                </div>
+                                <div class="question">
+                                    <p>5. Strings are accessed using…</p>
+                                    <label><input type="radio" name="q5" value="correct"> indexes like str[0]</label>
+                                    <label><input type="radio" name="q5" value="wrong"> only length</label>
+                                    <label><input type="radio" name="q5" value="wrong"> only split</label>
+                                    <label><input type="radio" name="q5" value="wrong"> never</label>
+                                </div>
+
+                                <button type="button" class="btn btn-primary" onclick="submitQuiz(2)">
+                                    <i class="fas fa-check"></i> Submit Quiz
+                                </button>
+                            </form>
+                            <div id="quiz-result-2" class="quiz-result"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 3 -->
+                <section id="module3" class="module-section locked">
+                    <div class="module-card">
+                        <div class="module-header">
+                            <span class="module-number">03</span>
+                            <h2>Two-Pointer & Sliding Window</h2>
+                        </div>
+
+                        <h3><i class="fas fa-star"></i> Module Overview</h3>
+                        <p>Use efficient pointer techniques and windows to solve array/string problems in fewer steps.</p>
+
+                        <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(3)">
+                            <i class="fas fa-question-circle"></i> Start Quiz
+                        </button>
+
+                        <div id="quiz-module3" class="quiz-section">
+                            <h3><i class="fas fa-clipboard-check"></i> Module 3 Quiz</h3>
+                            <form id="quiz-form-3">
+                                <div class="question">
+                                    <p>1. Two-pointer technique uses…</p>
+                                    <label><input type="radio" name="q1" value="wrong"> nested loops only</label>
+                                    <label><input type="radio" name="q1" value="correct"> pointers moving through a structure</label>
+                                    <label><input type="radio" name="q1" value="wrong"> recursion only</label>
+                                    <label><input type="radio" name="q1" value="wrong"> database queries</label>
+                                </div>
+                                <div class="question">
+                                    <p>2. Sliding window typically helps with…</p>
+                                    <label><input type="radio" name="q2" value="wrong"> changing data types</label>
+                                    <label><input type="radio" name="q2" value="correct"> subarray/string ranges</label>
+                                    <label><input type="radio" name="q2" value="wrong"> file IO</label>
+                                    <label><input type="radio" name="q2" value="wrong"> UI rendering</label>
+                                </div>
+                                <div class="question">
+                                    <p>3. The goal of these techniques is often…</p>
+                                    <label><input type="radio" name="q3" value="wrong"> slow down</label>
+                                    <label><input type="radio" name="q3" value="correct"> reduce time complexity</label>
+                                    <label><input type="radio" name="q3" value="wrong"> increase memory</label>
+                                    <label><input type="radio" name="q3" value="wrong"> remove loops</label>
+                                </div>
+                                <div class="question">
+                                    <p>4. Pointers move based on…</p>
+                                    <label><input type="radio" name="q4" value="correct"> comparisons/conditions</label>
+                                    <label><input type="radio" name="q4" value="wrong"> random values</label>
+                                    <label><input type="radio" name="q4" value="wrong"> user clicks</label>
+                                    <label><input type="radio" name="q4" value="wrong"> network requests</label>
+                                </div>
+                                <div class="question">
+                                    <p>5. Window size can be…</p>
+                                    <label><input type="radio" name="q5" value="correct"> adjusted while scanning</label>
+                                    <label><input type="radio" name="q5" value="wrong"> fixed forever only</label>
+                                    <label><input type="radio" name="q5" value="wrong"> always zero</label>
+                                    <label><input type="radio" name="q5" value="wrong"> random</label>
+                                </div>
+
+                                <button type="button" class="btn btn-primary" onclick="submitQuiz(3)">
+                                    <i class="fas fa-check"></i> Submit Quiz
+                                </button>
+                            </form>
+                            <div id="quiz-result-3" class="quiz-result"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 4 -->
+                <section id="module4" class="module-section locked">
+                    <div class="module-card">
+                        <div class="module-header">
+                            <span class="module-number">04</span>
+                            <h2>Searching, Sorting & Pattern Matching</h2>
+                        </div>
+
+                        <h3><i class="fas fa-star"></i> Module Overview</h3>
+                        <p>Learn efficient ways to find elements and patterns, and understand why sorting matters.</p>
+
+                        <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(4)">
+                            <i class="fas fa-question-circle"></i> Start Quiz
+                        </button>
+
+                        <div id="quiz-module4" class="quiz-section">
+                            <h3><i class="fas fa-clipboard-check"></i> Module 4 Quiz</h3>
+                            <form id="quiz-form-4">
+                                <div class="question">
+                                    <p>1. Binary search works on…</p>
+                                    <label><input type="radio" name="q1" value="wrong"> unsorted arrays</label>
+                                    <label><input type="radio" name="q1" value="correct"> sorted arrays</label>
+                                    <label><input type="radio" name="q1" value="wrong"> linked lists only</label>
+                                    <label><input type="radio" name="q1" value="wrong"> maps only</label>
+                                </div>
+                                <div class="question">
+                                    <p>2. Searching finds…</p>
+                                    <label><input type="radio" name="q2" value="wrong"> maximum always</label>
+                                    <label><input type="radio" name="q2" value="correct"> elements/patterns</label>
+                                    <label><input type="radio" name="q2" value="wrong"> file changes</label>
+                                    <label><input type="radio" name="q2" value="wrong"> UI layouts</label>
+                                </div>
+                                <div class="question">
+                                    <p>3. Sorting typically helps…</p>
+                                    <label><input type="radio" name="q3" value="wrong"> only random access never</label>
+                                    <label><input type="radio" name="q3" value="correct"> enable faster searches</label>
+                                    <label><input type="radio" name="q3" value="wrong"> break indexing</label>
+                                    <label><input type="radio" name="q3" value="wrong"> remove duplicates automatically</label>
+                                </div>
+                                <div class="question">
+                                    <p>4. Pattern matching compares…</p>
+                                    <label><input type="radio" name="q4" value="correct"> sequences/characters</label>
+                                    <label><input type="radio" name="q4" value="wrong"> memory addresses</label>
+                                    <label><input type="radio" name="q4" value="wrong"> only lengths</label>
+                                    <label><input type="radio" name="q4" value="wrong"> only UI events</label>
+                                </div>
+                                <div class="question">
+                                    <p>5. Linear search scans…</p>
+                                    <label><input type="radio" name="q5" value="wrong"> from middle only</label>
+                                    <label><input type="radio" name="q5" value="correct"> sequentially from start</label>
+                                    <label><input type="radio" name="q5" value="wrong"> backwards always only</label>
+                                    <label><input type="radio" name="q5" value="wrong"> never scans</label>
+                                </div>
+
+                                <button type="button" class="btn btn-primary" onclick="submitQuiz(4)">
+                                    <i class="fas fa-check"></i> Submit Quiz
+                                </button>
+                            </form>
+                            <div id="quiz-result-4" class="quiz-result"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 5 -->
+                <section id="module5" class="module-section locked">
+                    <div class="module-card">
+                        <div class="module-header">
+                            <span class="module-number">05</span>
+                            <h2>Intermediate Problem Solving</h2>
+                        </div>
+
+                        <h3><i class="fas fa-star"></i> Module Overview</h3>
+                        <p>Combine array and string techniques to solve realistic problems.</p>
+
+                        <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(5)">
+                            <i class="fas fa-question-circle"></i> Start Quiz
+                        </button>
+
+                        <div id="quiz-module5" class="quiz-section">
+                            <h3><i class="fas fa-clipboard-check"></i> Module 5 Quiz</h3>
+                            <form id="quiz-form-5">
+                                <div class="question">
+                                    <p>1. Good problem solving starts with…</p>
+                                    <label><input type="radio" name="q1" value="wrong"> ignoring constraints</label>
+                                    <label><input type="radio" name="q1" value="correct"> understanding constraints and goals</label>
+                                    <label><input type="radio" name="q1" value="wrong"> skipping examples</label>
+                                    <label><input type="radio" name="q1" value="wrong"> only guessing</label>
+                                </div>
+                                <div class="question">
+                                    <p>2. Choose the technique that matches…</p>
+                                    <label><input type="radio" name="q2" value="wrong"> random choice always</label>
+                                    <label><input type="radio" name="q2" value="correct"> the problem pattern</label>
+                                    <label><input type="radio" name="q2" value="wrong"> UI style</label>
+                                    <label><input type="radio" name="q2" value="wrong"> network</label>
+                                </div>
+                                <div class="question">
+                                    <p>3. A sliding window is useful when…</p>
+                                    <label><input type="radio" name="q3" value="correct"> you need efficient range checks</label>
+                                    <label><input type="radio" name="q3" value="wrong"> you only need UI rendering</label>
+                                    <label><input type="radio" name="q3" value="wrong"> you want infinite loops</label>
+                                    <label><input type="radio" name="q3" value="wrong"> you avoid comparisons</label>
+                                </div>
+                                <div class="question">
+                                    <p>4. Two pointers help especially in…</p>
+                                    <label><input type="radio" name="q4" value="wrong"> random tasks</label>
+                                    <label><input type="radio" name="q4" value="correct"> sorted/ordered scans and matching</label>
+                                    <label><input type="radio" name="q4" value="wrong"> deleting arrays</label>
+                                    <label><input type="radio" name="q4" value="wrong"> file loading</label>
+                                </div>
+                                <div class="question">
+                                    <p>5. Complexity often improves by…</p>
+                                    <label><input type="radio" name="q5" value="correct"> avoiding unnecessary nested loops</label>
+                                    <label><input type="radio" name="q5" value="wrong"> adding more loops</label>
+                                    <label><input type="radio" name="q5" value="wrong"> ignoring constraints</label>
+                                    <label><input type="radio" name="q5" value="wrong"> removing if checks</label>
+                                </div>
+
+                                <button type="button" class="btn btn-primary" onclick="submitQuiz(5)">
+                                    <i class="fas fa-check"></i> Submit Quiz
+                                </button>
+                            </form>
+                            <div id="quiz-result-5" class="quiz-result"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FINAL CODING SESSION -->
+                <section id="final-quiz" class="module-section locked">
+                    <div class="module-card coding-session-card">
+                        <div class="module-header">
+                            <span class="module-number"><i class="fas fa-code"></i></span>
+                            <h2>Coding Session</h2>
+                        </div>
+
+                        <div class="coding-intro">
+                            <div class="coding-badge">
+                                <i class="fas fa-rocket"></i>
+                                <span>Unlock Your Certificate!</span>
+                            </div>
+                            <p>Write JavaScript that demonstrates arrays/strings, uses an if statement and a loop.</p>
+                        </div>
+
+                        <div class="coding-quiz">
+                            <div class="editor-header">
+                                <div class="editor-tabs">
+                                    <span class="editor-tab active"><i class="fas fa-code"></i> arrays_strings_solution.js</span>
+                                </div>
+                                <div class="editor-status" id="code-status">
+                                    <i class="fas fa-circle"></i> Ready
+                                </div>
+                            </div>
+
+                            <textarea id="codeInput" rows="18" placeholder="Write your JavaScript solution here...
+
+Example:
+function best(arr){
+  let best = arr[0];
+  for(let i=1;i<arr.length;i++){
+    if(arr[i] > best){
+      best = arr[i];
+    }
+  }
+  return best;
+}
+console.log(best([3,5,8]));"> 
+                            </textarea>
+
+                            <div class="coding-actions">
+                                <button class="btn btn-primary submit-coding-quiz" onclick="validateCode()">
+                                    <i class="fas fa-play"></i> Validate Code
+                                </button>
+                            </div>
+
+                            <div id="coding-result" class="quiz-result"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CERTIFICATE SECTION -->
+                <section id="certificate" class="module-section locked">
+                    <div class="module-card">
+                        <div class="celebration-header">
+                            <div class="celebration-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <h2>Congratulations!</h2>
+                            <p>You have successfully completed the Arrays & Strings course!</p>
+                        </div>
+
+                        <div class="certificate-section">
+                            <div class="certificate-preview">
+                                <div class="certificate premium-certificate">
+                                    <div class="cert-watermark">KE</div>
+                                    <div class="cert-border-outer">
+                                        <div class="cert-border-middle">
+                                            <div class="cert-border-gold">
+                                                <div class="cert-content">
+                                                    <div class="cert-logo">
+                                                        <div class="ke-logo"><span class="ke-text">KE</span></div>
+                                                        <h2 class="company-name">KLEV</h2>
+                                                        <p class="cert-tagline">Smart Learning. No Noise.</p>
+                                                    </div>
+
+                                                    <div class="cert-title">
+                                                        <h3>Certificate of Completion</h3>
+                                                        <div class="title-line"></div>
+                                                    </div>
+
+                                                    <div class="cert-body">
+                                                        <p class="cert-text">This is to certify that</p>
+                                                        <h4 id="student-name" class="student-name">Student Name</h4>
+                                                        <p class="cert-text">has successfully completed the course</p>
+                                                        <h5 class="course-name">Arrays & Strings Program</h5>
+                                                    </div>
+
+                                                    <div class="cert-footer">
+                                                        <div class="cert-id">
+                                                            <span>Certificate ID: </span>
+                                                            <span id="cert-id">KLEV-XXXXXXXX</span>
+                                                        </div>
+                                                        <div class="cert-signature-date">
+                                                            <div class="signature-block">
+                                                                <p class="signature-label">CEO Signature</p>
+                                                                <p class="ceo-name">Kavana B Raj</p>
+                                                                <p class="signature-title">Founder & CEO</p>
+                                                            </div>
+                                                            <div class="date-block">
+                                                                <p class="date-label">Completion Date</p>
+                                                                <p id="cert-date" class="completion-date">DD Month YYYY</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="certificate-actions">
+                                <div class="name-input-container">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="name-input" placeholder="Enter your name for certificate" class="name-input">
+                                </div>
+
+                                <div class="action-buttons">
+                                    <button class="btn btn-primary btn-download" id="download-cert-btn" onclick="generateCertificate()" disabled>
+                                        <i class="fas fa-download"></i> Download Certificate (PDF)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 KLEV. All rights reserved.</p>
+        <p>KLEV — Smart learning. No noise.</p>
+    </div>
+</footer>
+
+<script>
+    window.copyCode = window.copyCode || function(){};
+</script>
+<script src="js/arrays_strings.js"></script>
+</body>
+</html>
+

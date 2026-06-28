@@ -90,7 +90,8 @@
     <section class="join-section">
         <div class="container">
             <h2>Join KLEV Today</h2>
-            <p>Start your learning journey with KLEV and unlock your potential. Get access to expert-led courses, earn certificates, and build skills for your future career.</p>
+            <p>Start your learning journey with KLEV and unlock your potential.
+                 Get access to expert-led courses, earn certificates, and build skills for your future career.</p>
             <div class="join-buttons">
                 <a href="register.php" class="btn btn-large">Get Started Free</a>
                 <a href="#courses" class="btn btn-outline">Explore Courses</a>
@@ -126,10 +127,12 @@
             <h2>About KLEV</h2>
             <div class="about-content">
                 <div class="about-text">
-                    <p>KLEV is a leading online learning platform dedicated to providing high-quality education to students worldwide. Our mission is to make learning accessible, engaging, and effective for everyone.</p>
-                    <p>Founded with a vision to empower learners, KLEV offers a wide range of courses in programming, web development, data science, and more. We believe that education should be free from distractions and focused on what truly matters - gaining real skills for the future.</p>
-                    <p>Our team consists of experienced educators and industry professionals who are passionate about sharing their knowledge. Whether you're a beginner or looking to advance your career, KLEV has something for everyone.</p>
-                </div>
+                    <p>KLEV is an online learning platform created to make technical education simple, accessible, and engaging for students and aspiring developers. The platform focuses on providing well-structured learning resources in programming, web development, data structures, databases, and other computer science topics.</p>
+
+        <p>This project was designed and developed by a Computer Science Engineering student from Hassan, Karnataka, with the goal of helping learners access quality educational content in one place. KLEV reflects a passion for technology, learning, and creating practical solutions for students.</p>
+
+        <p>As a student-led initiative, KLEV continues to grow with new courses, improved features, and an enhanced learning experience. The vision is to build a platform where anyone can learn at their own pace and develop skills for academics, placements, and future careers.</p>
+    </div>
                 <div class="about-right">
                     <div class="about-image">
                         <img src="images/logo.png" alt="KLEV Logo">
@@ -177,19 +180,47 @@
             </div>
             <div class="contact-form">
                 <h3>Send us a Message</h3>
-                <form>
-                    <input type="text" placeholder="Your Name" class="form-input">
-                    <input type="email" placeholder="Your Email" class="form-input">
-                    <textarea placeholder="Your Message" rows="5" class="form-input"></textarea>
-                    <button type="submit" class="btn">Send Message</button>
-                </form>
+                <p id="success-message" style="display:none;color:green;font-weight:bold;">
+                    ✅ Thank you! Your message has been sent successfully.
+                </p>
+
+
+<form action="https://formsubmit.co/askfriend1231@gmail.com" method="POST">
+
+    <input type="text" name="name" placeholder="Your Name" class="form-input" required>
+
+    <input type="email" name="email" placeholder="Your Email" class="form-input" required>
+
+    <textarea name="message" placeholder="Your Message" rows="5" class="form-input" required></textarea>
+
+    <button type="submit" class="btn">Send Message</button>
+
+    <input type="hidden" name="_captcha" value="false">
+
+    <input type="hidden" name="_next" value="https://yourwebsite.com/thankyou.html">
+
+</form>
             </div>
+        </div>
+    </section>
+
+    <section class="developer-note" id="developer">
+        
+
+        <div class="container">
+            <h2>Developer</h2>
+            <p>
+                KLEV was independently designed and developed by a Computer Science Engineering student
+                from Hassan, Karnataka, India. This project showcases a passion for web development,
+                education, and creating accessible learning resources for students.
+            </p>
         </div>
     </section>
 
     <footer>
         <div class="container">
             <div class="footer-content">
+
                 <div class="footer-section">
                     <h4>KLEV</h4>
                     <p>Smart learning. No noise.</p>
@@ -219,5 +250,18 @@
     </footer>
 
     <script src="js/script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.querySelector(".contact-form form");
+            const successMessage = document.getElementById("success-message");
+
+            if (form && successMessage) {
+                form.addEventListener("submit", function () {
+                    successMessage.style.display = "block";
+                });
+            }
+        });
+    </script>
 </body>
 </html>
+

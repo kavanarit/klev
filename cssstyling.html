@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CSS Styling Course - KLEV</title>
     <link rel="stylesheet" href="css/cssstyling.css">
+    <link rel="stylesheet" href="css/responsiveweb.css">
     <!-- jsPDF Library for Certificate Generation -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Great+Vibes&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Header -->
@@ -15,12 +16,14 @@
         <div class="container">
             <div class="header-flex">
                 <div class="logo">
-                    <a href="index.html"><span>KLEV</span> - CSS Styling</a>
+                    <a href="index.html"><span>KLEV</span> Studio</a>
                 </div>
                 <nav class="nav-links">
                     <a href="index.html">Home</a>
+                    <a href="webdevcourse.html">Courses</a>
                     <a href="#modules">Modules</a>
                     <a href="#progress">Progress</a>
+                    <a href="#final-quiz" class="nav-cta">Build Project</a>
                 </nav>
             </div>
         </div>
@@ -31,26 +34,56 @@
         <div class="container">
             <!-- Course Header -->
             <div class="course-header">
-                <h1>CSS Styling Course</h1>
-                <p class="course-description">Master the art of styling web pages with CSS - from basic selectors to responsive layouts.</p>
-                
-                <!-- Progress Bar -->
-                <div class="progress-container" id="progress">
-                    <div class="progress-label">
-                        <span>Course Progress</span>
-                        <span id="progress-percent">0%</span>
+                <div class="hero-copy">
+                    <span class="eyebrow">Design Track</span>
+                    <h1>CSS Styling Course</h1>
+                    <p class="course-description">Master the art of styling web pages with CSS, from basic selectors to visual systems, layout techniques, and responsive design.</p>
+                    <div class="hero-actions">
+                        <a href="#modules" class="btn btn-primary">Start Learning</a>
+                        <a href="#final-quiz" class="btn btn-secondary">Jump to Coding Session</a>
                     </div>
-                    <div class="progress-bar">
-                        <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+                <div class="hero-panel">
+                    <div class="hero-panel-header">
+                        <span class="panel-label">Course Snapshot</span>
+                        <span class="panel-status">Live Progress</span>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-card">
+                            <strong>5</strong>
+                            <span>Core Modules</span>
+                        </div>
+                        <div class="stat-card">
+                            <strong>1</strong>
+                            <span>Final Build</span>
+                        </div>
+                        <div class="stat-card">
+                            <strong>PDF</strong>
+                            <span>Certificate Ready</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-container" id="progress">
+                        <div class="progress-label">
+                            <span>Course Progress</span>
+                            <span id="progress-percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- Sidebar Layout -->
-            <div class="course-layout">
+            <div class="course-layout" id="modules">
                 <!-- Sidebar -->
                 <aside class="sidebar">
-                    <h3>Course Modules</h3>
+                    <div class="sidebar-header">
+                        <h3>Course Modules</h3>
+                        <p>Work through each styling concept to unlock the final build challenge.</p>
+                    </div>
                     <ul class="module-list">
                         <li><a href="#module1" class="module-link active" data-module="1">Module 1: CSS Syntax & Selectors</a></li>
                         <li><a href="#module2" class="module-link locked" data-module="2">Module 2: Colors & Text</a></li>
@@ -59,6 +92,10 @@
                         <li><a href="#module5" class="module-link locked" data-module="5">Module 5: Responsive Design</a></li>
                         <li><a href="#final-quiz" class="module-link locked" data-module="final">Final Coding Quiz</a></li>
                     </ul>
+                    <div class="sidebar-note">
+                        <span class="note-dot"></span>
+                        Pass the coding session to unlock your certificate.
+                    </div>
                 </aside>
 
                 <!-- Content Area -->
@@ -66,6 +103,7 @@
                     <!-- Module 1: CSS Syntax & Selectors -->
                     <section id="module1" class="module-section">
                         <div class="module-card">
+                            <div class="module-kicker">Foundations</div>
                             <h2>Module 1: CSS Syntax & Selectors</h2>
                             
                             <h3>Module Overview</h3>
@@ -193,6 +231,7 @@ h1, h2, h3 {
                     <!-- Module 2: Colors, Backgrounds & Text Styling -->
                     <section id="module2" class="module-section locked">
                         <div class="module-card">
+                            <div class="module-kicker">Visual Language</div>
                             <h2>Module 2: Colors, Backgrounds & Text Styling</h2>
                             
                             <h3>Module Overview</h3>
@@ -326,6 +365,7 @@ h1, h2, h3 {
                     <!-- Module 3: The Box Model -->
                     <section id="module3" class="module-section locked">
                         <div class="module-card">
+                            <div class="module-kicker">Spacing & Structure</div>
                             <h2>Module 3: The Box Model</h2>
                             
                             <h3>Module Overview</h3>
@@ -448,6 +488,7 @@ h1, h2, h3 {
                     <!-- Module 4: Layout Techniques -->
                     <section id="module4" class="module-section locked">
                         <div class="module-card">
+                            <div class="module-kicker">Layout Systems</div>
                             <h2>Module 4: Layout Techniques</h2>
                             
                             <h3>Module Overview</h3>
@@ -586,6 +627,7 @@ h1, h2, h3 {
                     <!-- Module 5: Responsive Design & Media Queries -->
                     <section id="module5" class="module-section locked">
                         <div class="module-card">
+                            <div class="module-kicker">Responsive Thinking</div>
                             <h2>Module 5: Responsive Design & Media Queries</h2>
                             
                             <h3>Module Overview</h3>
@@ -726,7 +768,8 @@ h1, h2, h3 {
                     <!-- Final Coding Quiz / Coding Session -->
                     <section id="final-quiz" class="module-section locked">
                         <div class="module-card">
-                            <h2>🚀 Coding Session</h2>
+                            <div class="module-kicker">Build Challenge</div>
+                            <h2>Coding Session</h2>
                             
                             <h3>Module Overview</h3>
                             <p>Welcome to the final Coding Session! This is your opportunity to showcase your CSS skills by writing real code. After passing this session, you'll earn your certificate!</p>
@@ -742,7 +785,8 @@ h1, h2, h3 {
                                 <li>Optionally <code>@media</code> rule for responsiveness</li>
                             </ul>
 
-                            <div class="coding-quiz">
+                            <div class="coding-workspace">
+                                <div class="coding-quiz">
                                 <h3>Write Your CSS Code</h3>
                                 <textarea id="codeInput" rows="15" placeholder="Write your CSS code here...
 
@@ -760,8 +804,9 @@ h1 {
         font-size: 24px;
     }
 }"></textarea>
-                                <button class="btn btn-primary submit-coding-quiz" onclick="validateCode()">Submit Code</button>
-                                <div id="coding-result" class="quiz-result"></div>
+                                    <button class="btn btn-primary submit-coding-quiz" onclick="validateCode()">Submit Code</button>
+                                    <div id="coding-result" class="quiz-result"></div>
+                                </div>
                             </div>
                         </div>
                     </section>
@@ -769,7 +814,8 @@ h1 {
                     <!-- Certificate Section -->
                     <section id="certificate" class="module-section locked">
                         <div class="module-card">
-                            <h2>🎉 Congratulations!</h2>
+                            <div class="module-kicker">Achievement</div>
+                            <h2>Congratulations!</h2>
                             
                             <div class="certificate-section">
                                 <p>You have successfully completed the CSS Styling Program!</p>
@@ -799,7 +845,7 @@ h1 {
 
                                 <div class="certificate-actions">
                                     <input type="text" id="name-input" placeholder="Enter your name for certificate" class="name-input">
-                                    <button class="btn btn-primary" onclick="generateCertificate()">Download Certificate (PDF)</button>
+                                    <button id="download-cert-btn" class="btn btn-primary" onclick="generateCertificate()">Download Certificate (PDF)</button>
                                 </div>
                             </div>
                         </div>

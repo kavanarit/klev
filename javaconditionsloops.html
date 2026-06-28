@@ -1,25 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Conditions & Loops - KLEV</title>
+    <title>Java Basics Course - KLEV</title>
     <link rel="stylesheet" href="javaconditionsloops.css">
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
 </head>
 <body>
     <header class="main-header">
         <div class="container">
             <div class="header-flex">
                 <div class="logo">
-                    <a href="index.html"><span>KLEV</span> - Conditions & Loops</a>
+                    <a href="index.html"><span>KLEV</span> - Java Basics</a>
                 </div>
+
                 <nav class="nav-links">
+
                     <a href="index.html">Home</a>
-                    <a href="javacourse.html">Courses</a>
                     <a href="#modules">Modules</a>
+                    <a href="#progress">Progress</a>
                 </nav>
                 <div class="header-actions">
                     <button class="btn-reset" onclick="clearProgress()" title="Reset Progress"><i class="fas fa-redo"></i></button>
@@ -31,8 +37,11 @@
     <main class="course-main">
         <div class="container">
             <div class="course-header">
-                <h1>Conditions & Loops</h1>
-                <p class="course-description">Master programming fundamentals: conditional statements and loops - applicable to any language.</p>
+                <h1>Java Basics Course</h1>
+                <p class="course-description">Master the fundamentals of Java programming with our comprehensive course.</p>
+
+
+
                 <div class="progress-container" id="progress">
                     <div class="progress-label">
                         <span>Course Progress</span>
@@ -82,257 +91,143 @@
                         <div class="module-card">
                             <div class="module-header">
                                 <span class="module-number">01</span>
-                                <h2>Conditional Statements</h2>
+                                <h2>Java Syntax & Structure</h2>
                             </div>
-                            
+
                             <h3><i class="fas fa-star"></i> Module Overview</h3>
-                            <p>Learn how to make decisions in your programs using conditional statements. These allow your code to execute different actions based on certain conditions.</p>
+                            <p>Learn the fundamentals of Java conditions. Use <code>if</code>, <code>if-else</code>, <code>else if</code>, and <code>switch</code> to make decisions.</p>
 
                             <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
-                            
-                            <h4><i class="fas fa-asterisk"></i> 1.1 The if Statement</h4>
-                            <p>The if statement is the simplest form of decision making. It checks a condition and executes code only if the condition is True.</p>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.1 Structure of an if statement</h4>
+                            <p>The <code>if</code> statement executes a block when the condition evaluates to <code>true</code>.</p>
                             <ul>
-                                <li>The condition must evaluate to True or False</li>
-                                <li>Code inside the if block runs only when condition is True</li>
-                                <li>Remember to use appropriate syntax for your language</li>
-                                <li>Indentation (or braces) is required for the code block</li>
+                                <li>Condition must be boolean</li>
+                                <li>Use braces <code>{ }</code> for clarity</li>
                             </ul>
 
-                            <h4><i class="fas fa-asterisk"></i> 1.2 The if-else Statement</h4>
-                            <p>The if-else statement provides two paths: one when the condition is True, another when it's False.</p>
+                            <h4><i class="fas fa-asterisk"></i> 1.2 if-else</h4>
+                            <p>Choose one block for <code>true</code> and another for <code>false</code>.</p>
                             <ul>
-                                <li>The else block executes when the if condition is False</li>
-                                <li>Only one block will execute, never both</li>
-                                <li>The else clause is optional</li>
-                                <li>Use else to handle all other cases</li>
+                                <li>Only one branch runs</li>
                             </ul>
 
-                            <h4><i class="fas fa-asterisk"></i> 1.3 The if-elif-else Statement</h4>
-                            <p>The elif (or "else if") allows you to check multiple conditions in sequence.</p>
+                            <h4><i class="fas fa-asterisk"></i> 1.3 else if</h4>
+                            <p>Check multiple conditions in order.</p>
                             <ul>
-                                <li>Check conditions from top to bottom</li>
-                                <li>Only the first True condition's block executes</li>
-                                <li>You can use multiple elif statements</li>
-                                <li>else is optional at the end</li>
+                                <li>The first true branch runs</li>
                             </ul>
 
-                            <h4><i class="fas fa-asterisk"></i> 1.4 The switch Statement</h4>
-                            <p>The switch statement provides a way to check a variable against multiple values efficiently.</p>
+                            <h4><i class="fas fa-asterisk"></i> 1.4 switch</h4>
+                            <p><code>switch</code> selects a case based on a value.</p>
                             <ul>
-                                <li>Useful when you have many conditions to check</li>
-                                <li>Each case represents a possible value</li>
-                                <li>Default case handles unmatched values</li>
-                                <li>Break statement prevents falling through cases</li>
+                                <li>Use <code>break</code> to avoid fall-through</li>
+                                <li><code>default</code> handles unmatched cases</li>
                             </ul>
 
                             <h4><i class="fas fa-asterisk"></i> 1.5 Nested Conditions</h4>
-                            <p>You can place one conditional statement inside another to check more specific conditions.</p>
+                            <p>You can place conditions inside conditions to refine logic.</p>
                             <ul>
-                                <li>Each level needs proper indentation</li>
-                                <li>Be careful not to create overly complex nested code</li>
-                                <li>Consider using elif for cleaner code</li>
-                                <li>Test all possible paths through nested conditions</li>
+                                <li>Keep nesting readable</li>
                             </ul>
 
                             <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
                             <div class="code-output-container">
                                 <div class="code-block">
                                     <div class="code-header">
-                                        <span><i class="fas fa-code"></i> Pseudocode</span>
+                                        <span><i class="fab fa-java"></i> Conditions.java</span>
                                         <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
                                     </div>
-<pre><code>// 1.1 if Statement
-age = 18
-IF age >= 18 THEN
-    PRINT "You are an adult"
-END IF
+<pre><code>// Decisions in Java
+public class Conditions {
+    public static void main(String[] args) {
+        int age = 18;
 
-// 1.2 if-else Statement
-number = 5
-IF number MOD 2 = 0 THEN
-    PRINT "Even number"
-ELSE
-    PRINT "Odd number"
-END IF
+        if (age >= 18) {
+            System.out.println("Adult");
+        } else {
+            System.out.println("Minor");
+        }
 
-// 1.3 if-elif-else Statement
-score = 85
-IF score >= 90 THEN
-    PRINT "Grade: A"
-ELSE IF score >= 80 THEN
-    PRINT "Grade: B"
-ELSE IF score >= 70 THEN
-    PRINT "Grade: C"
-ELSE
-    PRINT "Grade: F"
-END IF
+        int day = 2;
+        switch (day) {
+            case 1: System.out.println("Monday"); break;
+            case 2: System.out.println("Tuesday"); break;
+            default: System.out.println("Other");
+        }
 
-// 1.4 switch Statement
-day = 2
-SWITCH day
-    CASE 1: PRINT "Monday"
-    CASE 2: PRINT "Tuesday"
-    CASE 3: PRINT "Wednesday"
-    DEFAULT: PRINT "Other day"
-END SWITCH
-
-// 1.5 Nested Conditions
-age = 25
-has_license = TRUE
-
-IF age >= 18 THEN
-    IF has_license = TRUE THEN
-        PRINT "You can drive!"
-    ELSE
-        PRINT "Get a license first"
-    END IF
-ELSE
-    PRINT "You are too young"
-END IF</code></pre>
+        boolean hasLicense = true;
+        if (age >= 18 && hasLicense) {
+            System.out.println("Can drive!");
+        }
+    }
+}</code></pre>
                                 </div>
                                 <div class="output-block">
                                     <h4><i class="fas fa-play"></i> Output</h4>
                                     <div class="output-box">
-                                        <pre>You are an adult
-Odd number
-Grade: B
+                                        <pre>Adult
 Tuesday
-You can drive!</pre>
+Can drive!</pre>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="code-output-container">
-                                <div class="code-block">
-                                    <div class="code-header">
-                                        <span><i class="fab fa-python"></i> Python</span>
-                                    </div>
-<pre><code># 1.1 if Statement
-age = 18
-if age >= 18:
-    print("You are an adult")
-
-# 1.2 if-else
-number = 5
-if number % 2 == 0:
-    print("Even")
-else:
-    print("Odd")
-
-# 1.3 if-elif-else
-score = 85
-if score >= 90:
-    grade = "A"
-elif score >= 80:
-    grade = "B"
-else:
-    grade = "F"
-
-# 1.5 Nested
-age = 25
-has_license = True
-if age >= 18:
-    if has_license:
-        print("Can drive!")</code></pre>
-                                </div>
-                                <div class="code-block">
-                                    <div class="code-header">
-                                        <span><i class="fab fa-java"></i> Java</span>
-                                    </div>
-<pre><code>// 1.1 if Statement
-int age = 18;
-if (age >= 18) {
-    System.out.println("You are an adult");
-}
-
-// 1.2 if-else
-int number = 5;
-if (number % 2 == 0) {
-    System.out.println("Even");
-} else {
-    System.out.println("Odd");
-}
-
-// 1.3 if-else-if
-int score = 85;
-String grade;
-if (score >= 90) grade = "A";
-else if (score >= 80) grade = "B";
-else grade = "F";
-
-// 1.4 switch
-int day = 2;
-switch(day) {
-    case 1: System.out.println("Monday"); break;
-    case 2: System.out.println("Tuesday"); break;
-    default: System.out.println("Other");
-}
-
-// 1.5 Nested
-int age = 25;
-boolean hasLicense = true;
-if (age >= 18) {
-    if (hasLicense) {
-        System.out.println("Can drive!");
-    }
-}</code></pre>
-                                </div>
-                            </div>
-
-                            <h3><i class="fas fa-list"></i> Keywords / Syntax Explanation</h3>
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Used & Explanation</h3>
                             <ul>
-                                <li><code>if</code> - Starts a conditional block</li>
-                                <li><code>else</code> - Executes when if condition is False</li>
-                                <li><code>elif / else if</code> - Checks another condition</li>
-                                <li><code>switch / case</code> - Multi-way branch based on value</li>
-                                <li><code>indentation/braces</code> - Define code blocks</li>
+                                <li><code>if</code> - execute when condition is true</li>
+                                <li><code>else</code> - execute when condition is false</li>
+                                <li><code>else if</code> - additional checks</li>
+                                <li><code>switch</code> - multi-way selection</li>
+                                <li><code>case</code> - option inside switch</li>
+                                <li><code>break</code> - stop switch fall-through</li>
+                                <li><code>default</code> - fallback case</li>
                             </ul>
 
                             <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
-                            <p>After completing this module, you will understand how to use if, if-else, if-elif-else, and switch statements to make decisions in your programs.</p>
-                        
+                            <p>Use <code>if</code>/<code>else</code>, <code>else if</code>, and <code>switch</code> to control program flow in Java.</p>
+
                             <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(1)">
                                 <i class="fas fa-question-circle"></i> Start Quiz
                             </button>
-                            
+
                             <div id="quiz-module1" class="quiz-section">
                                 <h3><i class="fas fa-clipboard-check"></i> Module 1 Quiz</h3>
                                 <form id="quiz-form-1">
                                     <div class="question">
-                                        <p>1. What keyword is used to start a conditional statement in most languages?</p>
-                                        <label><input type="radio" name="q1" value="wrong"> check</label>
+                                        <p>1. Which keyword starts a conditional statement?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> loop</label>
                                         <label><input type="radio" name="q1" value="correct"> if</label>
+                                        <label><input type="radio" name="q1" value="wrong"> repeat</label>
                                         <label><input type="radio" name="q1" value="wrong"> when</label>
-                                        <label><input type="radio" name="q1" value="wrong"> condition</label>
                                     </div>
                                     <div class="question">
-                                        <p>2. What does the else keyword do?</p>
-                                        <label><input type="radio" name="q2" value="wrong"> Checks another condition</label>
-                                        <label><input type="radio" name="q2" value="correct"> Executes when if condition is False</label>
+                                        <p>2. What does else do?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Runs when if condition is true</label>
+                                        <label><input type="radio" name="q2" value="correct"> Runs when if condition is false</label>
                                         <label><input type="radio" name="q2" value="wrong"> Ends the program</label>
-                                        <label><input type="radio" name="q2" value="wrong"> Repeats the code</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Repeats a loop</label>
                                     </div>
                                     <div class="question">
-                                        <p>3. What is the correct order for if-elif-else?</p>
-                                        <label><input type="radio" name="q3" value="wrong"> if → else → elif</label>
-                                        <label><input type="radio" name="q3" value="correct"> if → elif → else</label>
-                                        <label><input type="radio" name="q3" value="wrong"> elif → if → else</label>
-                                        <label><input type="radio" name="q3" value="wrong"> else → elif → if</label>
+                                        <p>3. Which is the correct order to check multiple conditions?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> else → if</label>
+                                        <label><input type="radio" name="q3" value="correct"> if → else if → else</label>
+                                        <label><input type="radio" name="q3" value="wrong"> else if → else → if</label>
+                                        <label><input type="radio" name="q3" value="wrong"> if → else → else if</label>
                                     </div>
                                     <div class="question">
-                                        <p>4. What is a switch statement used for?</p>
-                                        <label><input type="radio" name="q4" value="wrong"> Looping through code</label>
-                                        <label><input type="radio" name="q4" value="correct"> Checking a variable against multiple values</label>
-                                        <label><input type="radio" name="q4" value="wrong"> Defining functions</label>
-                                        <label><input type="radio" name="q4" value="wrong"> Storing data</label>
+                                        <p>4. What is switch best used for?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> Looping</label>
+                                        <label><input type="radio" name="q4" value="correct"> Choosing between multiple cases</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Declaring variables</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Defining methods</label>
                                     </div>
                                     <div class="question">
-                                        <p>5. What is a nested condition?</p>
-                                        <label><input type="radio" name="q5" value="wrong"> Using multiple elif statements</label>
-                                        <label><input type="radio" name="q5" value="correct"> Putting one if inside another if</label>
-                                        <label><input type="radio" name="q5" value="wrong"> Using else with if</label>
-                                        <label><input type="radio" name="q5" value="wrong"> Checking two conditions at once</label>
+                                        <p>5. In a switch, why use break?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> It restarts the switch</label>
+                                        <label><input type="radio" name="q5" value="correct"> It stops fall-through</label>
+                                        <label><input type="radio" name="q5" value="wrong"> It skips evaluation</label>
+                                        <label><input type="radio" name="q5" value="wrong"> It changes types</label>
                                     </div>
                                     <button type="button" class="btn btn-primary" onclick="submitQuiz(1)">
                                         <i class="fas fa-check"></i> Submit Quiz
@@ -343,228 +238,92 @@ if (age >= 18) {
                         </div>
                     </section>
 
-                    <!-- MODULE 2: Comparison & Logical Operators -->
+                    <!-- MODULE 2 -->
                     <section id="module2" class="module-section locked">
                         <div class="module-card">
                             <div class="module-header">
                                 <span class="module-number">02</span>
-                                <h2>Comparison & Logical Operators</h2>
+                                <h2>Data Types & Variables</h2>
                             </div>
-                            
+
                             <h3><i class="fas fa-star"></i> Module Overview</h3>
-                            <p>Learn how to compare values and combine multiple conditions using comparison and logical operators. These are essential for writing effective conditional statements.</p>
+                            <p>Learn comparison and logical operators to combine conditions in Java.</p>
 
                             <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
-                            
+
                             <h4><i class="fas fa-asterisk"></i> 2.1 Comparison Operators</h4>
-                            <p>Comparison operators compare two values and return True or False.</p>
+                            <p>Compare values and get <code>true</code> or <code>false</code>.</p>
                             <ul>
-                                <li><code>==</code> Equal to</li>
-                                <li><code>!=</code> Not equal to</li>
-                                <li><code>></code> Greater than</li>
-                                <li><code><</code> Less than</li>
-                                <li><code>>=</code> Greater than or equal to</li>
-                                <li><code><=</code> Less than or equal to</li>
+                                <li><code>==</code>, <code>!=</code>, <code>></code>, <code><</code>, <code>>=</code>, <code><=</code></li>
                             </ul>
 
                             <h4><i class="fas fa-asterisk"></i> 2.2 Logical Operators</h4>
-                            <p>Logical operators combine multiple conditions.</p>
+                            <p>Combine conditions with <code>&amp;&amp;</code>, <code>||</code>, and <code>!</code>.</p>
                             <ul>
-                                <li><code>AND</code> - True if both conditions are True</li>
-                                <li><code>OR</code> - True if at least one condition is True</li>
-                                <li><code>NOT</code> - Reverses the boolean value</li>
+                                <li><code>&amp;&amp;</code> - both must be true</li>
+                                <li><code>||</code> - at least one true</li>
+                                <li><code>!</code> - negation</li>
                             </ul>
 
                             <h4><i class="fas fa-asterisk"></i> 2.3 Combining Conditions</h4>
-                            <p>You can combine conditions using AND, OR to create complex logic.</p>
+                            <p>Use parentheses to control evaluation order.</p>
                             <ul>
-                                <li>Use parentheses to group conditions</li>
-                                <li>AND has higher priority than OR in most languages</li>
                                 <li>Test each condition separately first</li>
                             </ul>
 
-                            <h4><i class="fas fa-asterisk"></i> 2.4 Boolean Expressions</h4>
-                            <p>A boolean expression evaluates to either True or False. These are the foundation of all decisions in programming.</p>
+                            <h4><i class="fas fa-asterisk"></i> 2.4 Truth Logic</h4>
+                            <p>Understand how boolean expressions work together.</p>
                             <ul>
-                                <li>Variables can hold boolean values</li>
-                                <li>Comparison operators create boolean values</li>
-                                <li>Boolean values are case-sensitive (True/true, False/false)</li>
+                                <li>Parentheses help readability</li>
                             </ul>
 
-                            <h4><i class="fas fa-asterisk"></i> 2.5 Truth Tables Basics</h4>
-                            <p>Truth tables show the result of logical operations for all possible input combinations.</p>
+                            <h4><i class="fas fa-asterisk"></i> 2.5 Boolean Expressions</h4>
+                            <p>Boolean expressions form the basis of decisions.</p>
                             <ul>
-                                <li>AND: True only when both inputs are True</li>
-                                <li>OR: False only when both inputs are False</li>
-                                <li>NOT: Flips the value (True becomes False)</li>
+                                <li>Result is always <code>true</code> or <code>false</code></li>
                             </ul>
 
-                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
-                            <div class="code-output-container">
-                                <div class="code-block">
-                                    <div class="code-header">
-                                        <span><i class="fas fa-code"></i> Pseudocode</span>
-                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
-                                    </div>
-<pre><code>// 2.1 Comparison Operators
-a = 10
-b = 20
-
-PRINT "a =", a, "b =", b
-PRINT "a == b:", a == b      // FALSE
-PRINT "a != b:", a != b      // TRUE
-PRINT "a > b:", a > b        // FALSE
-PRINT "a < b:", a < b        // TRUE
-PRINT "a >= b:", a >= b      // FALSE
-PRINT "a <= b:", a <= b      // TRUE
-
-// 2.2 Logical Operators
-x = TRUE
-y = FALSE
-
-PRINT "x AND y:", x AND y    // FALSE
-PRINT "x OR y:", x OR y      // TRUE
-PRINT "NOT x:", NOT x        // FALSE
-
-// 2.3 Combining Conditions
-age = 25
-income = 30000
-
-IF age >= 18 AND income >= 25000 THEN
-    PRINT "Eligible for loan"
-END IF
-
-// 2.5 Truth Table Examples
-PRINT "TRUE AND TRUE:", TRUE AND TRUE    // TRUE
-PRINT "TRUE AND FALSE:", TRUE AND FALSE  // FALSE
-PRINT "TRUE OR FALSE:", TRUE OR FALSE     // TRUE
-PRINT "FALSE OR FALSE:", FALSE OR FALSE   // FALSE</code></pre>
-                                </div>
-                                <div class="output-block">
-                                    <h4><i class="fas fa-play"></i> Output</h4>
-                                    <div class="output-box">
-                                        <pre>a = 10 b = 20
-a == b: False
-a != b: True
-a > b: False
-a < b: True
-a >= b: False
-a <= b: True
-
-x = True y = False
-x AND y: False
-x OR y: True
-NOT x: False
-
-Eligible for loan
-
-TRUE AND TRUE: True
-TRUE AND FALSE: False
-TRUE OR FALSE: True
-FALSE OR FALSE: False</pre>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="code-output-container">
-                                <div class="code-block">
-                                    <div class="code-header">
-                                        <span><i class="fab fa-python"></i> Python</span>
-                                    </div>
-<pre><code># Comparison Operators
-a, b = 10, 20
-print(f"a = {a}, b = {b}")
-print("a == b:", a == b)
-print("a != b:", a != b)
-
-# Logical Operators
-x, y = True, False
-print("x and y:", x and y)  # False
-print("x or y:", x or y)    # True
-print("not x:", not x)      # False
-
-# Combining Conditions
-age = 25
-if age >= 18 and age < 65:
-    print("Adult")</code></pre>
-                                </div>
-                                <div class="code-block">
-                                    <div class="code-header">
-                                        <span><i class="fab fa-java"></i> Java</span>
-                                    </div>
-<pre><code>// Comparison Operators
-int a = 10, b = 20;
-System.out.println("a == b: " + (a == b));
-System.out.println("a != b: " + (a != b));
-
-// Logical Operators
-boolean x = true, y = false;
-System.out.println("x && y: " + (x && y)); // false
-System.out.println("x || y: " + (x || y)); // true
-System.out.println("!x: " + (!x));          // false
-
-// Combining Conditions
-int age = 25;
-if (age >= 18 && age < 65) {
-    System.out.println("Adult");
-}</code></pre>
-                                </div>
-                            </div>
-
-                            <h3><i class="fas fa-list"></i> Keywords / Syntax Explanation</h3>
-                            <ul>
-                                <li><code>==</code> - Equality comparison</li>
-                                <li><code>!=</code> - Not equal comparison</li>
-                                <li><code>AND / &&</code> - Logical AND (both must be True)</li>
-                                <li><code>OR / ||</code> - Logical OR (at least one True)</li>
-                                <li><code>NOT / !</code> - Logical NOT (reverses boolean)</li>
-                                <li><code>True/true/False/false</code> - Boolean literals</li>
-                            </ul>
-
-                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
-                            <p>After completing this module, you will be able to use comparison operators to compare values and logical operators to combine conditions effectively.</p>
-                        
                             <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(2)">
                                 <i class="fas fa-question-circle"></i> Start Quiz
                             </button>
-                            
+
                             <div id="quiz-module2" class="quiz-section">
                                 <h3><i class="fas fa-clipboard-check"></i> Module 2 Quiz</h3>
                                 <form id="quiz-form-2">
                                     <div class="question">
-                                        <p>1. What does == operator do?</p>
-                                        <label><input type="radio" name="q1" value="wrong"> Assigns a value</label>
-                                        <label><input type="radio" name="q1" value="correct"> Checks if two values are equal</label>
-                                        <label><input type="radio" name="q1" value="wrong"> Makes two values the same</label>
-                                        <label><input type="radio" name="q1" value="wrong"> Compares data types</label>
+                                        <p>1. Which data type stores true/false?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> int</label>
+                                        <label><input type="radio" name="q1" value="correct"> boolean</label>
+                                        <label><input type="radio" name="q1" value="wrong"> char</label>
+                                        <label><input type="radio" name="q1" value="wrong"> double</label>
                                     </div>
                                     <div class="question">
-                                        <p>2. What is the result of TRUE AND FALSE?</p>
-                                        <label><input type="radio" name="q2" value="wrong"> TRUE</label>
-                                        <label><input type="radio" name="q2" value="correct"> FALSE</label>
-                                        <label><input type="radio" name="q2" value="wrong"> Error</label>
-                                        <label><input type="radio" name="q2" value="wrong"> None</label>
+                                        <p>2. Which is used for whole numbers?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> double</label>
+                                        <label><input type="radio" name="q2" value="correct"> int</label>
+                                        <label><input type="radio" name="q2" value="wrong"> boolean</label>
+                                        <label><input type="radio" name="q2" value="wrong"> String</label>
                                     </div>
                                     <div class="question">
-                                        <p>3. What does NOT TRUE return?</p>
-                                        <label><input type="radio" name="q3" value="wrong"> TRUE</label>
-                                        <label><input type="radio" name="q3" value="correct"> FALSE</label>
-                                        <label><input type="radio" name="q3" value="wrong"> Error</label>
-                                        <label><input type="radio" name="q3" value="wrong"> None</label>
+                                        <p>3. Correct String declaration?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> string s = "a";</label>
+                                        <label><input type="radio" name="q3" value="correct"> String s = "a";</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Str s = "a";</label>
+                                        <label><input type="radio" name="q3" value="wrong"> str s = a;</label>
                                     </div>
                                     <div class="question">
-                                        <p>4. What is the result of TRUE OR FALSE?</p>
-                                        <label><input type="radio" name="q4" value="correct"> TRUE</label>
-                                        <label><input type="radio" name="q4" value="wrong"> FALSE</label>
-                                        <label><input type="radio" name="q4" value="wrong"> Error</label>
-                                        <label><input type="radio" name="q4" value="wrong"> None</label>
+                                        <p>4. Type casting means?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> Creating a new data type</label>
+                                        <label><input type="radio" name="q4" value="correct"> Converting one type to another</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Deleting variables</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Printing values</label>
                                     </div>
                                     <div class="question">
-                                        <p>5. Which operator means "not equal to"?</p>
-                                        <label><input type="radio" name="q5" value="wrong"> ==</label>
-                                        <label><input type="radio" name="q5" value="wrong"> =!</label>
-                                        <label><input type="radio" name="q5" value="correct"> !=</label>
-                                        <label><input type="radio" name="q5" value="wrong"> <></label>
+                                        <p>5. What is (int) 7.9?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> 7.9</label>
+                                        <label><input type="radio" name="q5" value="wrong"> 8</label>
+                                        <label><input type="radio" name="q5" value="correct"> 7</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Error</label>
                                     </div>
                                     <button type="button" class="btn btn-primary" onclick="submitQuiz(2)">
                                         <i class="fas fa-check"></i> Submit Quiz
@@ -575,261 +334,75 @@ if (age >= 18 && age < 65) {
                         </div>
                     </section>
 
-                    <!-- MODULE 3: For Loops -->
+                    <!-- MODULE 3 -->
                     <section id="module3" class="module-section locked">
                         <div class="module-card">
                             <div class="module-header">
                                 <span class="module-number">03</span>
-                                <h2>For Loops</h2>
+                                <h2>Operators</h2>
                             </div>
-                            
+
                             <h3><i class="fas fa-star"></i> Module Overview</h3>
-                            <p>Learn how to use for loops to repeat code a specific number of times or iterate over items in a collection. For loops are essential for automating repetitive tasks.</p>
+                            <p>Learn Java operators and how they help with conditions and loops.</p>
 
                             <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
-                            
-                            <h4><i class="fas fa-asterisk"></i> 3.1 Introduction to for Loop</h4>
-                            <p>A for loop repeats a block of code for each item in a sequence.</p>
-                            <ul>
-                                <li>The loop variable takes each value in the sequence</li>
-                                <li>The loop runs once for each item in the sequence</li>
-                                <li>Use indentation to define the loop body</li>
-                            </ul>
 
-                            <h4><i class="fas fa-asterisk"></i> 3.2 Count-Controlled Loops</h4>
-                            <p>Count-controlled loops run a specific number of times using a counter variable.</p>
-                            <ul>
-                                <li>Start value defines where counting begins</li>
-                                <li>End value defines when counting stops</li>
-                                <li>Step/increment defines how much to increase each time</li>
-                            </ul>
+                            <h4><i class="fas fa-asterisk"></i> 3.1 Arithmetic Operators</h4>
+                            <p>Add, subtract, multiply, divide, and use modulus.</p>
 
-                            <h4><i class="fas fa-asterisk"></i> 3.3 Iterating Over Arrays/Lists</h4>
-                            <p>Arrays and lists are common sequences to iterate over with for loops.</p>
-                            <ul>
-                                <li>Access each element one by one</li>
-                                <li>Use index to get position and value</li>
-                                <li>Lists can contain any data type</li>
-                            </ul>
+                            <h4><i class="fas fa-asterisk"></i> 3.2 Relational Operators</h4>
+                            <p>Compare values like <code>a > b</code>.</p>
 
-                            <h4><i class="fas fa-asterisk"></i> 3.4 Nested for Loops</h4>
-                            <p>You can place one for loop inside another to create nested iterations.</p>
-                            <ul>
-                                <li>The outer loop runs once for each iteration of inner loop</li>
-                                <li>Commonly used for multi-dimensional data</li>
-                                <li>Be careful with performance on large datasets</li>
-                            </ul>
+                            <h4><i class="fas fa-asterisk"></i> 3.3 Logical Operators</h4>
+                            <p>Combine boolean expressions with <code>&amp;&amp;</code>, <code>||</code>, and <code>!</code>.</p>
 
-                            <h4><i class="fas fa-asterisk"></i> 3.5 Loop Tracing</h4>
-                            <p>Loop tracing is the process of following each iteration to understand how the loop works.</p>
-                            <ul>
-                                <li>Write down variable values at each step</li>
-                                <li>Track when the loop starts and ends</li>
-                                <li>Useful for debugging and understanding code</li>
-                            </ul>
+                            <h4><i class="fas fa-asterisk"></i> 3.4 Assignment Operators</h4>
+                            <p>Shorthand assignment like <code>+=</code>.</p>
 
-                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
-                            <div class="code-output-container">
-                                <div class="code-block">
-                                    <div class="code-header">
-                                        <span><i class="fas fa-code"></i> Pseudocode</span>
-                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
-                                    </div>
-<pre><code>// 3.1 Basic for loop
-PRINT "=== Basic for loop ==="
-fruits = ["apple", "banana", "cherry"]
-FOR fruit IN fruits
-    PRINT fruit
-END FOR
+                            <h4><i class="fas fa-asterisk"></i> 3.5 Operator Precedence</h4>
+                            <p>Understand evaluation order in expressions.</p>
 
-// 3.2 Count-controlled loop
-PRINT "=== Count-controlled ==="
-FOR i = 1 TO 5
-    PRINT "Number:", i
-END FOR
-
-PRINT "=== With step ==="
-FOR i = 0 TO 10 STEP 2
-    PRINT "Even:", i
-END FOR
-
-// 3.3 Iterating over list
-PRINT "=== List iteration ==="
-numbers = [10, 20, 30, 40]
-total = 0
-FOR num IN numbers
-    total = total + num
-END FOR
-PRINT "Sum:", total
-
-// 3.4 Nested for loops
-PRINT "=== Nested loops ==="
-FOR i = 1 TO 3
-    FOR j = 1 TO 3
-        PRINT i, "x", j, "=", i * j
-    END FOR
-END FOR
-
-// 3.5 Loop tracing example
-PRINT "=== Tracing ==="
-FOR i = 1 TO 3
-    PRINT "Iteration:", i
-END FOR</code></pre>
-                                </div>
-                                <div class="output-block">
-                                    <h4><i class="fas fa-play"></i> Output</h4>
-                                    <div class="output-box">
-                                        <pre>=== Basic for loop ===
-apple
-banana
-cherry
-
-=== Count-controlled ===
-Number: 1
-Number: 2
-Number: 3
-Number: 4
-Number: 5
-
-=== With step ===
-Even: 0
-Even: 2
-Even: 4
-Even: 6
-Even: 8
-Even: 10
-
-=== List iteration ===
-Sum: 100
-
-=== Nested loops ===
-1 x 1 = 1
-1 x 2 = 2
-1 x 3 = 3
-2 x 1 = 2
-2 x 2 = 4
-2 x 3 = 6
-3 x 1 = 3
-3 x 2 = 6
-3 x 3 = 9
-
-=== Tracing ===
-Iteration: 1
-Iteration: 2
-Iteration: 3</pre>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="code-output-container">
-                                <div class="code-block">
-                                    <div class="code-header">
-                                        <span><i class="fab fa-python"></i> Python</span>
-                                    </div>
-<pre><code># 3.1 Basic for loop
-fruits = ["apple", "banana", "cherry"]
-for fruit in fruits:
-    print(fruit)
-
-# 3.2 Count-controlled
-for i in range(1, 6):
-    print("Number:", i)
-
-# 3.3 List iteration
-numbers = [10, 20, 30, 40]
-total = sum(numbers)
-print("Sum:", total)
-
-# 3.4 Nested loops
-for i in range(1, 4):
-    for j in range(1, 4):
-        print(f"{i} x {j} = {i*j}")</code></pre>
-                                </div>
-                                <div class="code-block">
-                                    <div class="code-header">
-                                        <span><i class="fab fa-java"></i> Java</span>
-                                    </div>
-<pre><code>// 3.1 Basic for loop
-String[] fruits = {"apple", "banana"};
-for (String fruit : fruits) {
-    System.out.println(fruit);
-}
-
-// 3.2 Count-controlled
-for (int i = 1; i <= 5; i++) {
-    System.out.println("Number: " + i);
-}
-
-// 3.3 List iteration
-int[] numbers = {10, 20, 30, 40};
-int total = 0;
-for (int num : numbers) {
-    total += num;
-}
-System.out.println("Sum: " + total);
-
-// 3.4 Nested loops
-for (int i = 1; i <= 3; i++) {
-    for (int j = 1; j <= 3; j++) {
-        System.out.println(i + "x" + j + "=" + (i*j));
-    }
-}</code></pre>
-                                </div>
-                            </div>
-
-                            <h3><i class="fas fa-list"></i> Keywords / Syntax Explanation</h3>
-                            <ul>
-                                <li><code>for</code> - Keyword to start a for loop</li>
-                                <li><code>in</code> - Used to iterate over a sequence</li>
-                                <li><code>range()</code> - Generates a sequence of numbers</li>
-                                <li><code>TO / <=</code> - Defines loop end boundary</li>
-                                <li><code>STEP / ++</code> - Defines increment value</li>
-                            </ul>
-
-                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
-                            <p>After completing this module, you will be able to use for loops to iterate over lists, arrays, and use count-controlled loops for repetitive tasks.</p>
-                        
                             <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(3)">
                                 <i class="fas fa-question-circle"></i> Start Quiz
                             </button>
-                            
+
                             <div id="quiz-module3" class="quiz-section">
                                 <h3><i class="fas fa-clipboard-check"></i> Module 3 Quiz</h3>
                                 <form id="quiz-form-3">
                                     <div class="question">
-                                        <p>1. What does a for loop do?</p>
-                                        <label><input type="radio" name="q1" value="wrong"> Runs only once</label>
-                                        <label><input type="radio" name="q1" value="correct"> Repeats code for each item in a sequence</label>
-                                        <label><input type="radio" name="q1" value="wrong"> Checks a condition</label>
-                                        <label><input type="radio" name="q1" value="wrong"> Defines a function</label>
+                                        <p>1. What is 5 == 5?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> False</label>
+                                        <label><input type="radio" name="q1" value="correct"> True</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Error</label>
+                                        <label><input type="radio" name="q1" value="wrong"> 5</label>
                                     </div>
                                     <div class="question">
-                                        <p>2. What is a count-controlled loop?</p>
-                                        <label><input type="radio" name="q2" value="wrong"> Loop that counts items in a list</label>
-                                        <label><input type="radio" name="q2" value="correct"> Loop that runs a specific number of times</label>
-                                        <label><input type="radio" name="q2" value="wrong"> Loop with no end</label>
-                                        <label><input type="radio" name="q2" value="wrong"> Loop that counts backwards</label>
+                                        <p>2. What does % return?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Quotient</label>
+                                        <label><input type="radio" name="q2" value="correct"> Remainder</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Sum</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Product</label>
                                     </div>
                                     <div class="question">
-                                        <p>3. How many times does this run? FOR i = 1 TO 3</p>
-                                        <label><input type="radio" name="q3" value="wrong"> 2 times</label>
-                                        <label><input type="radio" name="q3" value="wrong"> 4 times</label>
-                                        <label><input type="radio" name="q3" value="correct"> 3 times</label>
-                                        <label><input type="radio" name="q3" value="wrong"> Infinite</label>
+                                        <p>3. What is 2 + 3 * 4?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> 20</label>
+                                        <label><input type="radio" name="q3" value="correct"> 14</label>
+                                        <label><input type="radio" name="q3" value="wrong"> 24</label>
+                                        <label><input type="radio" name="q3" value="wrong"> 9</label>
                                     </div>
                                     <div class="question">
-                                        <p>4. What is a nested for loop?</p>
-                                        <label><input type="radio" name="q4" value="wrong"> A loop inside a function</label>
-                                        <label><input type="radio" name="q4" value="correct"> A loop inside another loop</label>
-                                        <label><input type="radio" name="q4" value="wrong"> A loop with two variables</label>
-                                        <label><input type="radio" name="q4" value="wrong"> A loop that runs twice</label>
+                                        <p>4. What is true || false?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> False</label>
+                                        <label><input type="radio" name="q4" value="correct"> True</label>
+                                        <label><input type="radio" name="q4" value="wrong"> null</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Error</label>
                                     </div>
                                     <div class="question">
-                                        <p>5. What is loop tracing?</p>
-                                        <label><input type="radio" name="q5" value="wrong"> Writing loops</label>
-                                        <label><input type="radio" name="q5" value="wrong"> Testing loops</label>
-                                        <label><input type="radio" name="q5" value="correct"> Following each iteration to understand the loop</label>
-                                        <label><input type="radio" name="q5" value="wrong"> Breaking loops</label>
+                                        <p>5. What is 17 / 3 (int division)?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> 5.67</label>
+                                        <label><input type="radio" name="q5" value="correct"> 5</label>
+                                        <label><input type="radio" name="q5" value="wrong"> 2</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Error</label>
                                     </div>
                                     <button type="button" class="btn btn-primary" onclick="submitQuiz(3)">
                                         <i class="fas fa-check"></i> Submit Quiz
@@ -840,107 +413,338 @@ for (int i = 1; i <= 3; i++) {
                         </div>
                     </section>
 
-                    <!-- MODULE 4: While Loops -->
+                    <!-- MODULE 4 -->
                     <section id="module4" class="module-section locked">
                         <div class="module-card">
                             <div class="module-header">
                                 <span class="module-number">04</span>
-                                <h2>While Loops</h2>
+                                <h2>Control Statements</h2>
                             </div>
-                            
+
                             <h3><i class="fas fa-star"></i> Module Overview</h3>
-                            <p>Learn how to use while loops that repeat as long as a condition is True. While loops are useful when you don't know in advance how many iterations you need.</p>
+                            <p>Control program flow using <code>if</code>, <code>switch</code>, and loops.</p>
 
                             <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
-                            
-                            <h4><i class="fas fa-asterisk"></i> 4.1 Introduction to while Loop</h4>
-                            <p>A while loop continues executing as long as the condition remains True.</p>
-                            <ul>
-                                <li>Check condition before each iteration</li>
-                                <li>Must have a way to make condition False</li>
-                                <li>Can run zero times if condition starts as False</li>
-                            </ul>
 
-                            <h4><i class="fas fa-asterisk"></i> 4.2 Condition-Controlled Loop</h4>
-                            <p>The loop continues based on a condition that changes during execution.</p>
-                            <ul>
-                                <li>Commonly used for user input validation</li>
-                                <li>Runs until a specific state is reached</li>
-                                <li>Useful for menu-driven programs</li>
-                            </ul>
+                            <h4><i class="fas fa-asterisk"></i> 4.1 if / else</h4>
+                            <p>Decision making in code.</p>
 
-                            <h4><i class="fas fa-asterisk"></i> 4.3 Infinite Loops</h4>
-                            <p>An infinite loop never ends because the condition never becomes False.</p>
-                            <ul>
-                                <li>Usually a bug in programs</li>
-                                <li>Can be intentional in some applications</li>
-                                <li>Always ensure there's a way to exit</li>
-                            </ul>
+                            <h4><i class="fas fa-asterisk"></i> 4.2 switch</h4>
+                            <p>Multi-case selection.</p>
 
-                            <h4><i class="fas fa-asterisk"></i> 4.4 Sentinel-Controlled Loops</h4>
-                            <p>A sentinel-controlled loop runs until a specific "sentinel" value is encountered.</p>
-                                <li>The sentinel is a special value that signals the end</li>
-                                <li>Commonly used to process unknown amounts of data</li>
-                                <li>Examples: entering "quit" or -1 to end</li>
-                            </ul>
+                            <h4><i class="fas fa-asterisk"></i> 4.3 for loop</h4>
+                            <p>Count-controlled repetition.</p>
 
-                            <h4><i class="fas fa-asterisk"></i> 4.5 Loop Termination</h4>
-                            <p>Understanding different ways to exit loops is crucial for writing correct programs.</p>
-                            <ul>
-                                <li>Condition becoming False</li>
-                                <li>Using break statement</li>
-                                <li>Using return (in functions)</li>
-                            </ul>
+                            <h4><i class="fas fa-asterisk"></i> 4.4 while & do-while</h4>
+                            <p>Condition-controlled repetition.</p>
 
-                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
-                            <div class="code-output-container">
-                                <div class="code-block">
-                                    <div class="code-header">
-                                        <span><i class="fas fa-code"></i> Pseudocode</span>
-                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                            <h4><i class="fas fa-asterisk"></i> 4.5 break & continue</h4>
+                            <p>Exit or skip loop iterations.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(4)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module4" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 4 Quiz</h3>
+                                <form id="quiz-form-4">
+                                    <div class="question">
+                                        <p>1. Which keyword starts a conditional statement?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> loop</label>
+                                        <label><input type="radio" name="q1" value="correct"> if</label>
+                                        <label><input type="radio" name="q1" value="wrong"> repeat</label>
+                                        <label><input type="radio" name="q1" value="wrong"> when</label>
                                     </div>
-<pre><code>// 4.1 Basic while loop
-PRINT "=== Basic while loop ==="
-count = 1
-WHILE count <= 5
-    PRINT "Count:", count
-    count = count + 1
-END WHILE
+                                    <div class="question">
+                                        <p>2. How many times does a loop run in <code>for(int i=0; i<3; i++)</code>?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> 1</label>
+                                        <label><input type="radio" name="q2" value="correct"> 3</label>
+                                        <label><input type="radio" name="q2" value="wrong"> 2</label>
+                                        <label><input type="radio" name="q2" value="wrong"> 4</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What does break do?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> Pauses</label>
+                                        <label><input type="radio" name="q3" value="correct"> Exits the loop</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Skips iteration</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Continues forever</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What does continue do?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> Exits loop</label>
+                                        <label><input type="radio" name="q4" value="correct"> Skips to next iteration</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Ends program</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Does nothing</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Which loop executes at least once?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> for loop</label>
+                                        <label><input type="radio" name="q5" value="wrong"> while loop</label>
+                                        <label><input type="radio" name="q5" value="wrong"> enhanced for</label>
+                                        <label><input type="radio" name="q5" value="correct"> do-while loop</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(4)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-4" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
 
-// 4.2 Condition-controlled loop
-PRINT "=== Condition-controlled ==="
-password = ""
-WHILE password <> "secret"
-    password = "wrong"  // Simulated
-    IF password <> "secret" THEN
-        PRINT "Wrong password"
-    END IF
-END WHILE
-PRINT "Correct!"
+                    <!-- MODULE 5 -->
+                    <section id="module5" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">05</span>
+                                <h2>Methods & Basic OOP</h2>
+                            </div>
 
-// 4.3 Counter with while
-PRINT "=== Counter ==="
-counter = 10
-WHILE counter > 0
-    PRINT "Countdown:", counter
-    counter = counter - 2
-END WHILE
-PRINT "Blast off!"
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Use loop control and functions/methods basics alongside conditions.</p>
 
-// 4.4 Sentinel-controlled
-PRINT "=== Sentinel ==="
-numbers = [5, 10, 15, -1]
-total = 0
-FOR num IN numbers
-    IF num = -1 THEN
-        BREAK
-    END IF
-    total = total + num
-END FOR
-PRINT "Total:", total
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
 
-// 4.5 Loop with break
-PRINT "=== With break ==="
-WHILE TRUE
-    PRINT "Running..."
-    BREAK  // Exit immediately
+                            <h4><i class="fas fa-asterisk"></i> 5.1 Methods</h4>
+                            <p>Create reusable blocks of code.</p>
+
+                            <h4><i class="fas fa-asterisk"></i> 5.2 Parameters & Return</h4>
+                            <p>Pass inputs and optionally return values.</p>
+
+                            <h4><i class="fas fa-asterisk"></i> 5.3 Classes & Objects</h4>
+                            <p>Organize code with OOP fundamentals.</p>
+
+                            <h4><i class="fas fa-asterisk"></i> 5.4 Constructors</h4>
+                            <p>Initialize object state.</p>
+
+                            <h4><i class="fas fa-asterisk"></i> 5.5 Putting it together</h4>
+                            <p>Combine conditions, loops, and methods.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(5)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module5" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 5 Quiz</h3>
+                                <form id="quiz-form-5">
+                                    <div class="question">
+                                        <p>1. What is a method?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> A type of variable</label>
+                                        <label><input type="radio" name="q1" value="correct"> A block of code that performs a task</label>
+                                        <label><input type="radio" name="q1" value="wrong"> A data type</label>
+                                        <label><input type="radio" name="q1" value="wrong"> A class</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What keyword returns a value?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> output</label>
+                                        <label><input type="radio" name="q2" value="correct"> return</label>
+                                        <label><input type="radio" name="q2" value="wrong"> send</label>
+                                        <label><input type="radio" name="q2" value="wrong"> give</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. What is an object?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> A blueprint</label>
+                                        <label><input type="radio" name="q3" value="correct"> An instance of a class</label>
+                                        <label><input type="radio" name="q3" value="wrong"> A keyword</label>
+                                        <label><input type="radio" name="q3" value="wrong"> A data type</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. What is a constructor?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> A loop</label>
+                                        <label><input type="radio" name="q4" value="correct"> A special method to initialize objects</label>
+                                        <label><input type="radio" name="q4" value="wrong"> A variable</label>
+                                        <label><input type="radio" name="q4" value="wrong"> A method to delete objects</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. How do you create an object?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> ClassName obj;</label>
+                                        <label><input type="radio" name="q5" value="correct"> new ClassName();</label>
+                                        <label><input type="radio" name="q5" value="wrong"> create ClassName();</label>
+                                        <label><input type="radio" name="q5" value="wrong"> object ClassName();</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(5)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-5" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- FINAL CODING SESSION -->
+                    <section id="final-quiz" class="module-section locked">
+                        <div class="module-card coding-session-card">
+                            <div class="module-header">
+                                <span class="module-number"><i class="fas fa-code"></i></span>
+                                <h2>Coding Session</h2>
+                            </div>
+
+                            <div class="coding-intro">
+                                <div class="coding-badge">
+                                    <i class="fas fa-rocket"></i>
+                                    <span>Unlock Your Certificate!</span>
+                                </div>
+                                <p>Congratulations on completing all 5 modules! Write Java code that demonstrates your understanding of conditions and loops.</p>
+                            </div>
+
+                            <h3><i class="fas fa-clipboard-list"></i> Coding Requirements</h3>
+                            <p>Write Java code that includes all the required elements:</p>
+                            <ul class="requirements-list">
+                                <li><i class="fas fa-check"></i> Define a class using <code>class</code></li>
+                                <li><i class="fas fa-check"></i> Include <code>public static void main</code> method</li>
+                                <li><i class="fas fa-check"></i> Declare at least one variable</li>
+                                <li><i class="fas fa-check"></i> Use an <code>if</code> statement or a loop (for/while)</li>
+                                <li><i class="fas fa-check"></i> Use <code>System.out.println()</code> for output</li>
+                                <li><i class="fas fa-check"></i> Define a method (besides main)</li>
+                            </ul>
+
+                            <div class="coding-quiz">
+                                <div class="editor-header">
+                                    <div class="editor-tabs">
+                                        <span class="editor-tab active"><i class="fab fa-java"></i> Solution.java</span>
+                                    </div>
+                                    <div class="editor-status" id="code-status">
+                                        <i class="fas fa-circle"></i> Ready
+                                    </div>
+                                </div>
+                                <textarea id="codeInput" rows="18"
+placeholder="Write your Java code here...
+
+Example:
+public class MyProgram {
+    public static void main(String[] args) {
+        int number = 10;
+        
+        if (number > 0) {
+            System.out.println(number + " is positive");
+        } else {
+            System.out.println(number + " is not positive");
+        }
+        
+        // Call a method
+        printMessage();
+    }
+    
+    // Define a method
+    public static void printMessage() {
+        System.out.println("Hello from method!");
+    }
+}">
+</textarea>
+                                <div class="coding-actions">
+                                    <button class="btn btn-primary submit-coding-quiz" onclick="validateCode()">
+                                        <i class="fas fa-play"></i> Validate Code
+                                    </button>
+                                </div>
+                                <div id="coding-result" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CERTIFICATE SECTION -->
+                    <section id="certificate" class="module-section locked">
+                        <div class="module-card">
+                            <div class="celebration-header">
+                                <div class="celebration-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <h2>Congratulations!</h2>
+                                <p>You have successfully completed the Conditions & Loops Program!</p>
+                            </div>
+
+                            <div class="certificate-section">
+                                <div class="certificate premium-certificate">
+                                    <div class="cert-watermark">KE</div>
+                                    <div class="cert-border-outer">
+                                        <div class="cert-border-middle">
+                                            <div class="cert-border-gold">
+                                                <div class="cert-corner-top-left"></div>
+                                                <div class="cert-corner-top-right"></div>
+                                                <div class="cert-corner-bottom-left"></div>
+                                                <div class="cert-corner-bottom-right"></div>
+                                                <div class="cert-content">
+                                                    <div class="cert-logo">
+                                                        <div class="ke-logo">
+                                                            <span class="ke-text">KE</span>
+                                                        </div>
+                                                        <h2 class="company-name">KLEV</h2>
+                                                        <p class="cert-tagline">Smart Learning. No Noise.</p>
+                                                    </div>
+                                                    
+                                                    <div class="cert-title">
+                                                        <h3>Certificate of Completion</h3>
+                                                        <div class="title-line"></div>
+                                                    </div>
+
+                                                    <div class="cert-golden-badge">
+                                                        <div class="badge-outer">
+                                                            <div class="badge-inner">
+                                                                <i class="fas fa-star"></i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    <div class="cert-body">
+                                                        <p class="cert-text">This is to certify that</p>
+                                                        <h4 id="student-name" class="student-name">Student Name</h4>
+                                                        <p class="cert-text">has successfully completed the course</p>
+                                                        <h5 class="course-name">Conditions & Loops Program</h5>
+                                                        <p class="completion-line">Demonstrated strong foundational knowledge in program flow control using Java.</p>
+                                                        <p class="completion-line">Successfully completed all required modules and coding assessments.</p>
+                                                    </div>
+
+                                                    <div class="cert-footer">
+                                                        <div class="cert-id">
+                                                            <span>Certificate ID: </span>
+                                                            <span id="cert-id">KLEV-XXXXXXXX</span>
+                                                        </div>
+                                                        
+                                                        <div class="cert-signature-date">
+                                                            <div class="signature-block">
+                                                                <p class="signature-label">CEO Signature</p>
+                                                                <p class="ceo-name">Kavana B Raj</p>
+                                                                <p class="signature-title">Founder & CEO</p>
+                                                            </div>
+                                                            <div class="date-block">
+                                                                <p class="date-label">Completion Date</p>
+                                                                <p id="cert-date" class="completion-date">DD Month YYYY</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="certificate-actions">
+                                    <div class="name-input-container">
+                                        <i class="fas fa-user"></i>
+                                        <input type="text" id="name-input" placeholder="Enter your name for certificate" class="name-input">
+                                    </div>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary btn-download" id="download-cert-btn" onclick="generateCertificate()" disabled>
+                                            <i class="fas fa-download"></i> Download Certificate (PDF)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 KLEV. All rights reserved.</p>
+            <p>KLEV — Smart learning. No noise.</p>
+        </div>
+    </footer>
+
+    <script src="javaconditionsloops.js"></script>
+
+</body>
+</html>

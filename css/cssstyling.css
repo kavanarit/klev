@@ -1011,3 +1011,21 @@ footer p {
     color: #1e40af;
     border: 1px solid #93c5fd;
 }
+
+/* Shared course UI refinements */
+.coding-workspace .coding-quiz {
+    padding: 0;
+    margin-top: 0;
+    background: transparent;
+}
+
+.certificate-section {
+    display: grid;
+    gap: 18px;
+}
+
+.skills {
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.12);
+}

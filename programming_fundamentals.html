@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming Fundamentals - KLEV</title>
+    <link rel="stylesheet" href="javabasics.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-flex">
+                <div class="logo">
+                    <a href="index.html"><span>KLEV</span> - Programming Fundamentals</a>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="#modules">Modules</a>
+                    <a href="#progress">Progress</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="btn-reset" onclick="clearProgress()" title="Reset Progress"><i class="fas fa-redo"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="course-main">
+        <div class="container">
+            <div class="course-header">
+                <h1>Programming Fundamentals</h1>
+                <p class="course-description">Build a strong foundation: algorithms, variables, control flow, functions, and OOP.</p>
+                <div class="progress-container" id="progress">
+                    <div class="progress-label">
+                        <span>Course Progress</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-layout">
+                <aside class="sidebar">
+                    <h3><i class="fas fa-book-open"></i> Course Modules</h3>
+                    <ul class="module-list">
+                        <li><a href="#module1" class="module-link" data-module="1">
+                            <span class="module-icon"><i class="fas fa-play"></i></span>
+                            <span>Module 1: Introduction</span>
+                        </a></li>
+                        <li><a href="#module2" class="module-link locked" data-module="2">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 2: Variables</span>
+                        </a></li>
+                        <li><a href="#module3" class="module-link locked" data-module="3">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 3: Control Flow</span>
+                        </a></li>
+                        <li><a href="#module4" class="module-link locked" data-module="4">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 4: Functions</span>
+                        </a></li>
+                        <li><a href="#module5" class="module-link locked" data-module="5">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 5: OOP</span>
+                        </a></li>
+                        <li><a href="#final-quiz" class="module-link locked" data-module="final">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Coding Session</span>
+                        </a></li>
+                    </ul>
+                </aside>
+
+                <div class="content-area">
+                    <!-- MODULE 1 -->
+                    <section id="module1" class="module-section">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">01</span>
+                                <h2>Introduction</h2>
+                            </div>
+
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn what programming is, how algorithms work, and how to write your first “Hello World”.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.1 What is Programming?</h4>
+                            <ul>
+                                <li>Programming turns ideas into steps a computer can follow</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.2 Languages & Tools</h4>
+                            <ul>
+                                <li>Compiler vs interpreter</li>
+                                <li>High-level vs low-level</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.3 Algorithms</h4>
+                            <ul>
+                                <li>Flowchart and pseudocode</li>
+                                <li>Steps to build a program</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fas fa-code"></i> HelloWorld.txt</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code>print("Hello, World!")</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>Hello, World!</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Used & Explanation</h3>
+                            <ul>
+                                <li><code>Algorithm</code> - step-by-step solution</li>
+                                <li><code>Pseudocode</code> - human-readable code plan</li>
+                                <li><code>Compiler</code> vs <code>Interpreter</code></li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>Describe programming basics and write a Hello World program.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(1)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module1" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 1 Quiz</h3>
+                                <form id="quiz-form-1">
+                                    <div class="question">
+                                        <p>1. Which of these is a high-level language?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> Assembly</label>
+                                        <label><input type="radio" name="q1" value="correct"> Python</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Machine code</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Binary</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. What does a compiler do?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Manage UI</label>
+                                        <label><input type="radio" name="q2" value="correct"> Convert source to machine code</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Run code instantly</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Allocate network ports</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. Which is used to represent algorithms visually?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> Library</label>
+                                        <label><input type="radio" name="q3" value="correct"> Flowchart</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Package</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Database</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Which is NOT a programming language?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> Java</label>
+                                        <label><input type="radio" name="q4" value="wrong"> C++</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Python</label>
+                                        <label><input type="radio" name="q4" value="correct"> HTML</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. First program typically prints?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> Input</label>
+                                        <label><input type="radio" name="q5" value="correct"> Hello World</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Loop</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Function</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(1)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-1" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 2 -->
+                    <section id="module2" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">02</span>
+                                <h2>Variables</h2>
+                            </div>
+
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn how to store data using variables, constants, and common data types.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+
+                            <h4><i class="fas fa-asterisk"></i> 2.1 Variables & Data Types</h4>
+                            <ul>
+                                <li>int, double, char, boolean, String</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 2.2 Initialization & Type Conversion</h4>
+                            <ul>
+                                <li>Casting / type conversion</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-java"></i> Variables.java</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code>int a = 5;
+System.out.println(a);</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>5</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Used & Explanation</h3>
+                            <ul>
+                                <li><code>int</code>, <code>double</code>, <code>char</code>, <code>boolean</code></li>
+                                <li>Java <code>final</code> for constants</li>
+                                <li><code>(castType)</code> type conversion</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>Use variables and data types to store and manipulate data.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(2)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module2" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 2 Quiz</h3>
+                                <form id="quiz-form-2">
+                                    <div class="question">
+                                        <p>1. Which type stores true/false?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> int</label>
+                                        <label><input type="radio" name="q1" value="wrong"> float</label>
+                                        <label><input type="radio" name="q1" value="correct"> boolean</label>
+                                        <label><input type="radio" name="q1" value="wrong"> char</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Which is a floating point?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> int</label>
+                                        <label><input type="radio" name="q2" value="correct"> double</label>
+                                        <label><input type="radio" name="q2" value="wrong"> boolean</label>
+                                        <label><input type="radio" name="q2" value="wrong"> char</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. Constant keyword in Java?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> let</label>
+                                        <label><input type="radio" name="q3" value="wrong"> const</label>
+                                        <label><input type="radio" name="q3" value="correct"> final</label>
+                                        <label><input type="radio" name="q3" value="wrong"> static</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Which holds single character?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> String</label>
+                                        <label><input type="radio" name="q4" value="correct"> char</label>
+                                        <label><input type="radio" name="q4" value="wrong"> int</label>
+                                        <label><input type="radio" name="q4" value="wrong"> boolean</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Type conversion is also called?</p>
+                                        <label><input type="radio" name="q5" value="correct"> Casting</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Cloning</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Wrapping</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Linking</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(2)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-2" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 3 -->
+                    <section id="module3" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">03</span>
+                                <h2>Control Flow</h2>
+                            </div>
+
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Practice decision making using if/else and repeating logic using loops.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+
+                            <h4><i class="fas fa-asterisk"></i> 3.1 Conditions</h4>
+                            <ul>
+                                <li>if, if-else, else-if</li>
+                                <li>switch</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 3.2 Loops & Loop Control</h4>
+                            <ul>
+                                <li>for, while, do-while</li>
+                                <li>break, continue</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-java"></i> Control.java</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code>for(int i=0;i<3;i++) {
+    System.out.println(i);
+}</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>0
+1
+2</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Used & Explanation</h3>
+                            <ul>
+                                <li><code>if</code>, <code>switch</code></li>
+                                <li><code>for</code> / <code>while</code> - loops</li>
+                                <li><code>break</code>, <code>continue</code></li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>Write programs using conditions and loops.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(3)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module3" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 3 Quiz</h3>
+                                <form id="quiz-form-3">
+                                    <div class="question">
+                                        <p>1. Which loop runs at least once?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> for</label>
+                                        <label><input type="radio" name="q1" value="wrong"> while</label>
+                                        <label><input type="radio" name="q1" value="correct"> do-while</label>
+                                        <label><input type="radio" name="q1" value="wrong"> foreach</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Which statement exits loop immediately?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> skip</label>
+                                        <label><input type="radio" name="q2" value="correct"> break</label>
+                                        <label><input type="radio" name="q2" value="wrong"> continue</label>
+                                        <label><input type="radio" name="q2" value="wrong"> return</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. if-else is used for?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> Looping</label>
+                                        <label><input type="radio" name="q3" value="correct"> Decision making</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Declaration</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Compilation</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. switch is best for?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> Range checks</label>
+                                        <label><input type="radio" name="q4" value="correct"> Multiple discrete values</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Arithmetic</label>
+                                        <label><input type="radio" name="q4" value="wrong"> IO</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. continue does what?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> Exit loop</label>
+                                        <label><input type="radio" name="q5" value="correct"> Skip current iteration</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Restart program</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Stop program</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(3)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-3" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 4 -->
+                    <section id="module4" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">04</span>
+                                <h2>Functions</h2>
+                            </div>
+
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn to write reusable functions and build modular programs.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+
+                            <h4><i class="fas fa-asterisk"></i> 4.1 Functions & Parameters</h4>
+                            <ul>
+                                <li>Declaration, definition, call</li>
+                                <li>Parameters & return values</li>
+                            </ul>
+
+                            <h4><i class="fas fa-asterisk"></i> 4.2 Scope</h4>
+                            <ul>
+                                <li>Variable visibility</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-java"></i> Functions.java</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code>// (Example content preserved conceptually)
+// Use methods/functions for reuse and clarity</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>5</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Used & Explanation</h3>
+                            <ul>
+                                <li>Function - reusable block</li>
+                                <li>Parameter - input to function</li>
+                                <li>Return - gives result back</li>
+                                <li>Scope - variable visibility</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>Create and use functions to build modular programs.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(4)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module4" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 4 Quiz</h3>
+                                <form id="quiz-form-4">
+                                    <div class="question">
+                                        <p>1. Function that calls itself?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> Callback</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Higher-order</label>
+                                        <label><input type="radio" name="q1" value="correct"> Recursive</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Inline</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Return statement does?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Start loop</label>
+                                        <label><input type="radio" name="q2" value="correct"> Return value to caller</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Declare variable</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Call function</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. Parameter is?</p>
+                                        <label><input type="radio" name="q3" value="wrong"> Global var</label>
+                                        <label><input type="radio" name="q3" value="correct"> Local var passed to function</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Loop variable</label>
+                                        <label><input type="radio" name="q3" value="wrong"> None</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Scope defines?</p>
+                                        <label><input type="radio" name="q4" value="wrong"> Memory usage</label>
+                                        <label><input type="radio" name="q4" value="correct"> Visibility of variables</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Function name</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Compiler errors</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Benefit of functions?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> Less code</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Modularity</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Reusability</label>
+                                        <label><input type="radio" name="q5" value="correct"> All of the above</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(4)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-4" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 5 -->
+                    <section id="module5" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">05</span>
+                                <h2>OOP</h2>
+                            </div>
+
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Model real-world problems with classes and objects.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+
+                            <h4><i class="fas fa-asterisk"></i> 5.1 Classes & Objects</h4>
+                            <ul>
+                                <li>Encapsulation, inheritance, polymorphism</li>
+                            </ul>
+
+                            <h3><i class="fas fa-code"></i> Simple Code Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-java"></i> OOPExample.java</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code>// Conceptual example for OOP usage</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>Kav</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords / Syntax Used & Explanation</h3>
+                            <ul>
+                                <li>Class vs Object</li>
+                                <li>Encapsulation, Inheritance, Polymorphism</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>Model real-world problems using classes and objects.</p>
+                        
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(5)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module5" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 5 Quiz</h3>
+                                <form id="quiz-form-5">
+                                    <div class="question">
+                                        <p>1. OOP stands for?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> Open-Order Processing</label>
+                                        <label><input type="radio" name="q1" value="correct"> Object-Oriented Programming</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Object Only Program</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Optional Programming</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Blueprint for objects?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Method</label>
+                                        <label><input type="radio" name="q2" value="correct"> Class</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Variable</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Loop</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. Encapsulation means?</p>
+                                        <label><input type="radio" name="q3" value="correct"> Hiding details</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Inheritance</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Polymorphism</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Compilation</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Polymorphism allows?</p>
+                                        <label><input type="radio" name="q4" value="correct"> Many forms of an object</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Single form only</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Faster code</label>
+                                        <label><input type="radio" name="q4" value="wrong"> No reuse</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Constructor purpose?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> Destroy object</label>
+                                        <label><input type="radio" name="q5" value="correct"> Initialize object</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Loop over objects</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Print object</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(5)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-5" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- FINAL CODING SESSION -->
+                    <section id="final-quiz" class="module-section locked">
+                        <div class="module-card coding-session-card">
+                            <div class="module-header">
+                                <span class="module-number"><i class="fas fa-code"></i></span>
+                                <h2>Coding Session</h2>
+                            </div>
+
+                            <div class="coding-intro">
+                                <div class="coding-badge">
+                                    <i class="fas fa-rocket"></i>
+                                    <span>Unlock Your Certificate!</span>
+                                </div>
+                                <p>Congratulations on completing all 5 modules! Write Java code that demonstrates your understanding of programming fundamentals.</p>
+                            </div>
+
+                            <h3><i class="fas fa-clipboard-list"></i> Coding Requirements</h3>
+                            <p>Write Java code that includes all the required elements:</p>
+                            <ul class="requirements-list">
+                                <li><i class="fas fa-check"></i> Define a class using <code>class</code></li>
+                                <li><i class="fas fa-check"></i> Include <code>public static void main</code> method</li>
+                                <li><i class="fas fa-check"></i> Declare at least one variable</li>
+                                <li><i class="fas fa-check"></i> Use an <code>if</code> statement or a loop (for/while)</li>
+                                <li><i class="fas fa-check"></i> Use <code>System.out.println()</code> for output</li>
+                                <li><i class="fas fa-check"></i> Define a method (besides main)</li>
+                            </ul>
+
+                            <div class="coding-quiz">
+                                <div class="editor-header">
+                                    <div class="editor-tabs">
+                                        <span class="editor-tab active"><i class="fab fa-java"></i> Solution.java</span>
+                                    </div>
+                                    <div class="editor-status" id="code-status">
+                                        <i class="fas fa-circle"></i> Ready
+                                    </div>
+                                </div>
+                                <textarea id="codeInput" rows="18"
+placeholder="Write your Java code here...
+
+Example:
+public class MyProgram {
+    public static void main(String[] args) {
+        int number = 10;
+        
+        if (number > 0) {
+            System.out.println(number + " is positive");
+        } else {
+            System.out.println(number + " is not positive");
+        }
+        
+        // Call a method
+        printMessage();
+    }
+    
+    // Define a method
+    public static void printMessage() {
+        System.out.println("Hello from method!");
+    }
+}">
+</textarea>
+                                <div class="coding-actions">
+                                    <button class="btn btn-primary submit-coding-quiz" onclick="validateCode()">
+                                        <i class="fas fa-play"></i> Validate Code
+                                    </button>
+                                </div>
+                                <div id="coding-result" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CERTIFICATE SECTION -->
+                    <section id="certificate" class="module-section locked">
+                        <div class="module-card">
+                            <div class="celebration-header">
+                                <div class="celebration-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <h2>Congratulations!</h2>
+                                <p>You have successfully completed the Programming Fundamentals course!</p>
+                            </div>
+
+                            <div class="certificate-section">
+                                <div class="certificate-preview">
+                                    <div class="certificate premium-certificate">
+                                        <div class="cert-watermark">KE</div>
+                                        <div class="cert-border-outer">
+                                            <div class="cert-border-middle">
+                                                <div class="cert-border-gold">
+                                                    <div class="cert-corner-top-left"></div>
+                                                    <div class="cert-corner-top-right"></div>
+                                                    <div class="cert-corner-bottom-left"></div>
+                                                    <div class="cert-corner-bottom-right"></div>
+                                                    <div class="cert-content">
+                                                        <div class="cert-logo">
+                                                            <div class="ke-logo">
+                                                                <span class="ke-text">KE</span>
+                                                            </div>
+                                                            <h2 class="company-name">KLEV</h2>
+                                                            <p class="cert-tagline">Smart Learning. No Noise.</p>
+                                                        </div>
+
+                                                        <div class="cert-title">
+                                                            <h3>Certificate of Completion</h3>
+                                                            <div class="title-line"></div>
+                                                        </div>
+
+                                                        <div class="cert-golden-badge">
+                                                            <div class="badge-outer">
+                                                                <div class="badge-inner">
+                                                                    <i class="fas fa-star"></i>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="cert-body">
+                                                            <p class="cert-text">This is to certify that</p>
+                                                            <h4 id="student-name" class="student-name">Student Name</h4>
+                                                            <p class="cert-text">has successfully completed the course</p>
+                                                            <h5 class="course-name">Programming Fundamentals Program</h5>
+                                                            <p class="completion-line">Demonstrated strong foundational knowledge in programming fundamentals.</p>
+                                                            <p class="completion-line">Successfully completed all required modules and coding assessments.</p>
+                                                        </div>
+
+                                                        <div class="cert-footer">
+                                                            <div class="cert-id">
+                                                                <span>Certificate ID: </span>
+                                                                <span id="cert-id">KLEV-XXXXXXXX</span>
+                                                            </div>
+
+                                                            <div class="cert-signature-date">
+                                                                <div class="signature-block">
+                                                                    <p class="signature-label">CEO Signature</p>
+                                                                    <p class="ceo-name">Kavana B Raj</p>
+                                                                    <p class="signature-title">Founder & CEO</p>
+                                                                </div>
+                                                                <div class="date-block">
+                                                                    <p class="date-label">Completion Date</p>
+                                                                    <p id="cert-date" class="completion-date">DD Month YYYY</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="certificate-actions">
+                                    <div class="name-input-container">
+                                        <i class="fas fa-user"></i>
+                                        <input type="text" id="name-input" placeholder="Enter your name for certificate" class="name-input">
+                                    </div>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary btn-download" id="download-cert-btn" onclick="generateCertificate()" disabled>
+                                            <i class="fas fa-download"></i> Download Certificate (PDF)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 KLEV. All rights reserved.</p>
+            <p>KLEV — Smart learning. No noise.</p>
+        </div>
+    </footer>
+
+    <script src="js/programming_fundamentals.js"></script>
+</body>
+</html>
+

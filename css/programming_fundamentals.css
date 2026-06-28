@@ -1,0 +1,25 @@
+/* Programming Fundamentals page styles (KLEV UI) */
+.pf-container{display:flex;gap:20px;padding:24px;max-width:1200px;margin:24px auto}
+.pf-sidebar{width:260px;background:#fff;border-radius:8px;padding:16px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.pf-content{flex:1}
+.pf-header h1{margin:0 0 6px}
+.pf-header .muted{color:#666;margin:0 0 18px}
+.pf-progress-bar{height:10px;background:#eee;border-radius:6px;overflow:hidden}
+.pf-progress-bar > div{height:100%;background:linear-gradient(90deg,#ffb86b,#ff6b6b)}
+.pf-modules ul{list-style:none;padding:0;margin:16px 0}
+.pf-modules li{padding:10px;border-radius:6px;margin-bottom:8px;cursor:pointer}
+.pf-modules li.locked{background:#f8f8f8;color:#999}
+.pf-modules li.active{background:#fff8e6;border:1px solid #ffd6a5}
+.module{background:#fff;padding:18px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.m-lessons{margin:12px 0}
+.code-block{background:#0b1220;color:#d6deff;padding:12px;border-radius:6px;overflow:auto}
+.m-keywords,.m-outcome{margin-top:12px;padding:10px;background:#fbfbfb;border-radius:6px}
+.quiz-section{margin-top:12px;padding:12px;background:#f6f8ff;border-radius:6px}
+.quiz-form .q{margin-bottom:12px}
+.quiz-form label{display:block;margin:6px 0}
+.editor-output{background:#111;color:#fff;padding:12px;border-radius:6px;min-height:60px}
+#finalAssessment{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+.final-inner{background:#fff;padding:18px;border-radius:8px;width:90%;max-width:880px}
+#codeEditor{width:100%;height:220px;font-family:monospace;padding:8px;border-radius:6px}
+.editor-tools{display:flex;gap:10px;align-items:center;margin:8px 0}
+@media(max-width:900px){.pf-container{flex-direction:column;padding:12px}.pf-sidebar{width:100%}}

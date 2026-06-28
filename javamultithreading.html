@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Multithreading Course - KLEV</title>
+    <link rel="stylesheet" href="javabasics.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-flex">
+                <div class="logo">
+                    <a href="index.html"><span>KLEV</span> - Java Multithreading</a>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="#modules">Modules</a>
+                    <a href="#progress">Progress</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="btn-reset" onclick="clearProgress()" title="Reset Progress"><i class="fas fa-redo"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="course-main">
+        <div class="container">
+            <div class="course-header">
+                <h1>Java Multithreading Course</h1>
+                <p class="course-description">Learn concurrency fundamentals with practical concepts, quizzes, and a final coding challenge.</p>
+                <div class="progress-container" id="progress">
+                    <div class="progress-label">
+                        <span>Course Progress</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-layout">
+                <aside class="sidebar">
+                    <h3><i class="fas fa-book-open"></i> Course Modules</h3>
+                    <ul class="module-list">
+                        <li><a href="#module1" class="module-link active" data-module="1">
+                            <span class="module-icon"><i class="fas fa-play"></i></span>
+                            <span>Module 1: Threads & Concurrency Basics</span>
+                        </a></li>
+                        <li><a href="#module2" class="module-link locked" data-module="2">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 2: Creating & Running Threads</span>
+                        </a></li>
+                        <li><a href="#module3" class="module-link locked" data-module="3">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 3: Synchronization</span>
+                        </a></li>
+                        <li><a href="#module4" class="module-link locked" data-module="4">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 4: Inter-thread Communication</span>
+                        </a></li>
+                        <li><a href="#module5" class="module-link locked" data-module="5">
+                            <span class="module-icon"><i class="fas fa-lock"></i></span>
+                            <span>Module 5: Executors & Performance</span>
+                        </a></li>
+                        <li><a href="#final-quiz" class="module-link locked" data-module="final">
+                            <span class="module-icon"><i class="fas fa-code"></i></span>
+                            <span>Coding Session</span>
+                        </a></li>
+                    </ul>
+                </aside>
+
+                <div class="content-area">
+
+                    <!-- MODULE 1: Threads & Concurrency Basics -->
+                    <section id="module1" class="module-section">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">01</span>
+                                <h2>Threads & Concurrency Basics</h2>
+                            </div>
+
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Understand what multithreading is, how threads differ from processes, and why concurrency is useful in real applications.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            <h4><i class="fas fa-asterisk"></i> 1.1 What is Multithreading?</h4>
+                            <p>Multithreading lets multiple threads execute within the same program to improve responsiveness and throughput.</p>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.2 What is a Thread?</h4>
+                            <p>A thread is a lightweight unit of execution managed by the JVM.</p>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.3 Process vs Thread</h4>
+                            <p>Processes have separate memory spaces; threads share the same memory within a process.</p>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.4 Single Thread vs Multithreading</h4>
+                            <p>Single-threaded programs do one task at a time; multithreaded programs can interleave work.</p>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.5 Benefits & Applications</h4>
+                            <p>Used in servers, UIs, background tasks, and parallelizable workloads.</p>
+
+                            <h4><i class="fas fa-asterisk"></i> 1.6 Thread Safety Basics</h4>
+                            <p>When threads share data, synchronization is needed to avoid race conditions.</p>
+
+                            <h3><i class="fas fa-code"></i> Example with Output</h3>
+                            <div class="code-output-container">
+                                <div class="code-block">
+                                    <div class="code-header">
+                                        <span><i class="fab fa-java"></i> SingleThreadExample.java</span>
+                                        <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Copy</button>
+                                    </div>
+<pre><code>public class SingleThreadExample {
+    public static void main(String[] args) {
+        System.out.println("Start");
+        for (int i = 0; i < 5; i++) {
+            System.out.println("Count: " + i);
+            try {
+                Thread.sleep(200);
+            } catch (InterruptedException e) {
+                // handle interruption
+            }
+        }
+        System.out.println("End");
+    }
+}</code></pre>
+                                </div>
+                                <div class="output-block">
+                                    <h4><i class="fas fa-play"></i> Output</h4>
+                                    <div class="output-box">
+                                        <pre>Start
+Count: 0
+Count: 1
+Count: 2
+Count: 3
+Count: 4
+End</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3><i class="fas fa-list"></i> Keywords</h3>
+                            <ul>
+                                <li><code>Thread</code> - unit of execution</li>
+                                <li><code>Concurrency</code> - managing multiple tasks</li>
+                                <li><code>Parallelism</code> - tasks truly run at the same time</li>
+                                <li><code>Thread safety</code> - correctness when threads share data</li>
+                            </ul>
+
+                            <h3><i class="fas fa-bullseye"></i> Learning Outcome</h3>
+                            <p>After this module you can explain threads, identify benefits of concurrency, and understand why shared data requires careful handling.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(1)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module1" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 1 Quiz</h3>
+                                <form id="quiz-form-1">
+                                    <div class="question">
+                                        <p>1. What best describes a thread?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> A program on disk</label>
+                                        <label><input type="radio" name="q1" value="wrong"> A database connection</label>
+                                        <label><input type="radio" name="q1" value="correct"> A lightweight unit of execution within a process</label>
+                                        <label><input type="radio" name="q1" value="wrong"> A compiled binary</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Which method starts a new thread?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> run()</label>
+                                        <label><input type="radio" name="q2" value="correct"> start()</label>
+                                        <label><input type="radio" name="q2" value="wrong"> init()</label>
+                                        <label><input type="radio" name="q2" value="wrong"> begin()</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. A key benefit of multithreading is:</p>
+                                        <label><input type="radio" name="q3" value="wrong"> Increased latency</label>
+                                        <label><input type="radio" name="q3" value="correct"> Better resource utilization</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Reduced concurrency</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Slower execution always</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Which class can you extend to create a thread?</p>
+                                        <label><input type="radio" name="q4" value="correct"> Thread</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Process</label>
+                                        <label><input type="radio" name="q4" value="wrong"> RunnablePool</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Future</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Thread.sleep() throws which exception?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> IOException</label>
+                                        <label><input type="radio" name="q5" value="correct"> InterruptedException</label>
+                                        <label><input type="radio" name="q5" value="wrong"> SQLException</label>
+                                        <label><input type="radio" name="q5" value="wrong"> RuntimeException</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(1)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-1" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 2: Creating & Running Threads -->
+                    <section id="module2" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">02</span>
+                                <h2>Creating & Running Threads</h2>
+                            </div>
+
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn different ways to create threads, understand lifecycle concepts, and use start/stop controls safely.</p>
+
+                            <h3><i class="fas fa-lightbulb"></i> Learning Lessons</h3>
+                            <h4><i class="fas fa-asterisk"></i> 2.1 Thread vs Runnable</h4>
+                            <p>Prefer Runnable/Callable for flexibility; Thread is a direct approach for simple cases.</p>
+
+                            <h4><i class="fas fa-asterisk"></i> 2.2 start() vs run()</h4>
+                            <p><code>start()</code> creates a new thread of execution; <code>run()</code> runs on the current thread when called directly.</p>
+
+                            <h4><i class="fas fa-asterisk"></i> 2.3 sleep(), join()</h4>
+                            <p><code>sleep()</code> pauses the current thread; <code>join()</code> waits for another thread to finish.</p>
+
+                            <h4><i class="fas fa-asterisk"></i> 2.4 Priorities (basic)</h4>
+                            <p>Thread priority hints the scheduler, but it’s not a strict guarantee.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(2)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module2" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 2 Quiz</h3>
+                                <form id="quiz-form-2">
+                                    <div class="question">
+                                        <p>1. Which interface is commonly used to create a thread task?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> Comparable</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Serializable</label>
+                                        <label><input type="radio" name="q1" value="correct"> Runnable</label>
+                                        <label><input type="radio" name="q1" value="wrong"> Process</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Which method blocks until another thread finishes?</p>
+                                        <label><input type="radio" name="q2" value="wrong"> sleep()</label>
+                                        <label><input type="radio" name="q2" value="correct"> join()</label>
+                                        <label><input type="radio" name="q2" value="wrong"> notify()</label>
+                                        <label><input type="radio" name="q2" value="wrong"> yield()</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. Calling <code>run()</code> directly will:</p>
+                                        <label><input type="radio" name="q3" value="wrong"> Start a new thread</label>
+                                        <label><input type="radio" name="q3" value="correct"> Execute on the current thread</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Create a pool automatically</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Throw an exception always</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Which method delays a thread for some time?</p>
+                                        <label><input type="radio" name="q4" value="correct"> sleep()</label>
+                                        <label><input type="radio" name="q4" value="wrong"> notify()</label>
+                                        <label><input type="radio" name="q4" value="wrong"> start()</label>
+                                        <label><input type="radio" name="q4" value="wrong"> close()</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. For priorities, Java typically uses:</p>
+                                        <label><input type="radio" name="q5" value="wrong"> 1-5</label>
+                                        <label><input type="radio" name="q5" value="wrong"> 0-1</label>
+                                        <label><input type="radio" name="q5" value="correct"> 1-10</label>
+                                        <label><input type="radio" name="q5" value="wrong"> -1 to 1</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(2)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-2" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 3: Synchronization -->
+                    <section id="module3" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">03</span>
+                                <h2>Synchronization</h2>
+                            </div>
+
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Learn how to protect shared resources with <code>synchronized</code> and avoid race conditions and deadlocks.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(3)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module3" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 3 Quiz</h3>
+                                <form id="quiz-form-3">
+                                    <div class="question">
+                                        <p>1. Which keyword is used for synchronization?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> volatile</label>
+                                        <label><input type="radio" name="q1" value="correct"> synchronized</label>
+                                        <label><input type="radio" name="q1" value="wrong"> transient</label>
+                                        <label><input type="radio" name="q1" value="wrong"> static</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. A race condition occurs when:</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Threads run out of memory</label>
+                                        <label><input type="radio" name="q2" value="correct"> Shared data is accessed without proper synchronization</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Threads are always idle</label>
+                                        <label><input type="radio" name="q2" value="wrong"> The compiler throws errors automatically</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. Deadlock can happen due to:</p>
+                                        <label><input type="radio" name="q3" value="correct"> Circular wait with nested locks</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Proper lock ordering</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Using a single shared lock</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Avoiding nested locks</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. For a synchronized instance method, the lock is:</p>
+                                        <label><input type="radio" name="q4" value="wrong"> A class object</label>
+                                        <label><input type="radio" name="q4" value="correct"> The instance (this)</label>
+                                        <label><input type="radio" name="q4" value="wrong"> A global JVM lock</label>
+                                        <label><input type="radio" name="q4" value="wrong"> No lock at all</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Which is NOT a synchronization mechanism?</p>
+                                        <label><input type="radio" name="q5" value="wrong"> synchronized</label>
+                                        <label><input type="radio" name="q5" value="wrong"> ReentrantLock</label>
+                                        <label><input type="radio" name="q5" value="correct"> volatile</label>
+                                        <label><input type="radio" name="q5" value="wrong"> notify()</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(3)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-3" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 4: Inter-thread Communication -->
+                    <section id="module4" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">04</span>
+                                <h2>Inter-thread Communication</h2>
+                            </div>
+
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Coordinate threads with <code>wait()</code>, <code>notify()</code>, and <code>notifyAll()</code> to solve producer-consumer patterns safely.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(4)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module4" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 4 Quiz</h3>
+                                <form id="quiz-form-4">
+                                    <div class="question">
+                                        <p>1. Which method releases the monitor and waits?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> notify()</label>
+                                        <label><input type="radio" name="q1" value="wrong"> yield()</label>
+                                        <label><input type="radio" name="q1" value="correct"> wait()</label>
+                                        <label><input type="radio" name="q1" value="wrong"> sleep()</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. notify() wakes:</p>
+                                        <label><input type="radio" name="q2" value="wrong"> All waiting threads</label>
+                                        <label><input type="radio" name="q2" value="correct"> One waiting thread</label>
+                                        <label><input type="radio" name="q2" value="wrong"> No threads</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Main thread only</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. notifyAll() is used to:</p>
+                                        <label><input type="radio" name="q3" value="wrong"> Wake one thread</label>
+                                        <label><input type="radio" name="q3" value="correct"> Wake all waiting threads</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Stop threads</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Start new threads</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Producer-consumer requires:</p>
+                                        <label><input type="radio" name="q4" value="wrong"> No synchronization</label>
+                                        <label><input type="radio" name="q4" value="correct"> Coordination via wait/notify</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Only volatile</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Only Thread.sleep</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Best practice is to call wait() inside a:</p>
+                                        <label><input type="radio" name="q5" value="wrong"> for loop</label>
+                                        <label><input type="radio" name="q5" value="wrong"> if check</label>
+                                        <label><input type="radio" name="q5" value="correct"> while loop</label>
+                                        <label><input type="radio" name="q5" value="wrong"> try-catch only</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(4)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-4" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- MODULE 5: Executors & Performance -->
+                    <section id="module5" class="module-section locked">
+                        <div class="module-card">
+                            <div class="module-header">
+                                <span class="module-number">05</span>
+                                <h2>Executors & Performance</h2>
+                            </div>
+
+                            <h3><i class="fas fa-star"></i> Module Overview</h3>
+                            <p>Use the Executor framework, thread pools, Callable/Future, and performance best practices for concurrent workloads.</p>
+
+                            <button class="btn btn-primary start-quiz-btn" onclick="startQuiz(5)">
+                                <i class="fas fa-question-circle"></i> Start Quiz
+                            </button>
+
+                            <div id="quiz-module5" class="quiz-section">
+                                <h3><i class="fas fa-clipboard-check"></i> Module 5 Quiz</h3>
+                                <form id="quiz-form-5">
+                                    <div class="question">
+                                        <p>1. Which factory creates ExecutorService?</p>
+                                        <label><input type="radio" name="q1" value="wrong"> ThreadFactory</label>
+                                        <label><input type="radio" name="q1" value="correct"> Executors</label>
+                                        <label><input type="radio" name="q1" value="wrong"> RunnableFactory</label>
+                                        <label><input type="radio" name="q1" value="wrong"> FutureFactory</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>2. Callable differs from Runnable because it:</p>
+                                        <label><input type="radio" name="q2" value="wrong"> Runs faster</label>
+                                        <label><input type="radio" name="q2" value="correct"> Returns a value and can throw checked exceptions</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Uses less memory</label>
+                                        <label><input type="radio" name="q2" value="wrong"> Is in java.lang only</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>3. shutdown() stops accepting new tasks but finishes existing ones.</p>
+                                        <label><input type="radio" name="q3" value="correct"> True</label>
+                                        <label><input type="radio" name="q3" value="wrong"> False</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Depends on JVM version</label>
+                                        <label><input type="radio" name="q3" value="wrong"> Only in scheduled executors</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>4. Future.get() blocks until:</p>
+                                        <label><input type="radio" name="q4" value="wrong"> The thread starts</label>
+                                        <label><input type="radio" name="q4" value="correct"> Result is available</label>
+                                        <label><input type="radio" name="q4" value="wrong"> ExecutorService shuts down</label>
+                                        <label><input type="radio" name="q4" value="wrong"> Garbage collection completes</label>
+                                    </div>
+                                    <div class="question">
+                                        <p>5. Cached thread pool is good for:</p>
+                                        <label><input type="radio" name="q5" value="wrong"> Fixed small workload</label>
+                                        <label><input type="radio" name="q5" value="correct"> Lots of short-lived async tasks</label>
+                                        <label><input type="radio" name="q5" value="wrong"> Single-threaded apps</label>
+                                        <label><input type="radio" name="q5" value="wrong"> GUI only</label>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" onclick="submitQuiz(5)">
+                                        <i class="fas fa-check"></i> Submit Quiz
+                                    </button>
+                                </form>
+                                <div id="quiz-result-5" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- FINAL CODING SESSION -->
+                    <section id="final-quiz" class="module-section locked">
+                        <div class="module-card coding-session-card">
+                            <div class="module-header">
+                                <span class="module-number"><i class="fas fa-code"></i></span>
+                                <h2>Coding Session</h2>
+                            </div>
+
+                            <div class="coding-intro">
+                                <div class="coding-badge">
+                                    <i class="fas fa-rocket"></i>
+                                    <span>Unlock Your Certificate!</span>
+                                </div>
+                                <p>Complete the multithreading challenge: write Java code using threads/executors and shared-data safety.</p>
+                            </div>
+
+                            <h3><i class="fas fa-clipboard-list"></i> Coding Requirements</h3>
+                            <p>Write Java code that includes these elements:</p>
+                            <ul class="requirements-list">
+                                <li><i class="fas fa-check"></i> Define a class using <code>class</code></li>
+                                <li><i class="fas fa-check"></i> Include <code>public static void main</code> method</li>
+                                <li><i class="fas fa-check"></i> Declare at least one variable</li>
+                                <li><i class="fas fa-check"></i> Use an <code>if</code> statement or a loop (for/while)</li>
+                                <li><i class="fas fa-check"></i> Use <code>System.out.println()</code> for output</li>
+                                <li><i class="fas fa-check"></i> Define a method (besides main)</li>
+                                <li><i class="fas fa-check"></i> Include multithreading concept: <code>Thread</code>, <code>Runnable</code>, <code>synchronized</code>, or <code>ExecutorService</code></li>
+                            </ul>
+
+                            <div class="coding-quiz">
+                                <div class="editor-header">
+                                    <div class="editor-tabs">
+                                        <span class="editor-tab active"><i class="fab fa-java"></i> Solution.java</span>
+                                    </div>
+                                    <div class="editor-status" id="code-status">
+                                        <i class="fas fa-circle"></i> Ready
+                                    </div>
+                                </div>
+
+                                <textarea id="codeInput" rows="18"
+placeholder="Write your Java code here...
+
+Example:
+public class Solution {
+    public static void main(String[] args) {
+        Thread t = new Thread(() -> System.out.println('Hi'));
+        t.start();
+        System.out.println('Main continues');
+    }
+
+    public static void helper() {
+        System.out.println('Helper method');
+    }
+}">
+</textarea>
+
+                                <div class="coding-actions">
+                                    <button class="btn btn-primary submit-coding-quiz" onclick="validateCode()">
+                                        <i class="fas fa-play"></i> Validate Code
+                                    </button>
+                                </div>
+
+                                <div id="coding-result" class="quiz-result"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CERTIFICATE SECTION -->
+                    <section id="certificate" class="module-section locked">
+                        <div class="module-card">
+                            <div class="celebration-header">
+                                <div class="celebration-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <h2>Congratulations!</h2>
+                                <p>You have successfully completed the Java Multithreading Program!</p>
+                            </div>
+
+                            <div class="certificate-section">
+                                <div class="certificate-preview">
+                                    <div class="certificate premium-certificate">
+                                        <div class="cert-watermark">KE</div>
+                                        <div class="cert-border-outer">
+                                            <div class="cert-border-middle">
+                                                <div class="cert-border-gold">
+                                                    <div class="cert-corner-top-left"></div>
+                                                    <div class="cert-corner-top-right"></div>
+                                                    <div class="cert-corner-bottom-left"></div>
+                                                    <div class="cert-corner-bottom-right"></div>
+                                                    <div class="cert-content">
+                                                        <div class="cert-logo">
+                                                            <div class="ke-logo">
+                                                                <span class="ke-text">KE</span>
+                                                            </div>
+                                                            <h2 class="company-name">KLEV</h2>
+                                                            <p class="cert-tagline">Smart Learning. No Noise.</p>
+                                                        </div>
+                                                        <div class="cert-title">
+                                                            <h3>Certificate of Completion</h3>
+                                                            <div class="title-line"></div>
+                                                        </div>
+                                                        <div class="cert-golden-badge">
+                                                            <div class="badge-outer">
+                                                                <div class="badge-inner">
+                                                                    <i class="fas fa-star"></i>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="cert-body">
+                                                            <p class="cert-text">This is to certify that</p>
+                                                            <h4 id="student-name" class="student-name">Student Name</h4>
+                                                            <p class="cert-text">has successfully completed the course</p>
+                                                            <h5 class="course-name">Java Multithreading Program</h5>
+                                                            <p class="completion-line">Demonstrated strong concurrency knowledge in Java.</p>
+                                                            <p class="completion-line">Successfully completed all required modules and coding assessments.</p>
+                                                        </div>
+                                                        <div class="cert-footer">
+                                                            <div class="cert-id">
+                                                                <span>Certificate ID: </span>
+                                                                <span id="cert-id">KLEV-XXXXXXXX</span>
+                                                            </div>
+                                                            <div class="cert-signature-date">
+                                                                <div class="signature-block">
+                                                                    <p class="signature-label">CEO Signature</p>
+                                                                    <p class="ceo-name">Kavana B Raj</p>
+                                                                    <p class="signature-title">Founder & CEO</p>
+                                                                </div>
+                                                                <div class="date-block">
+                                                                    <p class="date-label">Completion Date</p>
+                                                                    <p id="cert-date" class="completion-date">DD Month YYYY</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="certificate-actions">
+                                    <div class="name-input-container">
+                                        <i class="fas fa-user"></i>
+                                        <input type="text" id="name-input" placeholder="Enter your name for certificate" class="name-input">
+                                    </div>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-primary btn-download" id="download-cert-btn" onclick="generateCertificate()" disabled>
+                                            <i class="fas fa-download"></i> Download Certificate (PDF)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 KLEV. All rights reserved.</p>
+            <p>KLEV — Smart learning. No noise.</p>
+        </div>
+    </footer>
+
+<script src="js/javamultithreading.js"></script>
+
+</body>
+</html>
+

@@ -18,7 +18,7 @@
 
 ## Step 3: Test Flow
 ### Test Registration:
-1. Go to: `http://localhost/Learnify/register.html`
+`http://localhost/Learnify/register.php`
 2. Fill form:
    - Name: Test User
    - Email: test@example.com
